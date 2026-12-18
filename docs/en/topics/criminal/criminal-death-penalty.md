@@ -15,7 +15,7 @@ The death penalty applies only to offenders whose crimes are extremely serious; 
 - **Eligibility and reprieve (Article 48(1))**: death applies only to extremely serious crimes; where death is warranted but immediate execution is not necessary, death may be imposed with a two-year reprieve.
 - **Approval routes (Article 48(2))**: immediate death requires Supreme People's Court approval unless decided by that court; death with reprieve may be decided or approved by a high people's court.
 - **Death-penalty bars (Article 49)**: persons under 18 at the crime and women pregnant at trial are not subject to death; persons aged 75 or above at trial are not subject to death except where death is caused by especially cruel means.
-- **Reprieve outcomes (Article 50(1))**: no intentional crime and two years expired → life imprisonment; major meritorious service and two years expired → 25 years; intentional crime with egregious circumstances → report for Supreme People's Court approval to execute; intentional crime without execution → recalculate the reprieve period and report for filing.
+- **Reprieve outcomes (Article 50(1))**: no intentional crime and two years expired → life imprisonment; major meritorious service and two years expired → 25 years; intentional crime with egregious circumstances → report for Supreme People's Court approval to execute; after intentional crime, recalculation is undetermined while approval is pending, established once non-execution is lawfully determined, and negated where execution has been approved but not yet carried out.
 - **Restriction on commutation (Article 50(2))**: death-reprieve recidivists and offenders sentenced to death with reprieve for intentional homicide, rape, robbery, kidnapping, arson, explosion, dangerous substances or organized violent crime may have commutation restricted by court decision according to circumstances.
 - **Start dates (Article 51)**: the reprieve period runs from the judgment-final date; the reduced fixed-term sentence runs from the reprieve-expiry date.
 
@@ -25,7 +25,7 @@ The death penalty applies only to offenders whose crimes are extremely serious; 
 - Death warranted and immediate execution not necessary: death with a two-year reprieve is permitted (not mandatory).
 - Immediate death: either Supreme People's Court judgment or approval must hold; high-court judgment/approval alone does not satisfy the route.
 - Under 18 at the crime or pregnant at trial: death is barred; aged 75 or above at trial without especially cruel means causing death: death is barred; with that exception: the age bar does not apply.
-- No intentional crime, two years expired, no major merit: life imprisonment; major merit: 25 years; intentional crime with egregious circumstances: report for execution; intentional crime without execution: recalculate the reprieve period.
+- No intentional crime, two years expired, no major merit: life imprisonment; major merit: 25 years; intentional crime with egregious circumstances: report for execution; intentional crime pending approval: recalculation undetermined; non-execution lawfully determined: recalculate the reprieve period; execution approved but not yet carried out: no recalculation.
 - Death reprieve plus recidivism or one of the eight serious violent crimes: restriction on commutation is permitted; death reprieve without those grounds: no permission under this paragraph.
 - Start date equal to judgment-final date (or reprieve-expiry date for reduced fixed term): compliant; one day off: non-compliant.
 

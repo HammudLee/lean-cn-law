@@ -10,7 +10,7 @@ import CnLaw.Kernel.Organization
 死刑核准与死缓高级人民法院路径；犯罪时不满十八周岁、审判时怀孕的妇女不适用死刑，
 审判时已满七十五周岁的人不适用死刑但以特别残忍手段致人死亡的除外；
 死缓期间没有故意犯罪二年期满减为无期徒刑、确有重大立功减为二十五年有期徒刑、
-故意犯罪情节恶劣报请最高人民法院核准后执行死刑、故意犯罪未执行死刑的重新计算期间；
+故意犯罪情节恶劣报请最高人民法院核准后执行死刑、故意犯罪后已依法确定不予执行死刑的重新计算期间；
 累犯及八类严重暴力犯罪死缓可以限制减刑；死缓期间从判决确定之日起计算，
 减为有期徒刑的刑期从死缓期满之日起计算。
 
@@ -205,8 +205,8 @@ theorem art49_death_penalty_bar_edges :
   majorMerit : FactStatus
   /-- 二年期满。 -/
   twoYearPeriodExpired : FactStatus
-  /-- 故意犯罪后实际执行死刑。 -/
-  deathExecutionCarriedOut : FactStatus
+  /-- 故意犯罪后已依法确定不予执行死刑（待核准为未定；已核准应执行、尚未实际执行为否定）。 -/
+  determinedNotToExecute : FactStatus
   deriving DecidableEq, Repr
 
 @[legal_model] def art50ReprieveOutcome :
@@ -214,10 +214,10 @@ theorem art49_death_penalty_bar_edges :
   ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 50 "1"
        "判处死刑缓期执行的，在死刑缓期执行期间，如果没有故意犯罪，二年期满以后，减为无期徒刑；如果确有重大立功表现，二年期满以后，减为二十五年有期徒刑；如果故意犯罪，情节恶劣的，报请最高人民法院核准后执行死刑；对于故意犯罪未执行死刑的，死刑缓期执行的期间重新计算，并报最高人民法院备案。"
      methods := [.literal]
-     conclusion := "死缓期间没有故意犯罪且二年期满的，减为无期徒刑；确有重大立功且二年期满的，减为二十五年有期徒刑；故意犯罪情节恶劣的，报请最高人民法院核准后执行死刑；故意犯罪未执行死刑的，死缓期间重新计算。"
-     scopeNote := "四个分量依次记录减为无期徒刑、减为二十五年有期徒刑、报请执行死刑、重新计算死缓期间；将重大立功减刑置于没有故意犯罪且二年期满的路径内；是否故意犯罪、情节恶劣、重大立功与是否实际执行死刑由外部核定。"
+     conclusion := "死缓期间没有故意犯罪且二年期满的，减为无期徒刑；确有重大立功且二年期满的，减为二十五年有期徒刑；故意犯罪情节恶劣的，报请最高人民法院核准后执行死刑；故意犯罪后已依法确定不予执行死刑的，死缓期间重新计算，待核准时重算未定，已核准应执行但尚未执行时不能重算。"
+     scopeNote := "四个分量依次记录减为无期徒刑、减为二十五年有期徒刑、报请执行死刑、重新计算死缓期间；将重大立功减刑置于没有故意犯罪且二年期满的路径内；第四分量以‘已依法确定不予执行’为输入，不以尚未实际执行代替：待核准时重算未定，已确定不予执行时重算成立，已核准应执行但尚未执行时不能重算。"
      assumptions := ["将“如果确有重大立功表现，二年期满以后，减为二十五年有期徒刑”理解为没有故意犯罪路径下的特别结果；若认为重大立功可独立适用，另作解释复核。"],
-     externalFacts := ["死缓期间是否故意犯罪、情节是否恶劣、是否确有重大立功表现、二年是否期满、故意犯罪后是否实际执行死刑。"] },
+     externalFacts := ["死缓期间是否故意犯罪、情节是否恶劣、是否确有重大立功表现、二年是否期满、故意犯罪后是否已依法确定不予执行死刑（待核准、确定不予执行、核准应执行分列）。"] },
    fun f =>
      let noIntentional := f.intentionalCrimeDuringReprieve.not
      let due := noIntentional.and f.twoYearPeriodExpired
@@ -226,7 +226,7 @@ theorem art49_death_penalty_bar_edges :
      let reportExecution :=
        f.intentionalCrimeDuringReprieve.and f.circumstancesEgregious
      let recalculatePeriod :=
-       f.intentionalCrimeDuringReprieve.and f.deathExecutionCarriedOut.not
+       f.intentionalCrimeDuringReprieve.and f.determinedNotToExecute
      (reduceLife, reduce25, reportExecution, recalculatePeriod)⟩
 
 theorem art50_outcome_iff (f : ReprieveOutcomeFacts) :
@@ -241,7 +241,7 @@ theorem art50_outcome_iff (f : ReprieveOutcomeFacts) :
         f.circumstancesEgregious = .established) ∧
     ((art50ReprieveOutcome.expected f).2.2.2 = .established ↔
       f.intentionalCrimeDuringReprieve = .established ∧
-        f.deathExecutionCarriedOut = .negated) := by
+        f.determinedNotToExecute = .established) := by
   unfold art50ReprieveOutcome
   simp only [FactStatus.and_eq_established_iff, not_established_iff]
   grind
@@ -254,7 +254,21 @@ theorem art50_outcome_edges :
     (art50ReprieveOutcome.expected
       ⟨.established, .established, .negated, .negated, .negated⟩).2.2.1 = .established ∧
     (art50ReprieveOutcome.expected
-      ⟨.established, .negated, .negated, .negated, .negated⟩).2.2.2 = .established := by
+      ⟨.established, .negated, .negated, .negated, .established⟩).2.2.2 = .established := by
+  decide
+
+/-- 第四分量按程序阶段核对：待核准时未定；确定不予执行时成立；核准应执行但尚未执行时否定。 -/
+theorem art50_recalculation_stage_edges :
+    let pending : ReprieveOutcomeFacts :=
+      ⟨.established, .established, .negated, .negated, .undetermined⟩
+    let determinedNotToExecute : ReprieveOutcomeFacts :=
+      ⟨.established, .negated, .negated, .negated, .established⟩
+    let approvedNotYetExecuted : ReprieveOutcomeFacts :=
+      ⟨.established, .established, .negated, .negated, .negated⟩
+    (art50ReprieveOutcome.expected pending).2.2.1 = .established ∧
+      (art50ReprieveOutcome.expected pending).2.2.2 = .undetermined ∧
+      (art50ReprieveOutcome.expected determinedNotToExecute).2.2.2 = .established ∧
+      (art50ReprieveOutcome.expected approvedNotYetExecuted).2.2.2 = .negated := by
   decide
 
 @[legal_model] structure RestrictionFacts where
