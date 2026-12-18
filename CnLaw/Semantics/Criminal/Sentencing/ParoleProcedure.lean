@@ -159,10 +159,9 @@ theorem art83_parole_term_fixed (unservedMonths : Nat) :
     art83ParoleTerm.expected ⟨.fixedTerm, unservedMonths⟩ = unservedMonths := by
   rfl
 
-theorem art83_parole_term_life :
-    art83ParoleTerm.expected ⟨.life, 0⟩ = 120 ∧
-      art83ParoleTerm.expected ⟨.life, 24⟩ = 120 := by
-  decide
+theorem art83_parole_term_life (n : Nat) :
+    art83ParoleTerm.expected ⟨.life, n⟩ = 120 := by
+  rfl
 
 @[legal_model] structure ParoleStartFacts where
   /-- 假释之日（日序号）。 -/

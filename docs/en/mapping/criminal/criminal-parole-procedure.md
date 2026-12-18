@@ -8,7 +8,7 @@ Module `CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure` · namespace `CnLaw
 | --- | --- | --- |
 | Article 80 | The fixed-term sentence substituted for life imprisonment runs from the date of the commutation ruling; the recorded start date must equal that date. | `art80_life_reduction_start_iff`, `art80_life_reduction_start_edges` |
 | Article 82 | Parole follows the Article 79 procedure: the executing organ submits a recommendation to an intermediate or higher court, which forms a collegial panel and rules; no parole without statutory procedure. | `art82_parole_procedure_iff`, `art82_parole_procedure_edges` |
-| Article 83(1) | The parole probation period depends on the original sentence: the unserved fixed-term term, or ten years (120 months) for life imprisonment. | `parole_sentence_kinds_exact`, `art83_parole_term_fixed`, `art83_parole_term_life` |
+| Article 83(1) | The parole probation period depends on the original sentence (if the unserved portion is not yet ascertained, keep it pending rather than substituting zero months): the unserved portion of the fixed-term sentence, or ten years (120 months) for life imprisonment. | `parole_sentence_kinds_exact`, `art83_parole_term_fixed`, `art83_parole_term_life` |
 | Article 83(2) | The parole probation period runs from the date of parole; the recorded start date must equal the parole date. | `art83_parole_start_iff`, `art83_parole_start_edges` |
 | Article 84 | A parolee shall simultaneously observe four duties: comply with laws and regulations and accept supervision; report activities as required by the supervising organ; observe meeting rules; obtain approval before leaving the city/county or moving. | `art84_compliance_iff`, `art84_compliance_edges` |
 

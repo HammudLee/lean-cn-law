@@ -14,7 +14,7 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 
 - **Life-sentence reduction start (Article 80)**: the fixed-term sentence substituted for life imprisonment runs from the date of the commutation ruling; the recorded start date must equal that date.
 - **Parole procedure (Article 82)**: follows the Article 79 procedure—executing organ submits a recommendation to an intermediate or higher court, which forms a collegial panel and rules; no parole without statutory procedure.
-- **Parole probation period (Article 83(1))**: the unserved fixed-term term, or ten years (120 months) for life imprisonment.
+- **Parole probation period (Article 83(1))**: the unserved portion of the fixed-term sentence, or ten years (120 months) for life imprisonment.
 - **Start of probation period (Article 83(2))**: runs from the date of parole.
 - **Duties during parole (Article 84)**: comply with laws and regulations and accept supervision; report activities as required by the supervising organ; observe meeting rules; obtain approval before leaving the city/county or moving. All four must be observed.
 
