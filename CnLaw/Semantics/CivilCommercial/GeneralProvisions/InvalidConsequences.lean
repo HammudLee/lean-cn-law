@@ -30,6 +30,16 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值否定为否定的通用展开"]
+private theorem not_negated_iff (s : FactStatus) :
+    s.not = .negated ↔ s = .established := by
+  cases s <;> decide
+
+@[legal_auxiliary "三值合取否定的通用展开"]
+private theorem and_negated_iff (a b : FactStatus) :
+    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
+  cases a <;> cases b <;> decide
+
 /-! ## 一、第一百五十四条：恶意串通损害他人合法权益无效 -/
 
 @[legal_model] structure MaliciousCollusionFacts where
@@ -54,6 +64,16 @@ theorem art154_malicious_collusion_iff (f : MaliciousCollusionFacts) :
       f.maliciousCollusion = .established ∧
         f.harmsOthersLawfulRights = .established := by
   simp [art154MaliciousCollusion, FactStatus.and_eq_established_iff]
+
+theorem art154_malicious_collusion_exact (f : MaliciousCollusionFacts) :
+    art154MaliciousCollusion.expected f =
+      f.maliciousCollusion.and f.harmsOthersLawfulRights := rfl
+
+theorem art154_malicious_collusion_negated_iff (f : MaliciousCollusionFacts) :
+    art154MaliciousCollusion.expected f = .negated ↔
+      f.maliciousCollusion = .negated ∨
+        f.harmsOthersLawfulRights = .negated := by
+  simp [art154MaliciousCollusion, and_negated_iff]
 
 theorem art154_malicious_collusion_edges :
     art154MaliciousCollusion.expected ⟨.established, .established⟩ = .established ∧
@@ -81,6 +101,14 @@ theorem art154_malicious_collusion_edges :
 theorem art155_no_binding_force_iff (f : InvalidEffectFacts) :
     art155NoBindingForce.expected f = .established ↔
       f.invalidOrRevoked = .established := by
+  simp [art155NoBindingForce]
+
+theorem art155_no_binding_force_exact (f : InvalidEffectFacts) :
+    art155NoBindingForce.expected f = f.invalidOrRevoked := rfl
+
+theorem art155_no_binding_force_negated_iff (f : InvalidEffectFacts) :
+    art155NoBindingForce.expected f = .negated ↔
+      f.invalidOrRevoked = .negated := by
   simp [art155NoBindingForce]
 
 theorem art155_edges :
@@ -114,10 +142,21 @@ theorem art156_partial_invalid_iff (f : PartialInvalidFacts) :
   unfold art156PartialInvalid
   simp only [FactStatus.and_eq_established_iff, not_established_iff]
 
+theorem art156_partial_invalid_exact (f : PartialInvalidFacts) :
+    art156PartialInvalid.expected f =
+      f.partInvalid.and f.affectsOtherParts.not := rfl
+
+theorem art156_partial_invalid_negated_iff (f : PartialInvalidFacts) :
+    art156PartialInvalid.expected f = .negated ↔
+      f.partInvalid = .negated ∨ f.affectsOtherParts = .established := by
+  simp [art156PartialInvalid, and_negated_iff, not_negated_iff]
+
 theorem art156_edges :
     art156PartialInvalid.expected ⟨.established, .negated⟩ = .established ∧
     art156PartialInvalid.expected ⟨.established, .established⟩ = .negated ∧
-    art156PartialInvalid.expected ⟨.negated, .negated⟩ = .negated := by
+    art156PartialInvalid.expected ⟨.negated, .negated⟩ = .negated ∧
+    art156PartialInvalid.expected ⟨.established, .undetermined⟩ = .undetermined ∧
+    art156PartialInvalid.expected ⟨.undetermined, .negated⟩ = .undetermined := by
   decide
 
 /-! ## 四、第一百五十七条：返还、折价补偿、过错赔偿与法律另有规定 -/
@@ -131,6 +170,8 @@ theorem art156_edges :
   canReturn : FactStatus
   /-- 有过错的一方。 -/
   hasFault : FactStatus
+  /-- 对方由此所受到的损失（损失存在且由该行为造成）。 -/
+  lossCausedByAct : FactStatus
   /-- 法律另有规定。 -/
   specialLawGoverns : FactStatus
   deriving DecidableEq, Repr
@@ -141,14 +182,23 @@ theorem art156_edges :
        "民事法律行为无效、被撤销或者确定不发生效力后，行为人因该行为取得的财产，应当予以返还；不能返还或者没有必要返还的，应当折价补偿。有过错的一方应当赔偿对方由此所受到的损失；各方都有过错的，应当各自承担相应的责任。法律另有规定的，依照其规定。"
      methods := [.literal]
      conclusion := "行为无效、被撤销或者确定不发生效力后，因该行为取得的财产应当返还；不能返还或者没有必要返还的，应当折价补偿；有过错的一方应当赔偿对方由此所受到的损失；法律另有规定的依照其规定。"
-     scopeNote := "三个分量依次记录返还义务、折价补偿义务与过错赔偿责任；法律另有规定时一般规则不直接适用。财产能否返还、有无返还必要、过错、损失与各方过错分担由外部核定。"
-     externalFacts := ["行为是否无效、被撤销或确定不发生效力，是否因该行为取得财产，是否能够或有必要返还，是否存在过错，法律是否另有规定。"] },
+     scopeNote := "三个分量依次记录返还义务、折价补偿义务与过错赔偿责任；第三分量须同时具备过错与对方由此所受损失，不以仅有过错即认定赔偿责任；法律另有规定时一般规则不直接适用。财产能否返还、有无返还必要、过错、损失是否存在及是否由该行为造成、各方过错分担由外部核定。"
+     externalFacts := ["行为是否无效、被撤销或确定不发生效力，是否因该行为取得财产，是否能够或有必要返还，是否存在过错，对方是否存在由此造成的损失，法律是否另有规定。"] },
    fun f =>
      let general := f.invalidOrRevoked.and f.specialLawGoverns.not
      let returnRequired := (general.and f.propertyObtained).and f.canReturn
      let compensateAtValue := (general.and f.propertyObtained).and f.canReturn.not
-     let faultLiability := general.and f.hasFault
+     let faultLiability := (general.and f.hasFault).and f.lossCausedByAct
      (returnRequired, compensateAtValue, faultLiability)⟩
+
+theorem art157_consequences_exact (f : ConsequenceFacts) :
+    art157Consequences.expected f =
+      (((f.invalidOrRevoked.and f.specialLawGoverns.not).and
+          f.propertyObtained).and f.canReturn,
+        ((f.invalidOrRevoked.and f.specialLawGoverns.not).and
+          f.propertyObtained).and f.canReturn.not,
+        ((f.invalidOrRevoked.and f.specialLawGoverns.not).and
+          f.hasFault).and f.lossCausedByAct) := rfl
 
 theorem art157_consequences_iff (f : ConsequenceFacts) :
     ((art157Consequences.expected f).1 = .established ↔
@@ -159,21 +209,43 @@ theorem art157_consequences_iff (f : ConsequenceFacts) :
         f.propertyObtained = .established ∧ f.canReturn = .negated) ∧
     ((art157Consequences.expected f).2.2 = .established ↔
       f.invalidOrRevoked = .established ∧ f.specialLawGoverns = .negated ∧
-        f.hasFault = .established) := by
+        f.hasFault = .established ∧ f.lossCausedByAct = .established) := by
   unfold art157Consequences
   simp only [FactStatus.and_eq_established_iff, not_established_iff]
   grind
 
+theorem art157_consequences_negated_iff (f : ConsequenceFacts) :
+    ((art157Consequences.expected f).1 = .negated ↔
+      f.invalidOrRevoked = .negated ∨ f.specialLawGoverns = .established ∨
+        f.propertyObtained = .negated ∨ f.canReturn = .negated) ∧
+    ((art157Consequences.expected f).2.1 = .negated ↔
+      f.invalidOrRevoked = .negated ∨ f.specialLawGoverns = .established ∨
+        f.propertyObtained = .negated ∨ f.canReturn = .established) ∧
+    ((art157Consequences.expected f).2.2 = .negated ↔
+      f.invalidOrRevoked = .negated ∨ f.specialLawGoverns = .established ∨
+        f.hasFault = .negated ∨ f.lossCausedByAct = .negated) := by
+  simp [art157Consequences, and_negated_iff, not_negated_iff, or_assoc]
+
 theorem art157_edges :
     ((art157Consequences.expected
-      ⟨.established, .established, .established, .established, .negated⟩).1 = .established) ∧
+      ⟨.established, .established, .established, .established, .negated, .negated⟩).1 = .established) ∧
     ((art157Consequences.expected
-      ⟨.established, .established, .negated, .established, .negated⟩).2.1 = .established) ∧
+      ⟨.established, .established, .negated, .established, .established, .negated⟩).2.1 = .established) ∧
     ((art157Consequences.expected
-      ⟨.established, .established, .negated, .established, .negated⟩).2.2 = .established) ∧
+      ⟨.established, .established, .negated, .established, .established, .negated⟩).2.2 = .established) ∧
     ((art157Consequences.expected
-      ⟨.established, .established, .established, .established, .established⟩).1 = .negated) := by
+      ⟨.established, .established, .established, .established, .negated, .established⟩).1 = .negated) := by
   simp [art157Consequences, FactStatus.and, FactStatus.not]
+
+/-- 保持其余事实相同，仅改变“由此造成的损失”：有、无、待核三组对照。 -/
+theorem art157_loss_edges :
+    ((art157Consequences.expected
+      ⟨.established, .established, .negated, .established, .established, .negated⟩).2.2 = .established) ∧
+    ((art157Consequences.expected
+      ⟨.established, .established, .negated, .established, .negated, .negated⟩).2.2 = .negated) ∧
+    ((art157Consequences.expected
+      ⟨.established, .established, .negated, .established, .undetermined, .negated⟩).2.2 = .undetermined) := by
+  decide
 
 -- 逐模型核对主法源条号、款号与主要辅助来源，防止条文错位。
 example :

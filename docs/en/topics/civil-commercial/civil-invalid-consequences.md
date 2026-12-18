@@ -14,7 +14,7 @@ A juristic act resulting from malicious collusion harming another's lawful right
 - **Malicious collusion (Article 154)**: malicious collusion between actor and counterparty plus harm to another's lawful rights renders the act invalid; both must hold.
 - **No binding force from the outset (Article 155)**: an invalid or revoked juristic act has no binding force from the outset.
 - **Partial invalidity (Article 156)**: where part is invalid without affecting other parts, the other parts remain valid; where invalidity affects other parts, this sentence does not establish their validity.
-- **Consequences (Article 157)**: after invalidity, revocation or confirmed non-effectiveness, property obtained is returned; where return is impossible or unnecessary, value compensation is due; a party at fault compensates loss; special statutory provisions govern. Three components record restitution, value compensation and fault liability.
+- **Consequences (Article 157)**: after invalidity, revocation or confirmed non-effectiveness, property obtained is returned; where return is impossible or unnecessary, value compensation is due; a party at fault compensates loss; special statutory provisions govern. Three components record restitution, value compensation and fault liability (requiring both fault and loss caused by the act).
 
 ## Examples and boundaries
 
