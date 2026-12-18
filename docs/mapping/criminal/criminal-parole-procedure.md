@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 第八十条 | 无期徒刑减为有期徒刑的刑期从裁定减刑之日起计算；拟记录的起算日必须等于裁定减刑之日。 | `art80_life_reduction_start_iff`, `art80_life_reduction_start_edges` |
 | 第八十二条 | 假释依照第七十九条程序：执行机关向中级以上人民法院提出建议书、人民法院组成合议庭审理并裁定；非经法定程序不得假释。 | `art82_parole_procedure_iff`, `art82_parole_procedure_edges` |
-| 第八十三条第一款 | 假释考验期限按原判刑种区分：有期徒刑为没有执行完毕的刑期；无期徒刑为十年（120个月）。 | `parole_sentence_kinds_exact`, `art83_parole_term_fixed`, `art83_parole_term_life` |
+| 第八十三条第一款 | 假释考验期限按原判刑种区分：有期徒刑为没有执行完毕的刑期；无期徒刑为十年（120个月）。未执行完毕刑期尚未查明的，应保留待核，不以 0 月或其他数字代入。 | `parole_sentence_kinds_exact`, `art83_parole_term_fixed`, `art83_parole_term_life` |
 | 第八十三条第二款 | 假释考验期限从假释之日起计算；拟记录的起算日必须等于假释之日。 | `art83_parole_start_iff`, `art83_parole_start_edges` |
 | 第八十四条 | 被宣告假释的犯罪分子应当同时遵守四项规定：遵守法律、行政法规并服从监督；按监督机关规定报告活动情况；遵守会客规定；离开所居住的市、县或者迁居报经监督机关批准。 | `art84_compliance_iff`, `art84_compliance_edges` |
 
