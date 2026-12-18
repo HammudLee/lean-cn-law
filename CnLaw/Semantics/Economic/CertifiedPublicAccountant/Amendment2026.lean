@@ -5,8 +5,9 @@ import CnLaw.Kernel.Organization
 # 《中华人民共和国注册会计师法》2026 年修正：报告义务、事务所准入与法律责任
 
 2026-06-26 第十四届全国人民代表大会常务委员会第二十三次会议通过修改决定，
-自 2027-01-01 起施行。本专题核对新法第 19、20、21、22、23、24、26、28、
-34、35、43、45、47、48、50、52 条，法源为
+自 2027-01-01 起施行。本专题正面建模新法第 22、23、26、28、34、35、43、45、
+47、48、50、52 条；第 20、21、24 条只在第 34、35、47、48 条的适用与处罚衔接
+中核对，不单独建模其行为构成。法源为
 https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202609/t20260924_4879693.html
 与 https://www.npc.gov.cn/npc/c2/c30834/202606/t20260626_455830.html。
 
@@ -209,6 +210,13 @@ theorem art23_should_know_readings_unverified :
       art23ShouldKnowReadings.expected.2.status = .unverified := by
   decide
 
+/-- 注册会计师是否“应当知道”未定时，两种候选读法均不进入适用域。 -/
+theorem art23_should_know_readings_need_knowledge :
+    let c := art23ShouldKnowReadings.expected
+    let f : Art23ShouldKnowFacts := ⟨.established, .negated, .undetermined⟩
+    ¬ c.1.applies f ∧ ¬ c.2.applies f := by
+  simp [art23ShouldKnowReadings]
+
 /-! ## 第 26 条 · 有限责任公司形式的条件与证券服务禁止 -/
 
 @[legal_model] structure LlcFacts where
@@ -224,12 +232,12 @@ theorem art23_should_know_readings_unverified :
   ⟨{ source := .inEdition ⟨"cn_05_017", "2027-01-01"⟩ 26 "1"
        "会计师事务所符合下列条件的，可以是负有限责任的法人：（一）不少于三十万元的注册资本；（二）有一定数量的专职从业人员，其中至少有五名注册会计师；（三）国务院财政部门规定的其他条件。"
      methods := [.literal]
-     conclusion := "负有限责任的法人形式须同时满足注册资本不少于三十万元、专职从业人员中至少有五名注册会计师及国务院财政部门规定的其他条件。"
-     scopeNote := "仅判断是否符合第 1 款形式条件；是否可从事特定业务另按第 2 款核对。"
+     conclusion := "负有限责任的会计师事务所须同时满足第 1 款三项形式条件，且不得从事第 2 款禁止的证券服务业务或者法律、行政法规、国务院财政部门规章规定的其他特定业务；任一条件不满足即不符合。"
+     scopeNote := "合并判断第 1 款形式条件与第 2 款业务禁止；证券服务业务及其他特定业务的具体范围另核。"
      supporting := [
        ⟨.inEdition ⟨"cn_05_017", "2027-01-01"⟩ 26 "2"
          "有限责任会计师事务所不得从事证券服务业务以及法律、行政法规、国务院财政部门规章规定其不得从事的关系社会公共利益的其他特定业务。",
-         .relatedProvision, "第 2 款另设业务禁止，不取代第 1 款的形式条件。"⟩,
+         .relatedProvision, "第 2 款另设业务禁止，与本款形式条件合并判断；不取代第 1 款的三项形式条件。"⟩,
        ⟨.inEdition ⟨"cn_05_017", "2014-08-31"⟩ 24 "1"
          "会计师事务所符合下列条件的，可以是负有限责任的法人：",
          .historicalText, "2014 年修正文本第 24 条只列注册资本、专职从业人员中注册会计师人数及其他条件，未在此条规定证券服务业务限制。"⟩]
@@ -352,6 +360,13 @@ theorem art28_rereview_deadline_split :
   unfold art28RereviewDeadlineCandidates
   decide
 
+/-- 第 28 条第 2 款候选的十五日边界：第 15 日仍在类比期限内，第 16 日越界。 -/
+theorem art28_rereview_deadline_boundary :
+    let c := art28RereviewDeadlineCandidates.expected
+    c.1.applies 15 ∧ c.2.applies 15 ∧ c.1.holds 15 ∧ c.2.holds 15 ∧ ¬ c.2.holds 16 := by
+  unfold art28RereviewDeadlineCandidates
+  decide
+
 /-! ## 第 34、35 条 · 规则对会计师事务所的适用与禁止行为范围 -/
 
 @[legal_model] def art34FirmRules : LegalModel (Nat → Bool) :=
@@ -391,6 +406,14 @@ theorem art35_firm_item5_excluded :
      scopeNote := "仅核触发条款范围，不判断处罚种类与幅度；罚款边界另见本专题后文。" },
    fun n => decide (n = 22 ∨ n = 23)⟩
 
+@[legal_model] def art47CpaPenaltyScope : LegalModel (Nat → Bool) :=
+  ⟨{ source := .inEdition ⟨"cn_05_017", "2027-01-01"⟩ 47 "2"
+       "注册会计师违反本法第二十二条、第二十三条规定的，依照本条第一款关于直接负责的主管人员和其他直接责任人员的规定处理，情节严重的，暂停其执行业务一个月至十二个月或者吊销其注册会计师证书。"
+     methods := [.literal]
+     conclusion := "第 47 条第 2 款对注册会计师的处罚以违反第 22 条或第 23 条为前提。"
+     scopeNote := "仅核触发条款范围，不判断责任人员罚款幅度、暂停期间或吊销后果。" },
+   fun n => decide (n = 22 ∨ n = 23)⟩
+
 @[legal_model] def art48FirmPenaltyScope : LegalModel (Nat → Bool) :=
   ⟨{ source := .inEdition ⟨"cn_05_017", "2027-01-01"⟩ 48 "1"
        "会计师事务所违反本法第三十五条规定的，由国务院财政部门或者省、自治区、直辖市人民政府财政部门责令限期改正，给予警告、通报批评，没收违法所得，违法所得十万元以上的，可以并处违法所得一倍以上十倍以下的罚款，没有违法所得或者违法所得不足十万元的，可以并处一百万元以下的罚款；情节严重的，暂停其部分或者全部经营业务一个月至十二个月或者吊销其执业许可。对直接负责的主管人员和其他直接责任人员，责令限期改正，给予警告、通报批评，没收违法所得，可以并处五十万元以下的罚款。"
@@ -413,13 +436,16 @@ theorem art35_firm_item5_excluded :
 theorem art47_48_scope_gap :
     art47FirmPenaltyScope.expected 20 = false ∧
     art47FirmPenaltyScope.expected 21 = false ∧
+    art47CpaPenaltyScope.expected 20 = false ∧
+    art47CpaPenaltyScope.expected 21 = false ∧
     art48FirmPenaltyScope.expected 20 = false ∧
     art48FirmPenaltyScope.expected 21 = false ∧
     art48CpaPenaltyScope.expected 20 = false ∧
     art48CpaPenaltyScope.expected 21 = false ∧
     art34FirmRules.expected 20 = true ∧
     art34FirmRules.expected 21 = true := by
-  simp [art47FirmPenaltyScope, art48FirmPenaltyScope, art48CpaPenaltyScope, art34FirmRules]
+  simp [art47FirmPenaltyScope, art47CpaPenaltyScope, art48FirmPenaltyScope,
+    art48CpaPenaltyScope, art34FirmRules]
 
 /-- 事务所违反第 35 条而受第 48 条处罚时，第 35 条列举的第 24 条第（五）项仍被排除；
 该项对注册会计师个人则由第 48 条第 2 款覆盖。 -/
@@ -428,6 +454,18 @@ theorem art35_penalty_scope_link :
     art48FirmPenaltyScope.expected 35 = true ∧
     art48CpaPenaltyScope.expected 24 = true := by
   simp [art35FirmProhibited, art48FirmPenaltyScope, art48CpaPenaltyScope]
+
+/-- 第 47 条对会计师事务所覆盖第 22、23 条；第 48 条对会计师事务所覆盖第 35 条、
+对注册会计师覆盖第 24 条。 -/
+theorem art47_48_penalty_scope_covered :
+    art47FirmPenaltyScope.expected 22 = true ∧
+      art47FirmPenaltyScope.expected 23 = true ∧
+      art47CpaPenaltyScope.expected 22 = true ∧
+      art47CpaPenaltyScope.expected 23 = true ∧
+      art48FirmPenaltyScope.expected 35 = true ∧
+      art48CpaPenaltyScope.expected 24 = true := by
+  simp [art47FirmPenaltyScope, art47CpaPenaltyScope, art48FirmPenaltyScope,
+    art48CpaPenaltyScope]
 
 /-! ## 第 43、45 条 · 监督检查配合与审计档案出境 -/
 
@@ -703,5 +741,24 @@ theorem art52_bands_meet :
     art52Fine.expected .negated 20000001 = .negated ∧
     art52Fine.expected .established 19999999 = .negated := by
   simp [art52Fine]
+
+-- 逐模块核对主法源条号与款号，防止引用错位或旧版、新版条号混同。
+example :
+    [art22Duty.reading.source, art23ShouldKnowScope.reading.source,
+      art23Item5Violation.reading.source, art23ShouldKnowReadings.reading.source,
+      art26Llc.reading.source, art28Timeliness.reading.source,
+      art28RereviewDeadlineCandidates.reading.source, art34FirmRules.reading.source,
+      art35FirmProhibited.reading.source, art47FirmPenaltyScope.reading.source,
+      art47CpaPenaltyScope.reading.source, art48FirmPenaltyScope.reading.source,
+      art48CpaPenaltyScope.reading.source, art43Breach.reading.source,
+      art45ExportViolation.reading.source, art47FirmFine.reading.source,
+      art48FirmFine.reading.source, art50Fine.reading.source,
+      art47FirmFineMax.reading.source, art48FirmFineMax.reading.source,
+      art50FirmFineMax.reading.source, art52Fine.reading.source].map
+        (fun s => (s.provision.article, s.provision.paragraph)) =
+      [(22, "1"), (23, "3"), (23, "2"), (23, "3"), (26, "1"), (28, "1"), (28, "2"),
+       (34, "1"), (35, "1"), (47, "1"), (47, "2"), (48, "1"), (48, "2"), (43, "1"),
+       (45, "1"), (47, "1"), (48, "1"), (50, "1"), (47, "1"), (48, "1"), (50, "1"),
+       (52, "1")] := rfl
 
 end CnLaw.Semantics.Economic.CertifiedPublicAccountant.Amendment2026
