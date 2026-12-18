@@ -323,6 +323,10 @@ theorem art28_registration_boundaries :
      methods := [.literal]
      conclusion := "本句只设通知期限和“重新审查”义务，没有规定原审批机关在多长期限内完成重新审查，也没有规定逾期后果。"
      scopeNote := "无期限候选是字面缺位，不是认定可以无限拖延；是否受其他程序规范或合理期限原则约束另核。"
+     supporting := [
+       ⟨.inEdition ⟨"cn_05_017", "2014-08-31"⟩ 26 "2"
+         "省、自治区、直辖市人民政府财政部门批准的会计师事务所，应当报国务院财政部门备案。国务院财政部门发现批准不当的，应当自收到备案报告之日起三十日内通知原审批机关重新审查。",
+         .historicalText, "2014 年文本第 26 条第 2 款同样只设通知期限，未规定重新审查完成期限；2026 年将通知期限由三十日缩短为十五日。"⟩]
      externalFacts := ["原审批机关实际完成重新审查的日期，以及是否有其他期限依据。"] },
    let common : Nat → Prop := fun _ => True
    let noCap : CnLaw.Interpretation.Candidate Nat :=
