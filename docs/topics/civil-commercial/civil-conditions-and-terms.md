@@ -30,7 +30,7 @@
 
 ## 范围与验证
 
-- 模型证明的是第158、160条所写类型与效力时点在给定事实输入下的逻辑后果；性质判断、条件成就、期限届至/届满及行为其他效力要件由外部核定，不代替个案裁判。
+- 模型证明的是第158、160条所写类型与效力时点在给定事实输入下的逻辑后果；性质判断、条件成就、期限届至/届满及行为其他效力要件由外部核定，不代替个案裁判。条件成就或期限届至/届满待查时保持未定；性质不许附加时输出否定只表示不能依该条件/期限产生本条效力，不等于基础行为确定无效或确定失效。
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
 - `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsAndTerms.lean --check-downstream`：全量 8/8 变异全部被拦截（0 存活）。

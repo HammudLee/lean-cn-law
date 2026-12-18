@@ -25,6 +25,16 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值否定为否定的通用展开"]
+private theorem not_negated_iff (s : FactStatus) :
+    s.not = .negated ↔ s = .established := by
+  cases s <;> decide
+
+@[legal_auxiliary "三值合取否定的通用展开"]
+private theorem and_negated_iff (a b : FactStatus) :
+    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
+  cases a <;> cases b <;> decide
+
 /-! ## 一、第一百五十八条：附条件民事法律行为 -/
 
 @[legal_model, legal_non_action] inductive ConditionKind where
@@ -64,7 +74,7 @@ theorem condition_kinds_exact (k : ConditionKind) :
        "民事法律行为可以附条件，但是根据其性质不得附条件的除外。附生效条件的民事法律行为，自条件成就时生效。附解除条件的民事法律行为，自条件成就时失效。"
      methods := [.literal]
      conclusion := "依其性质可以附条件的：附生效条件自条件成就时生效，条件未成就时不生效；附解除条件自条件成就时失效，条件未成就时仍有效。"
-     scopeNote := "只核附条件民事法律行为的效力状态；不得附条件的性质判断、条件成就与否及行为其他效力要件由外部核定。"
+     scopeNote := "只核附条件民事法律行为的效力状态；不得附条件的性质判断、条件成就与否及行为其他效力要件由外部核定。性质不允许附加时输出否定仅表示不能依第158条按条件成就产生相应效力，不等同于基础民事法律行为确定无效或确定失效。"
      externalFacts := ["是否依其性质可以附条件，条件是否成就，属于生效条件还是解除条件。"] },
    fun f =>
      match f.kind with
@@ -80,11 +90,29 @@ theorem art158_conditional_effect_iff (f : ConditionalActFacts) :
   unfold art158ConditionalEffect
   cases h : f.kind <;> simp [h, FactStatus.and_eq_established_iff, not_established_iff]
 
+theorem art158_conditional_effect_exact (f : ConditionalActFacts) :
+    art158ConditionalEffect.expected f =
+      match f.kind with
+      | .suspensive => f.naturePermitsCondition.and f.conditionAchieved
+      | .resolutive => f.naturePermitsCondition.and f.conditionAchieved.not := rfl
+
+theorem art158_conditional_effect_negated_iff (f : ConditionalActFacts) :
+    art158ConditionalEffect.expected f = .negated ↔
+      f.naturePermitsCondition = .negated ∨
+        (f.kind = .suspensive ∧ f.conditionAchieved = .negated) ∨
+        (f.kind = .resolutive ∧ f.conditionAchieved = .established) := by
+  unfold art158ConditionalEffect
+  cases h : f.kind <;>
+    simp [h, and_negated_iff, not_negated_iff]
+
 theorem art158_conditional_edges :
     art158ConditionalEffect.expected ⟨.suspensive, .established, .established⟩ = .established ∧
     art158ConditionalEffect.expected ⟨.suspensive, .established, .negated⟩ = .negated ∧
     art158ConditionalEffect.expected ⟨.resolutive, .established, .established⟩ = .negated ∧
-    art158ConditionalEffect.expected ⟨.resolutive, .established, .negated⟩ = .established := by
+    art158ConditionalEffect.expected ⟨.resolutive, .established, .negated⟩ = .established ∧
+    art158ConditionalEffect.expected ⟨.resolutive, .established, .undetermined⟩ = .undetermined ∧
+    art158ConditionalEffect.expected ⟨.suspensive, .established, .undetermined⟩ = .undetermined ∧
+    art158ConditionalEffect.expected ⟨.resolutive, .negated, .established⟩ = .negated := by
   decide
 
 /-! ## 二、第一百六十条：附期限民事法律行为 -/
@@ -126,7 +154,7 @@ theorem term_kinds_exact (k : TermKind) :
        "民事法律行为可以附期限，但是根据其性质不得附期限的除外。附生效期限的民事法律行为，自期限届至时生效。附终止期限的民事法律行为，自期限届满时失效。"
      methods := [.literal]
      conclusion := "依其性质可以附期限的：附生效期限自期限届至时生效，未届至时不生效；附终止期限自期限届满时失效，未届满时仍有效。"
-     scopeNote := "只核附期限民事法律行为的效力状态；不得附期限的性质判断、期限届至或届满及行为其他效力要件由外部核定。"
+     scopeNote := "只核附期限民事法律行为的效力状态；不得附期限的性质判断、期限届至或届满及行为其他效力要件由外部核定。性质不允许附加时输出否定仅表示不能依第160条按期限届至/届满产生相应效力，不等同于基础民事法律行为确定无效或确定失效。"
      externalFacts := ["是否依其性质可以附期限，期限是否届至或届满，属于生效期限还是终止期限。"] },
    fun f =>
      match f.kind with
@@ -142,11 +170,29 @@ theorem art160_term_effect_iff (f : TermActFacts) :
   unfold art160TermEffect
   cases h : f.kind <;> simp [h, FactStatus.and_eq_established_iff, not_established_iff]
 
+theorem art160_term_effect_exact (f : TermActFacts) :
+    art160TermEffect.expected f =
+      match f.kind with
+      | .suspensive => f.naturePermitsTerm.and f.termReached
+      | .terminating => f.naturePermitsTerm.and f.termReached.not := rfl
+
+theorem art160_term_effect_negated_iff (f : TermActFacts) :
+    art160TermEffect.expected f = .negated ↔
+      f.naturePermitsTerm = .negated ∨
+        (f.kind = .suspensive ∧ f.termReached = .negated) ∨
+        (f.kind = .terminating ∧ f.termReached = .established) := by
+  unfold art160TermEffect
+  cases h : f.kind <;>
+    simp [h, and_negated_iff, not_negated_iff]
+
 theorem art160_term_edges :
     art160TermEffect.expected ⟨.suspensive, .established, .established⟩ = .established ∧
     art160TermEffect.expected ⟨.suspensive, .established, .negated⟩ = .negated ∧
     art160TermEffect.expected ⟨.terminating, .established, .established⟩ = .negated ∧
-    art160TermEffect.expected ⟨.terminating, .established, .negated⟩ = .established := by
+    art160TermEffect.expected ⟨.terminating, .established, .negated⟩ = .established ∧
+    art160TermEffect.expected ⟨.terminating, .established, .undetermined⟩ = .undetermined ∧
+    art160TermEffect.expected ⟨.suspensive, .established, .undetermined⟩ = .undetermined ∧
+    art160TermEffect.expected ⟨.terminating, .negated, .established⟩ = .negated := by
   decide
 
 -- 逐模型核对主法源条号、款号与主要辅助来源，防止条文错位。
