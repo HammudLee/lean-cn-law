@@ -30,6 +30,16 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值合取否定的通用展开"]
+private theorem and_negated_iff (a b : FactStatus) :
+    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
+  cases a <;> cases b <;> decide
+
+@[legal_auxiliary "三值否定为否定的通用展开"]
+private theorem not_negated_iff (s : FactStatus) :
+    s.not = .negated ↔ s = .established := by
+  cases s <;> decide
+
 @[legal_auxiliary "三值合取被否定项吸收的通用展开"]
 private theorem and_negated_right (a : FactStatus) :
     a.and .negated = .negated := by
@@ -82,6 +92,14 @@ theorem art27_range_iff (s : FactStatus) :
     ((art27Disposition.expected s).2.2 = .established ↔ s = .established) := by
   cases s <;> decide
 
+theorem art27_range_exact (s : FactStatus) :
+    art27Disposition.expected s = (s, s, s) := rfl
+
+theorem art27_disposition_undetermined_exact :
+    let x := art27Disposition.expected .undetermined
+    x.1 = .undetermined ∧ x.2.1 = .undetermined ∧ x.2.2 = .undetermined := by
+  decide
+
 theorem art27_range_edges :
     (art27Disposition.expected .established).1 = .established ∧
     (art27Disposition.expected .established).2.1 = .established ∧
@@ -120,7 +138,7 @@ theorem art28_coerced_iff (f : CoercedFacts) :
        "对于被胁迫参加犯罪的，应当按照他的犯罪情节减轻处罚或者免除处罚。"
      methods := [.literal]
      conclusion := "被胁迫参加犯罪的，应当根据犯罪情节在减轻处罚或者免除处罚之间选择；第二十八条未将从轻处罚列入本条法定范围。"
-     scopeNote := "只列第二十八条第二款的法定处罚范围；不排除其他条文规定的从轻情节，也不判断犯罪情节轻重与个案选择。"
+     scopeNote := "只列第二十八条的法定处罚范围；不排除其他条文规定的从轻情节，也不判断犯罪情节轻重与个案选择。"
      externalFacts := ["被胁迫参加犯罪是否成立、犯罪情节以及减轻或免除的选择。"] },
    fun coerced => (.negated, coerced, coerced)⟩
 
@@ -194,6 +212,12 @@ theorem art29_age_boundary :
     art29MinorAggravation.expected ⟨.established, 18, .established⟩ = .negated := by
   decide
 
+/-- 教唆事实未定时，未满十八周岁从重位为未定，已满十八周岁为否定。 -/
+theorem art29_minor_aggravation_undetermined_edges :
+    art29MinorAggravation.expected ⟨.undetermined, 17, .negated⟩ = .undetermined ∧
+    art29MinorAggravation.expected ⟨.undetermined, 18, .negated⟩ = .negated := by
+  decide
+
 /-- 被教唆的人没有犯被教唆的罪的，可以从轻或者减轻处罚；两项均属许可而非必须。 -/
 @[legal_model] def art29NoCrimeLeniency :
     LegalModel (InstigatorFacts → FactStatus × FactStatus) :=
@@ -217,6 +241,23 @@ theorem art29_no_crime_iff (f : InstigatorFacts) :
   unfold art29NoCrimeLeniency
   simp only [FactStatus.and_eq_established_iff, not_established_iff]
   constructor <;> grind
+
+/-- 第29条第2款两位从宽许可的完整三值等式及否定充要条件。 -/
+theorem art29_no_crime_exact (f : InstigatorFacts) :
+    (art29NoCrimeLeniency.expected f).1 =
+      f.instigatedOther.and f.committedInstigatedCrime.not ∧
+    (art29NoCrimeLeniency.expected f).2 =
+      f.instigatedOther.and f.committedInstigatedCrime.not := by
+  simp [art29NoCrimeLeniency]
+
+theorem art29_no_crime_negated_iff (f : InstigatorFacts) :
+    ((art29NoCrimeLeniency.expected f).1 = .negated ↔
+      f.instigatedOther = .negated ∨
+        f.committedInstigatedCrime = .established) ∧
+    ((art29NoCrimeLeniency.expected f).2 = .negated ↔
+      f.instigatedOther = .negated ∨
+        f.committedInstigatedCrime = .established) := by
+  simp [art29NoCrimeLeniency, and_negated_iff, not_negated_iff]
 
 /-- 教唆不满十八周岁的人犯罪且被教唆人没有犯被教唆的罪时，
 从重处罚与可以从轻、减轻的许可可以同时成立，法条未规定二者自动抵消。 -/
