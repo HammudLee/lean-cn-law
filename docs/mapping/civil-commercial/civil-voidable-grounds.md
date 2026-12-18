@@ -2,7 +2,7 @@
 
 [《中华人民共和国民法典》](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml)（2020-05-28 通过，2021-01-01 施行，`cn_03_001`）第一百四十七条、第一百四十八条、第一百五十一条：重大误解、一方欺诈与显失公平的可撤销事由。第三人欺诈（第149条）、胁迫（第150条）、撤销权除斥期间（第152条）另见既有 `ThirdPartyFraudVoidable`、`DuressRevocableWindow`、`CivilTimeLimits` 模块，本专题不重复。
 
-模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · 命名空间 `CnLaw.Semantics.VoidableGrounds`。
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · 命名空间 `CnLaw.Semantics.CivilCommercial.VoidableGrounds`。
 
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |

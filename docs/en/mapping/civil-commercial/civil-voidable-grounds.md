@@ -2,7 +2,7 @@
 
 The [Civil Code of the PRC](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml) (adopted 2020-05-28, effective 2021-01-01, `cn_03_001`), Articles 147, 148 and 151: material mistake, fraud by one party, and manifest unfairness as grounds for revocation. Third-party fraud (Article 149), duress (Article 150) and revocation periods (Article 152) are covered by the existing `ThirdPartyFraudVoidable`, `DuressRevocableWindow` and `CivilTimeLimits` modules and are not duplicated here.
 
-Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · namespace `CnLaw.Semantics.VoidableGrounds`.
+Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · namespace `CnLaw.Semantics.CivilCommercial.VoidableGrounds`.
 
 | Provision | Conditions, consequences and limits | Proofs |
 | --- | --- | --- |
