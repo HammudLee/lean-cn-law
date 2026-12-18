@@ -79,6 +79,16 @@ theorem unit_subjects_exact (u : UnitKind) :
      externalFacts := ["是否属于所列单位、是否实施危害社会的行为、法律是否规定为单位犯罪。"] },
    fun f => f.listedUnit.and (f.harmfulSocialAct.and f.lawProvidesUnitCrime)⟩
 
+theorem art30_unit_liability_exact (f : UnitCrimeFacts) :
+    art30UnitLiability.expected f =
+      f.listedUnit.and (f.harmfulSocialAct.and f.lawProvidesUnitCrime) := rfl
+
+/-- 主体和行为成立、法定依据待核时，第30条责任必须保持未定。 -/
+theorem art30_unit_liability_undetermined_edges :
+    art30UnitLiability.expected ⟨.established, .established, .undetermined⟩ =
+      .undetermined := by
+  decide
+
 theorem art30_unit_liability_iff (f : UnitCrimeFacts) :
     art30UnitLiability.expected f = .established ↔
       f.listedUnit = .established ∧ f.harmfulSocialAct = .established ∧
@@ -113,6 +123,18 @@ theorem art30_unit_liability_edges :
      let general := f.unitCrimeEstablished.and f.specialProvisionExists.not
      let special := f.unitCrimeEstablished.and f.specialProvisionExists
      (general, general, special)⟩
+
+theorem art31_punishment_exact (f : UnitPenaltyFacts) :
+    art31Punishment.expected f =
+      (f.unitCrimeEstablished.and f.specialProvisionExists.not,
+        f.unitCrimeEstablished.and f.specialProvisionExists.not,
+        f.unitCrimeEstablished.and f.specialProvisionExists) := rfl
+
+/-- 单位犯罪成立而特别规定是否存在待核时，三个分量必须全部保持未定。 -/
+theorem art31_punishment_undetermined_edges :
+    art31Punishment.expected ⟨.established, .undetermined⟩ =
+      (.undetermined, .undetermined, .undetermined) := by
+  decide
 
 theorem art31_punishment_iff (f : UnitPenaltyFacts) :
     ((art31Punishment.expected f).1 = .established ↔

@@ -7,8 +7,8 @@
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
 | 第三十条（主体类型） | 单位犯罪主体类型包括公司、企业、事业单位、机关、团体五类；已使用 `UnitKind` 枚举与 `EnumerationMapping` 逐项绑定。 | `unit_subjects_exact` |
-| 第三十条（责任成立） | 属于所列单位之一、实施危害社会的行为，且法律规定为单位犯罪的，应当负刑事责任；任一要件不成立即不成立本条单位犯罪责任。 | `art30_unit_liability_iff`, `art30_unit_liability_edges` |
-| 第三十一条（一般双罚制） | 单位犯罪成立且本法分则和其他法律没有另有规定的，对单位判处罚金，并对直接负责的主管人员和其他直接责任人员判处刑罚。 | `art31_punishment_iff`, `art31_punishment_edges` |
+| 第三十条（责任成立） | 属于所列单位之一、实施危害社会的行为，且法律规定为单位犯罪的，应当负刑事责任；任一要件不成立即不成立本条单位犯罪责任。 | `art30_unit_liability_iff`, `art30_unit_liability_exact`, `art30_unit_liability_undetermined_edges`, `art30_unit_liability_edges` |
+| 第三十一条（一般双罚制） | 单位犯罪成立且本法分则和其他法律没有另有规定的，对单位判处罚金，并对直接负责的主管人员和其他直接责任人员判处刑罚。 | `art31_punishment_iff`, `art31_punishment_exact`, `art31_punishment_undetermined_edges`, `art31_punishment_edges` |
 | 第三十一条（特别规定优先） | 本法分则和其他法律另有规定时，一般双罚制不直接适用，特别规定优先。 | `art31_special_displaces_general`, `art31_no_unit_crime` |
 
 **未纳入本模块。** 单位人格认定、单位内部机构与分支机构的单位犯罪主体资格、村民委员会等组织是否属于所列五类主体、危害社会行为的具体罪名、直接负责的主管人员和其他直接责任人员的具体范围、分则或其他法律特别规定的具体内容、单位变更或注销后的责任承继、单位自首与合规从宽，以及个案裁量。
