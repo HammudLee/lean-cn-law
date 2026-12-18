@@ -218,7 +218,7 @@ theorem art36_compensation_iff (f : LossCompensationFacts) :
   fined : FactStatus
   /-- 其财产不足以全部支付。 -/
   propertyInsufficientForAll : FactStatus
-  /-- 是否被判处没收财产。 -/
+  /-- 是否被判处没收财产刑（须由第36条第二款刑罚事实核定，不能由第64条对犯罪工具或违禁品的没收自动推定）。 -/
   confiscation : FactStatus
   deriving DecidableEq, Repr
 
@@ -228,7 +228,7 @@ theorem art36_compensation_iff (f : LossCompensationFacts) :
        "承担民事赔偿责任的犯罪分子，同时被判处罚金，其财产不足以全部支付的，或者被判处没收财产的，应当先承担对被害人的民事赔偿责任。"
      methods := [.literal]
      conclusion := "承担民事赔偿责任，同时被判处罚金且财产不足以全部支付，或者被判处没收财产的，应当先承担对被害人的民事赔偿责任。"
-     scopeNote := "只核第三十六条第二款的民事赔偿优先条件；罚金与没收财产的执行顺序、财产不足以全部支付的认定及其他债权竞合另核。"
+     scopeNote := "只核第三十六条第二款的民事赔偿优先条件；第64条对犯罪工具、违禁品的没收不自动构成本款所称没收财产刑；罚金与没收财产的执行顺序、财产不足以全部支付的认定及其他债权竞合另核。"
      externalFacts := ["是否承担民事赔偿责任，是否同时被判处罚金且财产不足以全部支付，是否被判处没收财产。"] },
    fun f =>
      let fineBranch := f.fined.and f.propertyInsufficientForAll
