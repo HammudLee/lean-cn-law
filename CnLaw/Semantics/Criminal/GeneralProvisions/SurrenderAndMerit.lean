@@ -641,4 +641,20 @@ example :
        (68, .plain, "1"), (68, .plain, "1"), (4, .plain, "四"), (5, .plain, "五"),
        (68, .plain, "1")] := rfl
 
+
+-- 逐模型核对辅助司法解释法源的条号/部分序号，防止 supporting 引文错位。
+example :
+    [art67p1Surrender.reading, art67p1Leniency.reading,
+      art67SuspiciousRoute.reading, art67RelativeSurrender.reading,
+      art67MainFacts.reading, art67IdentityTruthful.reading,
+      art67Recantation.reading, art67JointOffender.reading,
+      art68Merit.reading, art68MajorMerit.reading, art68MeritSourceValid.reading,
+      art68AssistArrest.reading, art68Leniency.reading].map
+        (fun r => r.supporting.map
+          (fun s => (s.source.provision.article.base, s.source.provision.paragraph))) =
+      [[(1, "1")], [(1, "3"), (8, "八")], [(67, "1")], [(1, "1.1")],
+       [(2, "二"), (1, "1.2")], [], [], [], [(5, "5")],
+       [(7, "7"), (7, "7.2")], [(4, "四"), (4, "四")], [(5, "五")],
+       [(8, "八")]] := rfl
+
 end CnLaw.Semantics.CriminalSurrenderAndMerit
