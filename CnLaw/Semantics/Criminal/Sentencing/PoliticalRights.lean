@@ -30,6 +30,16 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值合取否定的通用展开"]
+private theorem and_negated_iff (a b : FactStatus) :
+    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
+  cases a <;> cases b <;> decide
+
+@[legal_auxiliary "三值否定为否定的通用展开"]
+private theorem not_negated_iff (s : FactStatus) :
+    s.not = .negated ↔ s = .established := by
+  cases s <;> decide
+
 @[legal_auxiliary "三值布尔提升成立的充要条件"]
 private theorem ofBool_established_iff (b : Bool) :
     FactStatus.ofBool b = .established ↔ b = true := by
@@ -165,6 +175,17 @@ theorem art55_control_attachment_edges :
      let must := f.nationalSecurityCrime
      let may := f.nationalSecurityCrime.or f.seriousPublicOrderViolentCrime
      (must, may)⟩
+
+theorem art56_attachment_exact (f : AttachmentFacts) :
+    art56Attachment.expected f =
+      (f.nationalSecurityCrime,
+        f.nationalSecurityCrime.or f.seriousPublicOrderViolentCrime) := rfl
+
+/-- 仅国安事实待核时，应当附加位必须保持未定。 -/
+theorem art56_national_security_undetermined :
+    (art56Attachment.expected ⟨.undetermined, .negated⟩).1 = .undetermined ∧
+    (art56Attachment.expected ⟨.undetermined, .negated⟩).2 = .undetermined := by
+  decide
 
 theorem art56_attachment_iff (f : AttachmentFacts) :
     ((art56Attachment.expected f).1 = .established ↔
@@ -357,10 +378,22 @@ theorem art58_compliance_iff (f : ComplianceFacts) :
   unfold art58Compliance
   simp only [FactStatus.and_eq_established_iff, not_established_iff]
 
+theorem art58_compliance_exact (f : ComplianceFacts) :
+    art58Compliance.expected f =
+      f.obeysSupervision.and f.exercisesArticle54Right.not := rfl
+
+/-- 服从监督已证、是否行使权利未知时必须保持未定，不能折为违反。 -/
+theorem art58_compliance_negated_iff (f : ComplianceFacts) :
+    art58Compliance.expected f = .negated ↔
+      f.obeysSupervision = .negated ∨
+        f.exercisesArticle54Right = .established := by
+  simp [art58Compliance, and_negated_iff, not_negated_iff]
+
 theorem art58_compliance_edges :
     art58Compliance.expected ⟨.established, .negated⟩ = .established ∧
     art58Compliance.expected ⟨.established, .established⟩ = .negated ∧
-    art58Compliance.expected ⟨.negated, .negated⟩ = .negated := by
+    art58Compliance.expected ⟨.negated, .negated⟩ = .negated ∧
+    art58Compliance.expected ⟨.established, .undetermined⟩ = .undetermined := by
   decide
 
 -- 逐模型核对主法源条号、款号与主要辅助来源，防止条文错位。
