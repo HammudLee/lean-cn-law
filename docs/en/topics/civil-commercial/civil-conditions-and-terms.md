@@ -30,7 +30,7 @@ A juristic act may be subject to a condition or a term unless its nature prohibi
 
 ## Scope and verification
 
-- Proofs establish logical consequences of the kinds and timing rules in Articles 158 and 160 on given facts; nature, fulfillment, arrival/expiry and other validity requirements are determined externally, and the model does not replace individual adjudication.
+- Proofs establish logical consequences of the kinds and timing rules in Articles 158 and 160 on given facts; nature, fulfillment, arrival/expiry and other validity requirements are determined externally, and the model does not replace individual adjudication. Pending fulfillment/arrival or expiry stays undetermined; a negated output where the nature prohibits attachment only means the Article 158/160 effect cannot be produced through that condition/term, not that the underlying act is definitely invalid or has definitely lapsed.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
 - `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsAndTerms.lean --check-downstream` kills 8/8 exhaustive mutants (0 survived).
