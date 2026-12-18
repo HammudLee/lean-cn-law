@@ -40,6 +40,11 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值析取否定的通用展开"]
+private theorem or_negated_iff (a b : FactStatus) :
+    a.or b = .negated ↔ a = .negated ∧ b = .negated := by
+  cases a <;> cases b <;> decide
+
 @[legal_auxiliary "三值合取否定的通用展开"]
 private theorem and_negated_iff (a b : FactStatus) :
     a.and b = .negated ↔ a = .negated ∨ b = .negated := by
@@ -418,15 +423,18 @@ theorem art68_merit_edges :
     art68Merit.expected ⟨.negated, .negated, .negated, .negated, .established⟩ = .established := by
   decide
 
-/-- 重大立功：1998 年解释第七条列明的重大表现，且符合“可能判处无期徒刑以上刑罚
-或者案件在本省、自治区、直辖市或者全国范围内有较大影响等”一般标准之一。 -/
+/-- 重大立功：1998 年解释第七条第一款前四项案件类重大表现适用第二款案件标准；
+第五项“对国家和社会有其他重大贡献”不套用该案件标准。 -/
 @[legal_model] structure MajorMeritFacts where
-  /-- 是否具有检举揭发重大犯罪、提供侦破重大案件重要线索、阻止重大犯罪、
-  协助抓捕重大犯罪嫌疑人或对国家社会有其他重大贡献之一。 -/
-  majorConduct : FactStatus
+  /-- 检举揭发重大犯罪、提供侦破重大案件重要线索、阻止重大犯罪、
+  协助抓捕重大犯罪嫌疑人等案件类重大表现之一。 -/
+  majorCaseConduct : FactStatus
   possibleLifeOrAbove : FactStatus
   significantInfluence : FactStatus
+  /-- 案件类重大标准的“等情形”外部输入。 -/
   otherMajorStandard : FactStatus
+  /-- 对国家和社会有其他重大贡献等非案件类重大表现。 -/
+  otherMajorContribution : FactStatus
   deriving DecidableEq, Repr
 
 @[legal_model] def art68MajorMerit :
@@ -434,8 +442,8 @@ theorem art68_merit_edges :
   ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 68 "1"
        "有重大立功表现的，可以减轻或者免除处罚。"
      methods := [.literal, .systematic]
-     conclusion := "重大立功须具有 1998 年解释第七条列明的重大表现，并符合可能判处无期徒刑以上刑罚、案件在本省或全国有较大影响等一般标准之一。"
-     scopeNote := "只按 1998 年解释第七条明列的一般标准建模；“等”所指的其他重大情形保留为 otherMajorStandard 外部输入，不因其未列而否定。"
+     conclusion := "检举揭发重大犯罪、提供侦破重大案件重要线索、阻止重大犯罪、协助抓捕重大犯罪嫌疑人等案件类重大表现，须符合可能判处无期徒刑以上刑罚、案件在本省或全国有较大影响等案件标准之一；对国家和社会有其他重大贡献等非案件类表现，不要求套用案件标准，单独成立即可认定重大立功。"
+     scopeNote := "按 1998 年解释第七条区分案件类与非案件类重大表现：第二款案件标准只约束前四项“重大犯罪、重大案件、重大犯罪嫌疑人”；第五项其他重大贡献独立判断，不把案件标准额外加给其他重大贡献；案件标准的“等情形”保留为 otherMajorStandard 外部输入。"
      supporting := [
        ⟨⟨⟨.pending "spc-1998-8" "最高人民法院关于处理自首和立功具体应用法律若干问题的解释",
            "1998-05-09", 7, "7"⟩,
@@ -444,25 +452,61 @@ theorem art68_merit_edges :
        ⟨⟨⟨.pending "spc-1998-8" "最高人民法院关于处理自首和立功具体应用法律若干问题的解释",
            "1998-05-09", 7, "7.2"⟩,
          "前款所称“重大犯罪”、“重大案件”、“重大犯罪嫌疑人”的标准，一般是指犯罪嫌疑人、被告人可能被判处无期徒刑以上刑罚或者案件在本省、自治区、直辖市或者全国范围内有较大影响等情形。"⟩,
-         .authoritativeInterpretation, "1998 年解释第七条第二款规定“重大”的一般标准。"⟩]
-     externalFacts := ["是否具有重大表现，是否可能判处无期徒刑以上刑罚，案件是否有较大影响，是否属于其他重大情形。"] },
+         .authoritativeInterpretation, "1998 年解释第七条第二款规定“重大”的一般标准只适用于前款所列重大犯罪、重大案件、重大犯罪嫌疑人。"⟩]
+     externalFacts := ["是否具有案件类重大表现，是否可能判处无期徒刑以上刑罚，案件是否有较大影响，案件标准是否属于其他重大情形，是否对国家和社会有其他重大贡献。"] },
    fun f =>
-     f.majorConduct.and
-       (f.possibleLifeOrAbove.or (f.significantInfluence.or f.otherMajorStandard))⟩
+     let caseStandard :=
+       f.possibleLifeOrAbove.or (f.significantInfluence.or f.otherMajorStandard)
+     let caseMajor := f.majorCaseConduct.and caseStandard
+     caseMajor.or f.otherMajorContribution⟩
+
+theorem art68_major_merit_exact (f : MajorMeritFacts) :
+    art68MajorMerit.expected f =
+      (f.majorCaseConduct.and
+        (f.possibleLifeOrAbove.or
+          (f.significantInfluence.or f.otherMajorStandard))).or
+        f.otherMajorContribution := rfl
 
 theorem art68_major_merit_iff (f : MajorMeritFacts) :
     art68MajorMerit.expected f = .established ↔
-      f.majorConduct = .established ∧
+      (f.majorCaseConduct = .established ∧
         (f.possibleLifeOrAbove = .established ∨
           f.significantInfluence = .established ∨
-          f.otherMajorStandard = .established) := by
+          f.otherMajorStandard = .established)) ∨
+      f.otherMajorContribution = .established := by
   simp [art68MajorMerit, FactStatus.and_eq_established_iff, either_iff]
 
+theorem art68_major_merit_negated_iff (f : MajorMeritFacts) :
+    art68MajorMerit.expected f = .negated ↔
+      f.otherMajorContribution = .negated ∧
+        (f.majorCaseConduct = .negated ∨
+          (f.possibleLifeOrAbove = .negated ∧
+            f.significantInfluence = .negated ∧
+            f.otherMajorStandard = .negated)) := by
+  simp [art68MajorMerit, and_negated_iff, or_negated_iff]
+  constructor <;> intro h <;> exact ⟨h.2, h.1⟩
+
 theorem art68_major_merit_edges :
-    art68MajorMerit.expected ⟨.established, .established, .negated, .negated⟩ = .established ∧
-    art68MajorMerit.expected ⟨.established, .negated, .established, .negated⟩ = .established ∧
-    art68MajorMerit.expected ⟨.established, .negated, .negated, .negated⟩ = .negated ∧
-    art68MajorMerit.expected ⟨.negated, .established, .negated, .negated⟩ = .negated := by
+    art68MajorMerit.expected
+      ⟨.established, .established, .negated, .negated, .negated⟩ = .established ∧
+    art68MajorMerit.expected
+      ⟨.established, .negated, .established, .negated, .negated⟩ = .established ∧
+    art68MajorMerit.expected
+      ⟨.established, .negated, .negated, .established, .negated⟩ = .established ∧
+    art68MajorMerit.expected
+      ⟨.established, .negated, .negated, .negated, .negated⟩ = .negated ∧
+    art68MajorMerit.expected
+      ⟨.negated, .established, .negated, .negated, .negated⟩ = .negated ∧
+    art68MajorMerit.expected
+      ⟨.negated, .negated, .negated, .negated, .established⟩ = .established := by
+  decide
+
+/-- 非案件类其他重大贡献独立成立；案件标准全否不影响其认定。 -/
+theorem art68_other_major_contribution_independent :
+    art68MajorMerit.expected
+      ⟨.negated, .negated, .negated, .negated, .established⟩ = .established ∧
+    art68MajorMerit.expected
+      ⟨.established, .negated, .negated, .negated, .established⟩ = .established := by
   decide
 
 /-- 2010 年意见第四部分：通过非法手段、违反监管规定、职务获取或亲友提供的
