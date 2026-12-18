@@ -11,7 +11,7 @@ Necessity and self-defence are separated by one line: self-defence responds to a
 
 ## Boundaries proved by the model
 
-- **Justified necessity (Article 21(1)–(3))**: protecting state, public, own or another's personal, property or other rights; ongoing danger; unavoidable; causing damage; not simultaneously exceeding the necessary limit and causing undue damage; and not a special-duty person avoiding danger to themselves. All satisfied → no criminal liability.
+- **Justified necessity (Article 21(1)–(3))**: protecting state, public, own or another's personal, property or other rights; ongoing danger; unavoidable; causing damage; not simultaneously exceeding the necessary limit and causing undue damage (either element clearly negated excludes excess; if one is undetermined and the other holds, both results remain pending); and not a special-duty person avoiding danger to themselves. All satisfied → no criminal liability.
 - **Excessive necessity (Article 21(2))**: with the basic necessity elements, exceeding the necessary limit and causing undue damage → criminal liability is required.
 - **Sentencing range (Article 21(2))**: choose between mitigated punishment and exemption; paragraph 2 does not list lighter punishment.
 - **Mutual exclusion**: on the same facts, justified necessity (no liability) and excessive necessity (liability) cannot both hold.

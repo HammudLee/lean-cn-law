@@ -67,7 +67,7 @@ private def specialDutyBar (f : NecessityFacts) : FactStatus :=
        "为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在发生的危险，不得已采取的紧急避险行为，造成损害的，不负刑事责任。"
      methods := [.literal]
      conclusion := "为保护国家、公共利益、本人或者他人的人身、财产和其他权利，免受正在发生的危险，不得已采取避险行为造成损害，且未超过必要限度造成不应有损害、又不属于特定责任人员为避免本人危险的，不负刑事责任。"
-     scopeNote := "把第二十一条第二款的过当情形与第三款的特定责任人员排除并入正当紧急避险的判断；未超过必要限度与未造成不应有损害分列，二者须同时被否定才成立正当紧急避险。"
+     scopeNote := "把第二十一条第二款的过当情形与第三款的特定责任人员排除并入正当紧急避险的判断；超过必要限度与造成不应有损害有一项已明确否定即可排除过当，仅有一项未定且另一项成立时仍待核。"
      supporting := [
        ⟨.inEdition ⟨"cn_08_001", "2024-03-01"⟩ 21 "2"
          "紧急避险超过必要限度造成不应有的损害的，应当负刑事责任，但是应当减轻或者免除处罚。",
@@ -140,6 +140,25 @@ theorem art21_excessive_edges :
     art21ExcessiveLiability.expected
       ⟨.established, .established, .established, .established,
         .established, .established, .established, .established⟩ = .negated := by
+  decide
+
+/-- 未定对照：一项明确否定即可排除过当；仅一项未定且另一项成立时，正当与过当均待核。 -/
+theorem art21_excess_undetermined_edges :
+    let oneNegated : NecessityFacts :=
+      ⟨.established, .established, .established, .established,
+        .negated, .undetermined, .negated, .negated⟩
+    let oneUndetermined : NecessityFacts :=
+      ⟨.established, .established, .established, .established,
+        .established, .undetermined, .negated, .negated⟩
+    let otherUndetermined : NecessityFacts :=
+      ⟨.established, .established, .established, .established,
+        .undetermined, .negated, .negated, .negated⟩
+    art21Justification.expected oneNegated = .established ∧
+      art21ExcessiveLiability.expected oneNegated = .negated ∧
+      art21Justification.expected oneUndetermined = .undetermined ∧
+      art21ExcessiveLiability.expected oneUndetermined = .undetermined ∧
+      art21Justification.expected otherUndetermined = .established ∧
+      art21ExcessiveLiability.expected otherUndetermined = .negated := by
   decide
 
 /-- 超过必要限度但未造成不应有损害的，仍不落入第二十一条第二款的过当责任。 -/
