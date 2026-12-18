@@ -20,7 +20,8 @@ Whether an actor is a mentally ill person unable to recognize or control their c
 ## Examples and boundaries
 
 - A mentally ill person who cannot recognize or control their conduct but lacks statutory confirmation: Article 18(1) exclusion is not established.
-- Incapacity to recognize or control is undetermined while statutory confirmation is established: the exclusion remains undetermined.
+- Inability to recognize is established while inability to control is undetermined, with statutory confirmation established: one confirmed barrier suffices, so the exclusion is established.
+- Both inability to recognize and inability to control are undetermined while statutory confirmation is established: the exclusion remains undetermined.
 - Exclusion established while “where necessary” is undetermined: the family/guardian custody and medical-care duty is established; government compulsory medical treatment remains undetermined.
 - A person who has not completely lost capacity commits a crime: criminal liability is required and discretionary lighter/mitigated punishment is permitted; leniency is not mandatory.
 - An intoxicated person commits a crime: criminal liability is required; intoxication alone does not excuse.

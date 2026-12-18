@@ -56,6 +56,19 @@ private theorem not_established_iff (s : FactStatus) :
      f.mentalIllness.and
        ((f.cannotRecognize.or f.cannotControl).and f.confirmedByStatutoryProcedure)⟩
 
+theorem art18_no_liability_exact (f : NoCapacityFacts) :
+    art18NoLiability.expected f =
+      f.mentalIllness.and
+        ((f.cannotRecognize.or f.cannotControl).and
+          f.confirmedByStatutoryProcedure) := rfl
+
+theorem art18_no_liability_undetermined_edges :
+    art18NoLiability.expected
+      ⟨.established, .established, .undetermined, .established⟩ = .established ∧
+    art18NoLiability.expected
+      ⟨.established, .undetermined, .undetermined, .established⟩ = .undetermined := by
+  decide
+
 theorem art18_no_liability_iff (f : NoCapacityFacts) :
     art18NoLiability.expected f = .established ↔
       f.mentalIllness = .established ∧
@@ -76,6 +89,10 @@ theorem art18_no_liability_iff (f : NoCapacityFacts) :
      externalFacts := ["是否已确认不负刑事责任，是否属于必要的时候由政府强制医疗。"] },
    fun noLiability necessary =>
      (noLiability, noLiability.and necessary)⟩
+
+theorem art18_measures_exact (noLiability necessary : FactStatus) :
+    art18Measures.expected noLiability necessary =
+      (noLiability, noLiability.and necessary) := rfl
 
 theorem art18_measures_iff (noLiability necessary : FactStatus) :
     ((art18Measures.expected noLiability necessary).1 = .established ↔
@@ -128,7 +145,7 @@ theorem art18_intermittent_edges :
        "尚未完全丧失辨认或者控制自己行为能力的精神病人犯罪的，应当负刑事责任，但是可以从轻或者减轻处罚。"
      methods := [.literal]
      conclusion := "尚未完全丧失辨认或者控制自己行为能力的精神病人犯罪的，应当负刑事责任，并可以从轻或者减轻处罚；责任成立与从宽许可均以精神病人及尚未完全丧失辨认控制能力为前提。"
-     scopeNote := "第一分量表示应当负刑事责任，第二、三分量分别表示可以从轻、可以从轻或者减轻中的许可是否成立；不表示必须从宽，也不判断具体幅度。"
+     scopeNote := "第一分量表示应当负刑事责任，第二、三分量分别表示可以从轻许可、可以减轻许可是否成立；不表示必须从宽，也不判断具体幅度。"
      externalFacts := ["是否属于精神病人，是否尚未完全丧失辨认或者控制自己行为能力。"] },
    fun f =>
      let base := f.mentalIllness.and f.notFullyLostCapacity
@@ -218,6 +235,20 @@ theorem art19_leniency_iff (f : SensoryFacts) :
   unfold art19Leniency
   simp only [either_iff]
   grind
+
+theorem art19_eligible_exact (f : SensoryFacts) :
+    art19Eligible.expected f = f.deafMute.or f.blind := rfl
+
+theorem art19_leniency_exact (f : SensoryFacts) :
+    art19Leniency.expected f =
+      (f.deafMute.or f.blind, f.deafMute.or f.blind, f.deafMute.or f.blind) := rfl
+
+/-- 仅盲人资格待核而聋哑已否时，三项从宽许可均为未定。 -/
+theorem art19_blind_undetermined_edges :
+    let x := art19Leniency.expected ⟨.negated, .undetermined⟩
+    art19Eligible.expected ⟨.negated, .undetermined⟩ = .undetermined ∧
+    x.1 = .undetermined ∧ x.2.1 = .undetermined ∧ x.2.2 = .undetermined := by
+  decide
 
 theorem art19_edges :
     art19Eligible.expected ⟨.established, .negated⟩ = .established ∧
