@@ -217,6 +217,20 @@ theorem art23_should_know_readings_need_knowledge :
     ¬ c.1.applies f ∧ ¬ c.2.applies f := by
   simp [art23ShouldKnowReadings]
 
+/-- “应当知道”成立且基础事实任一项已有结论时，两种读法均进入适用域。 -/
+theorem art23_should_know_readings_apply_when_one_side_known :
+    let c := art23ShouldKnowReadings.expected
+    let f : Art23ShouldKnowFacts := ⟨.undetermined, .established, .established⟩
+    c.1.applies f ∧ c.2.applies f := by
+  simp [art23ShouldKnowReadings]
+
+/-- 体系目的读法须以基础财务会计处理成立为前提，不能用“应当知道”替代该要件。 -/
+theorem art23_should_know_readings_purposive_requires_treatment :
+    let c := art23ShouldKnowReadings.expected
+    let f : Art23ShouldKnowFacts := ⟨.negated, .established, .established⟩
+    c.1.holds f ∧ ¬ c.2.holds f := by
+  simp [art23ShouldKnowReadings]
+
 /-! ## 第 26 条 · 有限责任公司形式的条件与证券服务禁止 -/
 
 @[legal_model] structure LlcFacts where
@@ -396,6 +410,14 @@ theorem art35_firm_item5_excluded :
   unfold art35FirmProhibited
   decide
 
+/-- 第 35 条对会计师事务所的禁止范围恰为第 24 条第（一）至（四）、（六）、（七）项。 -/
+theorem art35_firm_prohibited_iff (item : Nat) :
+    art35FirmProhibited.expected item = true ↔
+      item = 1 ∨ item = 2 ∨ item = 3 ∨ item = 4 ∨ item = 6 ∨ item = 7 := by
+  unfold art35FirmProhibited
+  by_cases h : item = 1 ∨ item = 2 ∨ item = 3 ∨ item = 4 ∨ item = 6 ∨ item = 7 <;>
+    simp [h]
+
 /-! ## 第七章 · 违法行为的处罚覆盖范围 -/
 
 @[legal_model] def art47FirmPenaltyScope : LegalModel (Nat → Bool) :=
@@ -534,6 +556,20 @@ def tieredFineAllowed (threshold cap : Nat) (gain fine : Nat) : Prop :=
 def tieredFinePositive (threshold cap : Nat) (gain fine : Nat) : Prop :=
   if gain < threshold then 0 < fine ∧ fine ≤ cap
   else gain ≤ fine ∧ fine ≤ 10 * gain
+
+/-- 许可分档的独立边界锚：未达门槛按固定上限，达到门槛按一到十倍；两类均允许零罚款。 -/
+@[legal_auxiliary "分档许可集合的定义展开锚定理"]
+theorem tiered_fine_allowed_iff (threshold cap gain fine : Nat) :
+    tieredFineAllowed threshold cap gain fine ↔
+      if gain < threshold then fine = 0 ∨ (0 < fine ∧ fine ≤ cap)
+      else fine = 0 ∨ (gain ≤ fine ∧ fine ≤ 10 * gain) := Iff.rfl
+
+/-- 正数罚款分档的独立边界锚。 -/
+@[legal_auxiliary "分档正数区间定义展开锚定理"]
+theorem tiered_fine_positive_iff (threshold cap gain fine : Nat) :
+    tieredFinePositive threshold cap gain fine ↔
+      if gain < threshold then 0 < fine ∧ fine ≤ cap
+      else gain ≤ fine ∧ fine ≤ 10 * gain := Iff.rfl
 
 /-- 同一分档结构下的罚款上限函数。 -/
 @[legal_auxiliary "三条共用的罚款上限函数"]
@@ -704,6 +740,25 @@ theorem art48_boundary_examples :
     art48FirmFine.expected 9999999 1 ∧
     ¬ art48FirmFine.expected 10000000 9999999 := by
   unfold art48FirmFine tieredFineAllowed
+  decide
+
+/-- 第 50 条与第 47 条同为五十万元门槛的同一边界。 -/
+theorem art50_boundary_examples :
+    art50Fine.expected 50000000 50000000 ∧
+    art50Fine.expected 49999999 1 ∧
+    ¬ art50Fine.expected 50000000 49999999 := by
+  unfold art50Fine tieredFineAllowed
+  decide
+
+/-- 三条未达门槛时的固定上限边界：恰好等于上限合法，超过一分不合法。 -/
+theorem art47_48_50_cap_boundaries :
+    art47FirmFine.expected 49999999 500000000 ∧
+      ¬ art47FirmFine.expected 49999999 500000001 ∧
+      art48FirmFine.expected 9999999 100000000 ∧
+      ¬ art48FirmFine.expected 9999999 100000001 ∧
+      art50Fine.expected 49999999 500000000 ∧
+      ¬ art50Fine.expected 49999999 500000001 := by
+  unfold art47FirmFine art48FirmFine art50Fine tieredFineAllowed
   decide
 
 /-! ## 第 52 条 · 监督检查不配合的罚款档次 -/
