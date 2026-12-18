@@ -32,6 +32,21 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值合取否定的通用展开"]
+private theorem and_negated_iff (a b : FactStatus) :
+    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
+  cases a <;> cases b <;> decide
+
+@[legal_auxiliary "三值析取否定的通用展开"]
+private theorem or_negated_iff (a b : FactStatus) :
+    a.or b = .negated ↔ a = .negated ∧ b = .negated := by
+  cases a <;> cases b <;> decide
+
+@[legal_auxiliary "三值否定为否定的通用展开"]
+private theorem not_negated_iff (s : FactStatus) :
+    s.not = .negated ↔ s = .established := by
+  cases s <;> decide
+
 /-! ## 一、第六十四条前段：违法所得、被害人合法财产、违禁品与犯罪所用本人财物 -/
 
 @[legal_model] structure PropertyFacts where
@@ -60,6 +75,21 @@ private theorem not_established_iff (s : FactStatus) :
    fun f =>
      (f.illegalGain, f.victimLawfulProperty,
        f.contraband.or f.personalPropertyUsedInCrime)⟩
+
+theorem art64_disposition_exact (f : PropertyFacts) :
+    art64Disposition.expected f =
+      (f.illegalGain, f.victimLawfulProperty,
+        f.contraband.or f.personalPropertyUsedInCrime) := rfl
+
+theorem art64_disposition_negated_iff (f : PropertyFacts) :
+    ((art64Disposition.expected f).1 = .negated ↔
+      f.illegalGain = .negated) ∧
+    ((art64Disposition.expected f).2.1 = .negated ↔
+      f.victimLawfulProperty = .negated) ∧
+    ((art64Disposition.expected f).2.2 = .negated ↔
+      f.contraband = .negated ∧
+        f.personalPropertyUsedInCrime = .negated) := by
+  simp [art64Disposition, or_negated_iff]
 
 theorem art64_disposition_iff (f : PropertyFacts) :
     ((art64Disposition.expected f).1 = .established ↔
@@ -118,6 +148,18 @@ theorem art64_illegal_gain_and_victim_return_coexist :
      f.confiscatedPropertyOrFine.and
        (f.paidToTreasury.and f.misappropriatedOrSelfDisposed.not)⟩
 
+theorem art64_treasury_compliance_exact (f : TreasuryFacts) :
+    art64TreasuryCompliance.expected f =
+      f.confiscatedPropertyOrFine.and
+        (f.paidToTreasury.and f.misappropriatedOrSelfDisposed.not) := rfl
+
+theorem art64_treasury_compliance_negated_iff (f : TreasuryFacts) :
+    art64TreasuryCompliance.expected f = .negated ↔
+      f.confiscatedPropertyOrFine = .negated ∨
+        f.paidToTreasury = .negated ∨
+        f.misappropriatedOrSelfDisposed = .established := by
+  simp [art64TreasuryCompliance, and_negated_iff, not_negated_iff]
+
 theorem art64_treasury_compliance_iff (f : TreasuryFacts) :
     art64TreasuryCompliance.expected f = .established ↔
       f.confiscatedPropertyOrFine = .established ∧
@@ -134,7 +176,17 @@ theorem art64_treasury_compliance_edges :
     art64TreasuryCompliance.expected
       ⟨.established, .negated, .negated⟩ = .negated ∧
     art64TreasuryCompliance.expected
-      ⟨.negated, .established, .negated⟩ = .negated := by
+      ⟨.negated, .established, .negated⟩ = .negated ∧
+    art64TreasuryCompliance.expected
+      ⟨.established, .established, .undetermined⟩ = .undetermined := by
+  decide
+
+/-- 违禁品待核且非本人犯罪工具时没收位未定；确认违禁品后为是。 -/
+theorem art64_confiscation_undetermined_edges :
+    ((art64Disposition.expected
+      ⟨.negated, .negated, .undetermined, .negated⟩).2.2 = .undetermined) ∧
+    ((art64Disposition.expected
+      ⟨.negated, .negated, .established, .negated⟩).2.2 = .established) := by
   decide
 
 /-! ## 三、第三十六条：经济损失赔偿与民事赔偿优先 -/
@@ -181,6 +233,19 @@ theorem art36_compensation_iff (f : LossCompensationFacts) :
    fun f =>
      let fineBranch := f.fined.and f.propertyInsufficientForAll
      f.civilCompensationLiability.and (fineBranch.or f.confiscation)⟩
+
+theorem art36_civil_priority_exact (f : PriorityFacts) :
+    art36CivilPriority.expected f =
+      f.civilCompensationLiability.and
+        ((f.fined.and f.propertyInsufficientForAll).or f.confiscation) := rfl
+
+theorem art36_civil_priority_negated_iff (f : PriorityFacts) :
+    art36CivilPriority.expected f = .negated ↔
+      f.civilCompensationLiability = .negated ∨
+        ((f.fined = .negated ∨
+          f.propertyInsufficientForAll = .negated) ∧
+          f.confiscation = .negated) := by
+  simp [art36CivilPriority, and_negated_iff, or_negated_iff]
 
 theorem art36_civil_priority_iff (f : PriorityFacts) :
     art36CivilPriority.expected f = .established ↔
