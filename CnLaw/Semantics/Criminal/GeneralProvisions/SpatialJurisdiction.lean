@@ -362,10 +362,31 @@ theorem art10_foreign_trial_does_not_bar (f : ForeignTrialFacts) (trial : FactSt
     art10Pursuit.expected { f with foreignTrialCompleted := trial } =
       art10Pursuit.expected f := rfl
 
+/-- 第十条各分量完整三值等式：追究位精确等于应负刑责，两个从宽位精确等于应负刑责与已受外国刑罚的合取。 -/
+theorem art10_components_exact (f : ForeignTrialFacts) :
+    (art10Pursuit.expected f).1 = f.liableUnderThisLaw ∧
+    (art10Pursuit.expected f).2.1 =
+      f.liableUnderThisLaw.and f.foreignPunishmentServed ∧
+    (art10Pursuit.expected f).2.2 =
+      f.liableUnderThisLaw.and f.foreignPunishmentServed := by
+  simp [art10Pursuit]
+
+/-- 两个从宽许可在所有输入下相等，且其否定条件为应负刑责被否定或已受外国刑罚被否定。 -/
+theorem art10_leniency_exact_and_negated (f : ForeignTrialFacts) :
+    (art10Pursuit.expected f).2.1 = (art10Pursuit.expected f).2.2 ∧
+    ((art10Pursuit.expected f).2.1 = .negated ↔
+      f.liableUnderThisLaw = .negated ∨ f.foreignPunishmentServed = .negated) ∧
+    ((art10Pursuit.expected f).2.2 = .negated ↔
+      f.liableUnderThisLaw = .negated ∨ f.foreignPunishmentServed = .negated) := by
+  simp [art10Pursuit, and_negated_iff]
+
 theorem art10_edges :
     (art10Pursuit.expected ⟨.established, .established, .negated⟩).1 = .established ∧
     (art10Pursuit.expected ⟨.established, .established, .established⟩).2.2 = .established ∧
-    (art10Pursuit.expected ⟨.established, .negated, .negated⟩).2.1 = .negated := by
+    (art10Pursuit.expected ⟨.established, .negated, .negated⟩).2.1 = .negated ∧
+    (art10Pursuit.expected ⟨.established, .negated, .undetermined⟩).1 = .established ∧
+    (art10Pursuit.expected ⟨.established, .negated, .undetermined⟩).2.1 = .undetermined ∧
+    (art10Pursuit.expected ⟨.established, .negated, .undetermined⟩).2.2 = .undetermined := by
   decide
 
 /-! ## 六、第十一条：外交特权与豁免的外国人通过外交途径解决 -/
