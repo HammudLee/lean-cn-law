@@ -24,6 +24,18 @@ private theorem either_iff (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三项强三值合取不成立的充要条件"]
+private theorem all3_negated_iff (a b c : FactStatus) :
+    FactStatus.all [a, b, c] = .negated ↔
+      a = .negated ∨ b = .negated ∨ c = .negated := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_auxiliary "四项强三值合取不成立的充要条件"]
+private theorem all4_negated_iff (a b c d : FactStatus) :
+    FactStatus.all [a, b, c, d] = .negated ↔
+      a = .negated ∨ b = .negated ∨ c = .negated ∨ d = .negated := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
 /-! ## 一、第一百四十七条：重大误解 -/
 
 @[legal_model] structure MistakeFacts where
@@ -52,6 +64,16 @@ theorem art147_mistake_iff (f : MistakeFacts) :
   unfold art147Mistake
   rw [FactStatus.all_eq_established_iff]
   simp only [List.mem_cons, List.mem_nil_iff, or_false, forall_eq_or_imp, forall_eq]
+
+theorem art147_mistake_exact (f : MistakeFacts) :
+    art147Mistake.expected f =
+      FactStatus.all [f.misunderstanding, f.materialMistake, f.basedOnMistake] := rfl
+
+theorem art147_mistake_negated_iff (f : MistakeFacts) :
+    art147Mistake.expected f = .negated ↔
+      f.misunderstanding = .negated ∨ f.materialMistake = .negated ∨
+        f.basedOnMistake = .negated := by
+  simp [art147Mistake, all3_negated_iff]
 
 theorem art147_mistake_edges :
     art147Mistake.expected ⟨.established, .established, .established⟩ = .established ∧
@@ -89,6 +111,17 @@ theorem art148_party_fraud_iff (f : FraudByPartyFacts) :
   rw [FactStatus.all_eq_established_iff]
   simp only [List.mem_cons, List.mem_nil_iff, or_false, forall_eq_or_imp, forall_eq]
 
+theorem art148_party_fraud_exact (f : FraudByPartyFacts) :
+    art148PartyFraud.expected f =
+      FactStatus.all [f.fraudByParty, f.againstTrueIntent,
+        f.juristicActPerformed] := rfl
+
+theorem art148_party_fraud_negated_iff (f : FraudByPartyFacts) :
+    art148PartyFraud.expected f = .negated ↔
+      f.fraudByParty = .negated ∨ f.againstTrueIntent = .negated ∨
+        f.juristicActPerformed = .negated := by
+  simp [art148PartyFraud, all3_negated_iff]
+
 theorem art148_party_fraud_edges :
     art148PartyFraud.expected ⟨.established, .established, .established⟩ = .established ∧
     art148PartyFraud.expected ⟨.negated, .established, .established⟩ = .negated ∧
@@ -102,6 +135,8 @@ theorem art148_party_fraud_edges :
   exploitsDistress : FactStatus
   /-- 一方利用对方缺乏判断能力。 -/
   exploitsLackOfJudgment : FactStatus
+  /-- 利用行为致使民事法律行为成立时显失公平的因果关系。 -/
+  exploitationCausedUnfairness : FactStatus
   /-- 民事法律行为成立时显失公平。 -/
   manifestlyUnfairAtFormation : FactStatus
   /-- 民事法律行为已实施。 -/
@@ -113,21 +148,29 @@ theorem art148_party_fraud_edges :
   ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 151 "1"
        "一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方有权请求人民法院或者仲裁机构予以撤销。"
      methods := [.literal]
-     conclusion := "一方利用对方处于危困状态或者缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方取得撤销权；利用危困或缺乏判断能力（任一）、成立时显失公平、民事法律行为已实施须同时成立。"
-     scopeNote := "只核第一百五十一条危困状态、缺乏判断能力两项明列情形与显失公平；‘等情形’的其他利用情形不在本模型列举，显失公平的判断由审理者核定。"
+     conclusion := "一方利用对方处于危困状态或者缺乏判断能力等情形，且该利用行为致使民事法律行为成立时显失公平，民事法律行为已实施的，受损害方取得撤销权；利用行为、因果关系、成立时显失公平与已实施须同时成立。"
+     scopeNote := "只核第一百五十一条危困状态、缺乏判断能力两项明列情形、利用行为与成立时显失公平之间的因果关系及显失公平；‘等情形’的其他利用情形不在本模型列举，显失公平的判断由审理者核定；本模型只判断事由/撤销权是否成立，不判断除斥期间后权利是否存续或是否实际撤销。"
      supporting := [
        ⟨.inEdition ⟨"cn_03_001", "2021-01-01"⟩ 151 "1"
          "一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方有权请求人民法院或者仲裁机构予以撤销。",
          .relatedProvision, "同款列举危困状态与缺乏判断能力，并以等情形保留开放范围。"⟩]
-     externalFacts := ["是否利用对方危困状态或缺乏判断能力，是否在民事法律行为成立时显失公平，民事法律行为是否已实施。"] },
+     externalFacts := ["是否利用对方危困状态或缺乏判断能力，利用行为是否致使民事法律行为成立时显失公平，是否在民事法律行为成立时显失公平，民事法律行为是否已实施。"] },
    fun f =>
      let abuse := f.exploitsDistress.or f.exploitsLackOfJudgment
-     FactStatus.all [abuse, f.manifestlyUnfairAtFormation, f.juristicActPerformed]⟩
+     FactStatus.all [abuse, f.exploitationCausedUnfairness,
+       f.manifestlyUnfairAtFormation, f.juristicActPerformed]⟩
+
+theorem art151_unfairness_exact (f : UnfairnessFacts) :
+    art151Unfairness.expected f =
+      FactStatus.all [f.exploitsDistress.or f.exploitsLackOfJudgment,
+        f.exploitationCausedUnfairness, f.manifestlyUnfairAtFormation,
+        f.juristicActPerformed] := rfl
 
 theorem art151_unfairness_iff (f : UnfairnessFacts) :
     art151Unfairness.expected f = .established ↔
       (f.exploitsDistress = .established ∨
         f.exploitsLackOfJudgment = .established) ∧
+      f.exploitationCausedUnfairness = .established ∧
       f.manifestlyUnfairAtFormation = .established ∧
       f.juristicActPerformed = .established := by
   unfold art151Unfairness
@@ -135,11 +178,31 @@ theorem art151_unfairness_iff (f : UnfairnessFacts) :
   simp only [either_iff, List.mem_cons, List.mem_nil_iff, or_false,
     forall_eq_or_imp, forall_eq]
 
+theorem art151_unfairness_negated_iff (f : UnfairnessFacts) :
+    art151Unfairness.expected f = .negated ↔
+      (f.exploitsDistress = .negated ∧
+        f.exploitsLackOfJudgment = .negated) ∨
+      f.exploitationCausedUnfairness = .negated ∨
+      f.manifestlyUnfairAtFormation = .negated ∨
+      f.juristicActPerformed = .negated := by
+  simp [art151Unfairness, all4_negated_iff, FactStatus.or_eq_negated_iff]
+
+/-- 保持其余事实相同，仅改变因果关系：成立、否定、未定三组对照。 -/
+theorem art151_causation_edges :
+    art151Unfairness.expected
+      ⟨.established, .negated, .established, .established, .established⟩ = .established ∧
+    art151Unfairness.expected
+      ⟨.established, .negated, .negated, .established, .established⟩ = .negated ∧
+    art151Unfairness.expected
+      ⟨.established, .negated, .undetermined, .established, .established⟩ = .undetermined := by
+  decide
+
 theorem art151_unfairness_edges :
-    art151Unfairness.expected ⟨.established, .negated, .established, .established⟩ = .established ∧
-    art151Unfairness.expected ⟨.negated, .established, .established, .established⟩ = .established ∧
-    art151Unfairness.expected ⟨.negated, .negated, .established, .established⟩ = .negated ∧
-    art151Unfairness.expected ⟨.established, .negated, .negated, .established⟩ = .negated := by
+    art151Unfairness.expected ⟨.established, .negated, .established, .established, .established⟩ = .established ∧
+    art151Unfairness.expected ⟨.negated, .established, .established, .established, .established⟩ = .established ∧
+    art151Unfairness.expected ⟨.negated, .negated, .established, .established, .established⟩ = .negated ∧
+    art151Unfairness.expected ⟨.established, .negated, .negated, .established, .established⟩ = .negated ∧
+    art151Unfairness.expected ⟨.established, .negated, .established, .negated, .established⟩ = .negated := by
   decide
 
 -- 逐模型核对主法源条号、款号与主要辅助来源，防止条文错位。

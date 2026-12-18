@@ -14,13 +14,13 @@ Material mistake, fraud by one party and manifest unfairness are three grounds f
 
 - **Material mistake (Article 147)**: a misunderstanding, materiality, and the act being based on that mistake must all hold for the right of revocation.
 - **Party fraud (Article 148)**: fraud by one party, causing the other to act against true intent, and performance of the juristic act must all hold for the right of revocation.
-- **Manifest unfairness (Article 151)**: taking advantage of the other party's distress or lack of judgment, manifest unfairness at formation, and performance of the juristic act must all hold; either distress or lack of judgment suffices. “Other circumstances” remain an open category.
+- **Manifest unfairness (Article 151)**: taking advantage of the other party's distress or lack of judgment, that exploitation causing manifest unfairness at formation, and performance of the juristic act must all hold; either distress or lack of judgment suffices, but the exploitation must cause the unfairness at formation. “Other circumstances” remain an open category.
 
 ## Examples and boundaries
 
 - A misunderstanding exists and the act is based on it, but the mistake is not material: no Article 147 right of revocation.
 - A party commits fraud and causes the other to act against true intent: the defrauded party has a right of revocation; fraud without causing acting against true intent: no right under Article 148.
-- A party exploits the other's distress and the act is manifestly unfair at formation and performed: the injured party has a right of revocation; neither distress nor lack of judgment established: no right under Article 151.
+- A party exploits the other's distress and thereby causes the act to be manifestly unfair at formation and performed: the injured party has a right of revocation; exploitation established without causing unfairness or with causation undetermined is respectively negated or undetermined; neither distress nor lack of judgment established: no right under Article 151.
 
 ## Questions for legal review
 
@@ -30,7 +30,7 @@ Material mistake, fraud by one party and manifest unfairness are three grounds f
 
 ## Scope and verification
 
-- Proofs establish logical consequences of the elements in Articles 147, 148 and 151 on given facts; mistake, fraud, distress, unfairness and evidentiary facts are determined externally, and the model does not replace individual adjudication.
+- Proofs establish logical consequences of the elements in Articles 147, 148 and 151 on given facts; mistake, fraud, distress, causation, unfairness and evidentiary facts are determined externally, and the model does not replace individual adjudication. The module distinguishes establishment of a ground, continued existence of the right and actual revocation: it decides neither whether the right survives the limitation period nor whether a court or arbitral tribunal actually revokes the act.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
 - `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/VoidableGrounds.lean --check-downstream` kills 8/8 exhaustive mutants (0 survived).
