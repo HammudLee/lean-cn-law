@@ -257,6 +257,11 @@ theorem art50_outcome_edges :
       ⟨.established, .negated, .negated, .negated, .established⟩).2.2.2 = .established := by
   decide
 
+/-- 第50条第1款第四分量精确等于“故意犯罪且已依法确定不予执行”，不依赖重大立功等其他字段。 -/
+theorem art50_recalculation_exact (f : ReprieveOutcomeFacts) :
+    (art50ReprieveOutcome.expected f).2.2.2 =
+      f.intentionalCrimeDuringReprieve.and f.determinedNotToExecute := rfl
+
 /-- 第四分量按程序阶段核对：待核准时未定；确定不予执行时成立；核准应执行但尚未执行时否定。 -/
 theorem art50_recalculation_stage_edges :
     let pending : ReprieveOutcomeFacts :=

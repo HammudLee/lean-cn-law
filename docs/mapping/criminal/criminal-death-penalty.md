@@ -9,7 +9,7 @@
 | 第四十八条第一款（死刑适用） | 死刑只适用于罪行极其严重的犯罪分子；不是必须立即执行的，可以判处死刑同时宣告缓期二年执行。 | `art48_death_eligibility_iff`, `art48_reprieve_permitted_iff` |
 | 第四十八条第二款（核准路径） | 死刑立即执行除依法由最高人民法院判决外，须报请最高人民法院核准；死缓可以由高级人民法院判决或者核准。 | `art48_approval_routes_iff`, `art48_approval_edges` |
 | 第四十九条（不适用死刑） | 犯罪时不满十八周岁、审判时怀孕的妇女不适用死刑；审判时已满七十五周岁的人不适用死刑，但以特别残忍手段致人死亡的除外。 | `art49_death_penalty_bar_iff`, `art49_death_penalty_bar_edges` |
-| 第五十条第一款（死缓变更） | 死缓期间没有故意犯罪且二年期满的减为无期徒刑；确有重大立功且二年期满的减为二十五年有期徒刑；故意犯罪情节恶劣的报请最高人民法院核准后执行死刑；故意犯罪后已依法确定不予执行死刑的重新计算死缓期间（待核准时重算未定；已核准应执行但尚未执行时不能重算）。 | `art50_outcome_iff`, `art50_outcome_edges`, `art50_recalculation_stage_edges` |
+| 第五十条第一款（死缓变更） | 死缓期间没有故意犯罪且二年期满的减为无期徒刑；确有重大立功且二年期满的减为二十五年有期徒刑；故意犯罪情节恶劣的报请最高人民法院核准后执行死刑；故意犯罪后已依法确定不予执行死刑的重新计算死缓期间（待核准时重算未定；已核准应执行但尚未执行时不能重算）。 | `art50_outcome_iff`, `art50_outcome_edges`, `art50_recalculation_exact`, `art50_recalculation_stage_edges` |
 | 第五十条第二款（限制减刑） | 被判处死缓的累犯，以及因故意杀人、强奸、抢劫、绑架、放火、爆炸、投放危险物质或者有组织的暴力性犯罪被判死缓的，人民法院可以根据犯罪情节等同时决定限制减刑。 | `art50_restriction_iff`, `art50_restriction_edges` |
 | 第五十一条（期间起算） | 死刑缓期执行期间从判决确定之日起计算；死缓减为有期徒刑的刑期从死缓期满之日起计算。 | `art51_reprieve_start_iff`, `art51_reduced_term_start_iff`, `art51_start_edges` |
 
