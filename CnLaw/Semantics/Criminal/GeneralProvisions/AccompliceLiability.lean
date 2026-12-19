@@ -148,6 +148,15 @@ theorem art28_disposition_iff (s : FactStatus) :
     ((art28Disposition.expected s).2.2 = .established ↔ s = .established) := by
   cases s <;> decide
 
+/-- 第28条对任意状态 s 的完整向量：从轻位恒否，减轻与免除位均精确等于 s。 -/
+theorem art28_disposition_exact (s : FactStatus) :
+    art28Disposition.expected s = (.negated, s, s) := rfl
+
+theorem art28_disposition_undetermined_exact :
+    let x := art28Disposition.expected .undetermined
+    x.1 = .negated ∧ x.2.1 = .undetermined ∧ x.2.2 = .undetermined := by
+  decide
+
 /-- 同时被胁迫参加犯罪并起次要、辅助作用时，第二十七条与第二十八条的
 法定选项在“从轻”上不同：第二十七条包含从轻，第二十八条不包含从轻。 -/
 theorem art27_art28_range_comparison :
