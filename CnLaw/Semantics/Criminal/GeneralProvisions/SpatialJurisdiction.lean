@@ -40,6 +40,13 @@ private theorem or_negated_iff (a b : FactStatus) :
     a.or b = .negated ↔ a = .negated ∧ b = .negated := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三值合取未定的通用展开"]
+private theorem and_undetermined_iff (a b : FactStatus) :
+    a.and b = .undetermined ↔
+      (a = .undetermined ∧ b ≠ .negated) ∨
+        (b = .undetermined ∧ a ≠ .negated) := by
+  cases a <;> cases b <;> decide
+
 @[legal_auxiliary "三值合取被否定项吸收的通用展开"]
 private theorem and_negated_right (a : FactStatus) :
     a.and .negated = .negated := by
@@ -379,6 +386,19 @@ theorem art10_leniency_exact_and_negated (f : ForeignTrialFacts) :
     ((art10Pursuit.expected f).2.2 = .negated ↔
       f.liableUnderThisLaw = .negated ∨ f.foreignPunishmentServed = .negated) := by
   simp [art10Pursuit, and_negated_iff]
+
+theorem art10_leniency_undetermined_iff (f : ForeignTrialFacts) :
+    ((art10Pursuit.expected f).2.1 = .undetermined ↔
+      (f.liableUnderThisLaw = .undetermined ∧
+          f.foreignPunishmentServed ≠ .negated) ∨
+        (f.foreignPunishmentServed = .undetermined ∧
+          f.liableUnderThisLaw ≠ .negated)) ∧
+    ((art10Pursuit.expected f).2.2 = .undetermined ↔
+      (f.liableUnderThisLaw = .undetermined ∧
+          f.foreignPunishmentServed ≠ .negated) ∨
+        (f.foreignPunishmentServed = .undetermined ∧
+          f.liableUnderThisLaw ≠ .negated)) := by
+  simp [art10Pursuit, and_undetermined_iff]
 
 theorem art10_edges :
     (art10Pursuit.expected ⟨.established, .established, .negated⟩).1 = .established ∧

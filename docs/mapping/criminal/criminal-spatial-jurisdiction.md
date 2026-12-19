@@ -11,7 +11,7 @@
 | 第七条 | 我国公民在领域外犯本法规定之罪的适用本法；法定最高刑为三年以下有期徒刑（含 36 个月）的可以不予追究，但国家工作人员、军人不适用该但书，仍适用本法。 | `art7_applicability_iff`, `art7_may_decline_iff`, `art7_state_official_blocks_decline`, `art7_penalty_boundaries` |
 | 第八条 | 外国人在领域外对我国国家或公民犯罪，按本法规定最低刑为三年以上有期徒刑（含 36 个月）且按犯罪地法律应受处罚的，可以适用本法；犯罪地法律不受处罚的除外。 | `art8_may_apply_iff`, `art8_local_law_exception`, `art8_penalty_boundaries` |
 | 第九条 | 对于我国缔结或参加的国际条约所规定的罪行，在所承担条约义务范围内行使刑事管辖权的，适用本法；缔约/参加、条约罪行、义务范围三项须同时成立。 | `art9_may_exercise_iff`, `art9_edges` |
-| 第十条 | 领域外犯罪依照本法应当负刑事责任的，虽经外国审判仍可依照本法追究；在外国已受刑罚处罚的，可以免除或者减轻处罚。外国审判本身不改变追究与从宽的结论。第十条所涉境外事实（外国审判、在外国已受刑罚）由调用方作为外部事实输入，不在 `ForeignTrialFacts` 内再次校验。 | `art10_pursuit_iff`, `art10_components_exact`, `art10_leniency_exact_and_negated`, `art10_foreign_trial_does_not_bar`, `art10_edges` |
+| 第十条 | 领域外犯罪依照本法应当负刑事责任的，虽经外国审判仍可依照本法追究；在外国已受刑罚处罚的，可以免除或者减轻处罚。外国审判本身不改变追究与从宽的结论。第十条所涉境外事实（外国审判、在外国已受刑罚）由调用方作为外部事实输入，不在 `ForeignTrialFacts` 内再次校验。 | `art10_pursuit_iff`, `art10_components_exact`, `art10_leniency_exact_and_negated`, `art10_leniency_undetermined_iff`, `art10_foreign_trial_does_not_bar`, `art10_edges` |
 | 第十一条 | 享有外交特权和豁免权的外国人刑事责任通过外交途径解决；须外国人身份与外交特权豁免同时成立。 | `art11_diplomatic_route_iff`, `art11_edges` |
 
 **未纳入本模块。** 领域范围（领陆、领水、领空及拟制领土等）、船舶与航空器的国籍和管辖细则、国家工作人员与军人的具体范围、外国国籍与犯罪地法律的具体查明、条约保留与罪行范围、外国判决承认执行与一事不再理、已受外国刑罚的折抵、外交特权豁免的人员范围及具体豁免程度，以及第十条“可以免除或者减轻”的个案裁量，均由外部规范或事实核定。
