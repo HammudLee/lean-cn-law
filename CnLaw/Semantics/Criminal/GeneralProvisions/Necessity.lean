@@ -30,6 +30,16 @@ private theorem not_established_iff (s : FactStatus) :
     s.not = .established ↔ s = .negated := by
   cases s <;> decide
 
+@[legal_auxiliary "三值合取右侧否定吸收"]
+private theorem and_negated_right (a : FactStatus) :
+    a.and .negated = .negated := by
+  cases a <;> rfl
+
+@[legal_auxiliary "三值合取左侧否定吸收"]
+private theorem negated_and (a : FactStatus) :
+    (FactStatus.negated).and a = FactStatus.negated := by
+  cases a <;> rfl
+
 @[legal_model] structure NecessityFacts where
   /-- 为使国家、公共利益、本人或者他人的人身、财产和其他权利免受危险。 -/
   lawfulInterest : FactStatus
@@ -111,11 +121,14 @@ theorem art21_justification_edges :
        "紧急避险超过必要限度造成不应有的损害的，应当负刑事责任，但是应当减轻或者免除处罚。"
      methods := [.literal]
      conclusion := "紧急避险超过必要限度并造成不应有的损害的，应当负刑事责任；但应受特定责任人员本人危险排除约束，且以具备避险基本要素为前提。"
-     scopeNote := "只核第二十一条第二款的刑事责任；避险基本要素、特定责任人员排除与过当的判断均需外部事实；不把超过限度但未造成不应有损害的情形纳入本款。"
+     scopeNote := "只核第二十一条第二款的刑事责任；避险基本要素、特定责任人员排除与过当的判断均需外部事实；不把超过限度但未造成不应有损害的情形纳入本款。将第三款特定责任人员障碍延及第二款过当责任，是本模型的体系解释，不是第二款字面直接规定。"
      supporting := [
        ⟨.inEdition ⟨"cn_08_001", "2024-03-01"⟩ 21 "1"
          "为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在发生的危险，不得已采取的紧急避险行为，造成损害的，不负刑事责任。",
-         .relatedProvision, "第二十一条第一款提供紧急避险基本要素。"⟩]
+         .relatedProvision, "第二十一条第一款提供紧急避险基本要素。"⟩,
+       ⟨.inEdition ⟨"cn_08_001", "2024-03-01"⟩ 21 "3"
+         "第一款中关于避免本人危险的规定，不适用于职务上、业务上负有特定责任的人。",
+         .relatedProvision, "第三款关于特定责任人员的规定在本模型中作为第二款过当责任的排除要件适用，属于体系解释。"⟩]
      externalFacts := ["避险基本要素、是否超过必要限度、是否造成不应有损害、是否特定责任人员及是否避免本人危险。"] },
    fun f =>
      (baseElements f).and ((excessElements f).and (specialDutyBar f).not)⟩
@@ -160,6 +173,55 @@ theorem art21_excess_undetermined_edges :
       art21Justification.expected otherUndetermined = .established ∧
       art21ExcessiveLiability.expected otherUndetermined = .negated := by
   decide
+
+/-- 一般分类：基本四要素成立且特定责任排除明确为否时，超限与不应有损害两项的三态组合决定正当与过当输出。 -/
+theorem art21_excess_general_classification
+    (beyond undue specialDuty avoidingOwnDanger : FactStatus)
+    (hspecial : specialDuty.and avoidingOwnDanger = .negated) :
+    let f : NecessityFacts :=
+      ⟨.established, .established, .established, .established,
+        beyond, undue, specialDuty, avoidingOwnDanger⟩
+    (((beyond = .undetermined ∧ undue = .established) ∨
+        (beyond = .established ∧ undue = .undetermined)) →
+        art21Justification.expected f = .undetermined ∧
+        art21ExcessiveLiability.expected f = .undetermined) ∧
+    ((beyond = .negated ∨ undue = .negated) →
+        art21Justification.expected f = .established ∧
+        art21ExcessiveLiability.expected f = .negated) ∧
+    ((beyond = .established ∧ undue = .established) →
+        art21Justification.expected f = .negated ∧
+        art21ExcessiveLiability.expected f = .established) := by
+  dsimp only
+  constructor
+  · intro hbu
+    rcases hbu with ⟨hb, hu⟩ | ⟨hb, hu⟩
+    · subst hb; subst hu
+      simp [art21Justification, art21ExcessiveLiability, baseElements,
+        excessElements, specialDutyBar, hspecial]
+      decide
+    · subst hb; subst hu
+      simp [art21Justification, art21ExcessiveLiability, baseElements,
+        excessElements, specialDutyBar, hspecial]
+      decide
+  · constructor
+    · intro hbu
+      rcases hbu with hb | hu
+      · subst hb
+        simp [art21Justification, art21ExcessiveLiability, baseElements,
+          excessElements, specialDutyBar, hspecial, negated_and,
+          FactStatus.not]
+        decide
+      · subst hu
+        simp [art21Justification, art21ExcessiveLiability, baseElements,
+          excessElements, specialDutyBar, hspecial, and_negated_right,
+          FactStatus.not]
+        decide
+    · intro hbu
+      rcases hbu with ⟨hb, hu⟩
+      subst hb; subst hu
+      simp [art21Justification, art21ExcessiveLiability, baseElements,
+        excessElements, specialDutyBar, hspecial]
+      decide
 
 /-- 超过必要限度但未造成不应有损害的，仍不落入第二十一条第二款的过当责任。 -/
 theorem art21_beyond_without_undue_remains_justified :
@@ -240,6 +302,6 @@ example :
       art21ExcessiveDisposition.reading, art21SpecialDuty.reading].map
         (fun r => r.supporting.map
           (fun s => (s.source.provision.article.base, s.source.provision.paragraph))) =
-      [[(21, "2"), (21, "3")], [(21, "1")], [], []] := rfl
+      [[(21, "2"), (21, "3")], [(21, "1"), (21, "3")], [], []] := rfl
 
 end CnLaw.Semantics.CriminalNecessity

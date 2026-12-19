@@ -6,7 +6,7 @@
 
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
-| 第二十一条第一款、第二款、第三款（正当避险） | 保护国家、公共利益、本人或他人的人身、财产和其他权利；危险正在发生；不得已；造成损害；且未同时具备“超过必要限度”与“造成不应有的损害”（其中一项已明确否定即可排除过当；仅一项未定且另一项成立时仍待核）；又不属于特定责任人员为避免本人危险。全部满足时不负刑事责任。 | `art21_justification_iff`, `art21_justification_edges`, `art21_excess_undetermined_edges`, `art21_beyond_without_undue_remains_justified` |
+| 第二十一条第一款、第二款、第三款（正当避险） | 保护国家、公共利益、本人或他人的人身、财产和其他权利；危险正在发生；不得已；造成损害；且未同时具备“超过必要限度”与“造成不应有的损害”（其中一项已明确否定即可排除过当；仅一项未定且另一项成立时仍待核）；又不属于特定责任人员为避免本人危险。全部满足时不负刑事责任。 | `art21_justification_iff`, `art21_justification_edges`, `art21_excess_undetermined_edges`, `art21_excess_general_classification`, `art21_beyond_without_undue_remains_justified` |
 | 第二十一条第二款（过当避险） | 具备避险基本要素，超过必要限度且造成不应有的损害，且不属于特定责任人员为避免本人危险的，应当负刑事责任。 | `art21_excessive_liability_iff`, `art21_excessive_edges` |
 | 第二十一条第二款（处罚范围） | 过当紧急避险应当负刑事责任，并应当在减轻处罚或者免除处罚之间选择；第二款未列从轻处罚。 | `art21_excessive_disposition_iff` |
 | 正当与过当互斥 | 同一事实输入下，正当紧急避险的不负刑事责任与过当紧急避险的刑事责任不能同时成立。 | `art21_justification_not_excessive` |
@@ -14,7 +14,7 @@
 
 **未纳入本模块。** 危险来源与危险是否正在发生的具体判断、保护利益的衡量、“不得已”与“必要限度”的具体标准、“职务上、业务上负有特定责任的人”的职业范围、损害对象是否限于第三人、避险行为与正当防卫的竞合，以及个案裁量均由外部规范或事实核定。
 
-**适用说明。** 模型把第二款的“超过必要限度”与“造成不应有的损害”作为两个独立要件，只有二者同时成立才进入过当责任；一项明确否定即可排除过当，仅一项未定且另一项成立时仍待核；仅超过必要限度但未造成不应有损害的，仍不落入第二款（见 `art21_beyond_without_undue_remains_justified`）。过当避险的处罚范围只列减轻与免除，未把从轻写入第二款；特定责任人员排除只针对“避免本人危险”，不扩张到避免他人危险。以上不作为立法缺陷定性。
+**适用说明。** 模型把第二款的“超过必要限度”与“造成不应有的损害”作为两个独立要件，只有二者同时成立才进入过当责任；一项明确否定即可排除过当，仅一项未定且另一项成立时仍待核；仅超过必要限度但未造成不应有损害的，仍不落入第二款（见 `art21_beyond_without_undue_remains_justified`）。过当避险的处罚范围只列减轻与免除，未把从轻写入第二款；特定责任人员排除只针对“避免本人危险”，不扩张到避免他人危险；将第三款障碍延及第二款属于本模型的体系解释，混合目的由外部认定。以上不作为立法缺陷定性。
 
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --check-downstream`（全量 14/14 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
