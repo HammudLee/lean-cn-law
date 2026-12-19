@@ -1,5 +1,7 @@
+import CnLaw.Kernel.Edition
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies
 
 /-!
 # 《中华人民共和国消费者权益保护法》第十六至十九条：经营者的一般义务、听取监督、安全保障与缺陷处置
@@ -22,6 +24,36 @@ import CnLaw.Kernel.Organization
 namespace CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties
 
 open CnLaw CnLaw.Organization
+
+open CnLaw.Semantics.ConsumerProtection.QualityRemedies
+
+@[legal_source] def art16p1 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 16 "1"
+  quotation := "经营者向消费者提供商品或者服务，应当依照本法和其他有关法律、法规的规定履行义务。"
+
+@[legal_source] def art16p2 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 16 "2"
+  quotation := "经营者和消费者有约定的，应当按照约定履行义务，但双方的约定不得违背法律、法规的规定。"
+
+@[legal_source] def art16p3 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 16 "3"
+  quotation := "经营者向消费者提供商品或者服务，应当恪守社会公德，诚信经营，保障消费者的合法权益；不得设定不公平、不合理的交易条件，不得强制交易。"
+
+@[legal_source] def art17p1 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 17 "1"
+  quotation := "经营者应当听取消费者对其提供的商品或者服务的意见，接受消费者的监督。"
+
+@[legal_source] def art18p1 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 18 "1"
+  quotation := "经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。"
+
+@[legal_source] def art18p2 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 18 "2"
+  quotation := "宾馆、商场、餐馆、银行、机场、车站、港口、影剧院等经营场所的经营者，应当对消费者尽到安全保障义务。"
+
+@[legal_source] def art19p1 : LawSource.SourceText where
+  provision := .fromFamily family .v2013 19 "1"
+  quotation := "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。"
 
 @[legal_auxiliary "三值析取成立的通用展开"]
 private theorem either_iff (a b : FactStatus) :
@@ -63,18 +95,13 @@ private theorem and_negated_iff (a b : FactStatus) :
 /-- 三个分量依次记录：法定义务是否成立、约定是否可履行、公平交易合规状态。 -/
 @[legal_model] def art16OperatorDuty :
     LegalModel (OperatorDutyFacts → FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_006", "2014-03-15"⟩ 16 "1"
-       "经营者向消费者提供商品或者服务，应当依照本法和其他有关法律、法规的规定履行义务。"
+  ⟨{ source := art16p1
      methods := [.literal, .systematic]
      conclusion := "经营者应当依照本法和其他有关法律、法规的规定履行义务；有约定的应当按照约定履行义务，但约定不得违背法律、法规；经营者应当恪守社会公德、诚信经营、保障消费者合法权益，不得设定不公平不合理交易条件，不得强制交易。"
      scopeNote := "第一分量记录法定义务是否成立；第二分量记录约定履行义务是否可履行，以约定存在且不违背法律法规为前提；第三分量记录公平交易合规状态，须诚信保障且不存在不公平不合理交易条件或强制交易。约定内容、公平合理性及强制交易的具体认定由外部核定。"
      supporting := [
-       ⟨.inEdition ⟨"cn_03_006", "2014-03-15"⟩ 16 "2"
-         "经营者和消费者有约定的，应当按照约定履行义务，但双方的约定不得违背法律、法规的规定。",
-         .relatedProvision, "第二款规定约定履行及约定不得违背法律法规。"⟩,
-       ⟨.inEdition ⟨"cn_03_006", "2014-03-15"⟩ 16 "3"
-         "经营者向消费者提供商品或者服务，应当恪守社会公德，诚信经营，保障消费者的合法权益；不得设定不公平、不合理的交易条件，不得强制交易。",
-         .relatedProvision, "第三款规定诚信经营与社会公德义务及两项禁止行为。"⟩]
+       ⟨art16p2, .relatedProvision, "第二款规定约定履行及约定不得违背法律法规。"⟩,
+       ⟨art16p3, .relatedProvision, "第三款规定诚信经营与社会公德义务及两项禁止行为。"⟩]
      externalFacts := ["是否负有法定义务，是否存在约定，约定是否违背法律法规，是否诚信经营并保障消费者权益，是否设定不公平不合理交易条件，是否强制交易。"] },
    fun f =>
      let agreementEnforceable :=
@@ -159,8 +186,7 @@ theorem art16_edges :
 
 @[legal_model] def art17SupervisionCompliance :
     LegalModel (OperatorSupervisionFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_006", "2014-03-15"⟩ 17 "1"
-       "经营者应当听取消费者对其提供的商品或者服务的意见，接受消费者的监督。"
+  ⟨{ source := art17p1
      methods := [.literal]
      conclusion := "经营者应当听取消费者对其提供的商品或者服务的意见，并接受消费者的监督；两项须同时成立，任一明确否定即不合规，待查时保持待定。"
      scopeNote := "只核听取意见与接受监督两项义务的合规状态；意见渠道、监督方式与具体认定由外部事实核定。"
@@ -207,15 +233,12 @@ theorem art17_edges :
 /-- 第一分量记录商品或服务安全保障及风险告知合规；第二分量记录经营场所安全保障义务履行。 -/
 @[legal_model] def art18SafetyDuty :
     LegalModel (SafetyDutyFacts → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_006", "2014-03-15"⟩ 18 "1"
-       "经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。"
+  ⟨{ source := art18p1
      methods := [.literal, .systematic]
      conclusion := "经营者应当保证商品或服务符合保障人身、财产安全的要求；对可能危及安全的商品或服务，应作出真实说明和明确警示，并说明标明正确使用及防止危害的方法；经营场所的经营者应当对消费者尽到安全保障义务。"
      scopeNote := "第一分量记录商品服务符合安全要求及必要时真实说明、明确警示与使用方法标明；第二分量记录经营场所经营者安全保障义务履行。商品服务安全、危险可能性与措施充分性由外部核定。"
      supporting := [
-       ⟨.inEdition ⟨"cn_03_006", "2014-03-15"⟩ 18 "2"
-         "宾馆、商场、餐馆、银行、机场、车站、港口、影剧院等经营场所的经营者，应当对消费者尽到安全保障义务。",
-         .relatedProvision, "第二款规定经营场所经营者的安全保障义务。"⟩]
+       ⟨art18p2, .relatedProvision, "第二款规定经营场所经营者的安全保障义务。"⟩]
      externalFacts := ["商品或服务是否符合人身财产安全要求，是否可能危及安全，是否作出真实说明和明确警示，是否说明使用方法及防止危害方法，经营场所是否尽到安全保障义务。"] },
    fun f =>
      let warningCompliant :=
@@ -297,8 +320,7 @@ theorem art18_edges :
 /-- 第一分量记录缺陷处置义务是否触发；第二分量记录报告、告知、措施及召回费用合规状态。 -/
 @[legal_model] def art19DefectResponse :
     LegalModel (DefectResponseFacts → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_006", "2014-03-15"⟩ 19 "1"
-       "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。"
+  ⟨{ source := art19p1
      methods := [.literal]
      conclusion := "经营者发现缺陷且存在危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或服务等措施；采取召回措施的，应承担消费者因商品被召回支出的必要费用。"
      scopeNote := "第一分量记录发现缺陷且有危及安全危险时处置义务是否触发；第二分量记录是否立即报告、告知消费者、采取至少一种法定措施及在召回时承担必要费用。‘立即’、缺陷与危险认定、措施适当性和费用范围由外部核定。"
