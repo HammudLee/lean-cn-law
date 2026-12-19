@@ -299,8 +299,8 @@ theorem art26_edges :
   ⟨{ source := .inEdition ⟨"cn_05_017", "2027-01-01"⟩ 28 "1"
        "审批机关应当自收到申请文件之日起十五日内决定批准或者不批准。"
      methods := [.literal]
-     conclusion := "审批机关自收到申请文件起十五日内作出决定；省级批准的应报国务院财政部门备案，国务院财政部门自收到备案报告起十五日内通知重新审查；设立后应自批准之日起六十日内办理登记。"
-     scopeNote := "只核三个期间的上限与起算事件，不判断决定内容、备案材料或逾期后果；工作日顺延另核。"
+     conclusion := "审批机关自收到申请文件起十五日内作出决定；省级批准的应报国务院财政部门备案，国务院财政部门发现批准不当的，应自收到备案报告起十五日内通知原审批机关重新审查；设立后应自批准之日起六十日内办理登记。三个分量仅在各自义务已触发时读取，通知期不延伸为重新审查完成期。"
+     scopeNote := "只核三个期间的上限与各自起算事件，不判断决定内容、备案材料、通知义务触发事实或逾期后果；第二分量以省级批准、发现批准不当并应通知重新审查为义务触发前提，审批正常或仅收到备案报告不能仅凭超过十五日认定违反通知义务；工作日顺延另核。"
      supporting := [
        ⟨.inEdition ⟨"cn_05_017", "2027-01-01"⟩ 28 "2"
          "省、自治区、直辖市人民政府财政部门批准的会计师事务所，应当报国务院财政部门备案。国务院财政部门发现批准不当的，应当自收到备案报告之日起十五日内通知原审批机关重新审查。",
@@ -312,11 +312,35 @@ theorem art26_edges :
          "审批机关应当自收到申请文件之日起三十日内决定批准或者不批准。",
          .historicalText, "2014 年修正文本第 26 条第 1 款的审批决定期限为三十日；2026 年修正缩短为十五日。"⟩]
      assumptions := ["以收到申请文件或批准之日为第 0 日；十五日、六十日均含末日。"],
-     externalFacts := ["实际收到申请文件日、作出决定日、收到备案报告日、作出通知日、批准日及办理登记日。"] },
+     externalFacts := ["实际收到申请文件日、作出决定日、收到备案报告日、发现批准不当并触发通知义务的事实、作出通知日、批准日及办理登记日。"] },
    fun f =>
      (FactStatus.ofBool (decide (f.decisionElapsed ≤ 15)),
       FactStatus.ofBool (decide (f.notificationElapsed ≤ 15)),
       FactStatus.ofBool (decide (f.registrationElapsed ≤ 60)))⟩
+
+/-- 对任意三个自然数，三分量分别只与各自上限比较，互不混用。 -/
+theorem art28_timeliness_exact (decision notification registration : Nat) :
+    art28Timeliness.expected ⟨decision, notification, registration⟩ =
+      (FactStatus.ofBool (decide (decision ≤ 15)),
+       FactStatus.ofBool (decide (notification ≤ 15)),
+       FactStatus.ofBool (decide (registration ≤ 60))) := rfl
+
+theorem art28_components_exact (decision notification registration : Nat) :
+    (art28Timeliness.expected ⟨decision, notification, registration⟩).1 =
+        FactStatus.ofBool (decide (decision ≤ 15)) ∧
+    (art28Timeliness.expected ⟨decision, notification, registration⟩).2.1 =
+        FactStatus.ofBool (decide (notification ≤ 15)) ∧
+    (art28Timeliness.expected ⟨decision, notification, registration⟩).2.2 =
+        FactStatus.ofBool (decide (registration ≤ 60)) := by
+  simp [art28Timeliness]
+
+/-- 两组三个分量均非零的场景：15/1/60 三项按期；1/16/61 仅第一项按期。 -/
+theorem art28_nonzero_scenarios :
+    let a := art28Timeliness.expected ⟨15, 1, 60⟩
+    let b := art28Timeliness.expected ⟨1, 16, 61⟩
+    a.1 = .established ∧ a.2.1 = .established ∧ a.2.2 = .established ∧
+      b.1 = .established ∧ b.2.1 = .negated ∧ b.2.2 = .negated := by
+  decide
 
 theorem art28_decision_boundaries :
     (art28Timeliness.expected ⟨15, 0, 0⟩).1 = .established ∧
