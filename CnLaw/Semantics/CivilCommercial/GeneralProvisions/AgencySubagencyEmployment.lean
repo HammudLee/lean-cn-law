@@ -156,7 +156,7 @@ theorem art169_authorized_subagency_edges :
 /-! ## 三、第一百六十九条第三款：未经同意或追认的责任与紧急例外 -/
 
 @[legal_model] structure UnauthorizedSubagencyFacts where
-  /-- 转委托未经被代理人同意或者追认。 -/
+  /-- 转委托已经被代理人同意或者追认。 -/
   authorizedSubagency : FactStatus
   /-- 紧急情况下代理人为维护被代理人利益需要转委托。 -/
   emergencyToProtectPrincipalInterest : FactStatus
@@ -222,7 +222,7 @@ theorem art169_unauthorized_subagency_edges :
   ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 170 "1"
        "执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织的名义实施的民事法律行为，对法人或者非法人组织发生效力。"
      methods := [.literal, .systematic]
-     conclusion := "执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织名义实施的民事法律行为，对法人或者非法人组织发生效力；法人或者非法人组织对人员职权范围的限制不得对抗善意相对人。"
+     conclusion := "执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织名义实施的民事法律行为，对法人或者非法人组织发生效力；法人或者非法人组织对执行其工作任务的人员职权范围的限制不得对抗善意相对人。"
      scopeNote := "只核第一百七十条职务代理直接效果与职权限制不得对抗善意相对人的规则；是否执行工作任务、是否属于职权范围或受限、相对人是否善意由外部事实或审理者核定。将不得对抗的限制作为直接效果归属的替代路径属于本模型的体系适用。"
      supporting := [
        ⟨.inEdition ⟨"cn_03_001", "2021-01-01"⟩ 170 "2"
@@ -230,13 +230,13 @@ theorem art169_unauthorized_subagency_edges :
          .relatedProvision, "第二款规定职权范围限制不得对抗善意相对人。"⟩]
      externalFacts := ["人员是否执行法人或者非法人组织工作任务，是否属于职权范围，是否以组织名义实施，是否存在职权范围限制，相对人是否善意。"] },
    fun f =>
-     let restrictionCannotBeAsserted :=
+     let restrictionAndGoodFaith :=
        f.authorityRestriction.and f.counterpartyGoodFaith
      let scopeBasis :=
-       f.withinOfficialAuthority.or restrictionCannotBeAsserted
+       f.withinOfficialAuthority.or restrictionAndGoodFaith
      let directEffect :=
        f.performsWorkTasks.and (scopeBasis.and f.inOrganizationName)
-     (directEffect, restrictionCannotBeAsserted)⟩
+     (directEffect, f.performsWorkTasks.and restrictionAndGoodFaith)⟩
 
 theorem art170_employment_agency_exact (f : EmploymentAgencyFacts) :
     art170EmploymentAgency.expected f =
@@ -244,7 +244,7 @@ theorem art170_employment_agency_exact (f : EmploymentAgencyFacts) :
           ((f.withinOfficialAuthority.or
             (f.authorityRestriction.and f.counterpartyGoodFaith)).and
             f.inOrganizationName)),
-        (f.authorityRestriction.and f.counterpartyGoodFaith)) := rfl
+        f.performsWorkTasks.and (f.authorityRestriction.and f.counterpartyGoodFaith)) := rfl
 
 theorem art170_employment_direct_effect_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).1 = .established ↔
@@ -266,15 +266,24 @@ theorem art170_employment_direct_effect_negated_iff (f : EmploymentAgencyFacts) 
 
 theorem art170_restriction_nonassertable_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).2 = .established ↔
-      f.authorityRestriction = .established ∧
-        f.counterpartyGoodFaith = .established := by
+      f.performsWorkTasks = .established ∧
+        f.authorityRestriction = .established ∧
+          f.counterpartyGoodFaith = .established := by
   simp [art170EmploymentAgency, FactStatus.and_eq_established_iff]
 
 theorem art170_restriction_nonassertable_negated_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).2 = .negated ↔
-      f.authorityRestriction = .negated ∨
-        f.counterpartyGoodFaith = .negated := by
+      f.performsWorkTasks = .negated ∨
+        f.authorityRestriction = .negated ∨
+          f.counterpartyGoodFaith = .negated := by
   simp [art170EmploymentAgency, and_negated_iff]
+
+/-- 职权限制和善意均已确认时，第二款的判断仍取决于是否执行工作任务。
+第一款另需以组织名义实施，不能从第二款成立直接推出。 -/
+theorem art170_restriction_subject_exact (work scope inName : FactStatus) :
+    art170EmploymentAgency.expected ⟨work, scope, inName, .established, .established⟩ =
+      (work.and inName, work) := by
+  cases work <;> cases scope <;> cases inName <;> decide
 
 theorem art170_employment_edges :
     (art170EmploymentAgency.expected
@@ -288,7 +297,14 @@ theorem art170_employment_edges :
     (art170EmploymentAgency.expected
       ⟨.established, .negated, .established, .established, .undetermined⟩).2 = .undetermined ∧
     (art170EmploymentAgency.expected
-      ⟨.negated, .established, .established, .negated, .negated⟩).1 = .negated := by
+      ⟨.negated, .established, .established, .negated, .negated⟩).1 = .negated ∧
+    art170EmploymentAgency.expected
+      ⟨.negated, .negated, .established, .established, .established⟩ = (.negated, .negated) ∧
+    art170EmploymentAgency.expected
+      ⟨.undetermined, .negated, .established, .established, .established⟩ =
+        (.undetermined, .undetermined) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .negated, .negated, .established, .established⟩ = (.negated, .established) := by
   decide
 
 -- 逐模型核对主法源条号与款号，防止条文错位。

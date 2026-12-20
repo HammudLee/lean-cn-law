@@ -10,7 +10,7 @@
 | 第一百六十九条第二款（授权转委托后果） | 转委托经同意或追认的，被代理人可以就代理事务直接指示转委托第三人；原代理人仅就第三人的选任与指示承担责任，责任根据限于选任或指示存在过失或不当。 | `art169_authorized_subagency_exact`, `art169_authorized_subagency_direct_instruction_iff`, `art169_authorized_subagency_liability_iff`, `art169_authorized_subagency_liability_negated_iff`, `art169_authorized_subagency_edges` |
 | 第一百六十九条第三款（未授权转委托责任与紧急例外） | 转委托未经同意或追认的，代理人对转委托第三人的行为承担责任；但紧急情况下为维护被代理人利益需要转委托的除外。仅未经授权且不具备紧急例外时本条责任基础成立。 | `art169_unauthorized_subagency_exact`, `art169_unauthorized_subagency_iff`, `art169_unauthorized_subagency_negated_iff`, `art169_unauthorized_subagency_edges` |
 | 第一百七十条第一款（职务代理直接效果） | 执行法人或者非法人组织工作任务的人员，就其职权范围内事项，以组织名义实施民事法律行为，对组织发生效力；善意相对人情形下不得对抗的职权限制作为替代路径。 | `art170_employment_agency_exact`, `art170_employment_direct_effect_iff`, `art170_employment_direct_effect_negated_iff`, `art170_employment_edges` |
-| 第一百七十条第二款（职权限制不得对抗善意相对人） | 法人或者非法人组织对执行工作任务人员职权范围的限制，不得对抗善意相对人；须存在职权限制且相对人善意，任一明确否定即不成立，待查时保持待定。 | `art170_employment_agency_exact`, `art170_restriction_nonassertable_iff`, `art170_restriction_nonassertable_negated_iff`, `art170_employment_edges` |
+| 第一百七十条第二款（职权限制不得对抗善意相对人） | 人员执行组织工作任务、组织限制其职权范围、相对人善意，三项均成立时，组织不得向相对人主张该限制。任一项明确为否，本款不适用。没有否定项且有待核项时，结论待核。 | `art170_employment_agency_exact`, `art170_restriction_nonassertable_iff`, `art170_restriction_nonassertable_negated_iff`, `art170_restriction_subject_exact`, `art170_employment_edges` |
 
 **未纳入本模块。** 转委托是否符合“需要”、同意或追认的具体意思表示、第三人的选任与指示是否存在过失或不当、紧急情况及维护被代理人利益的认定、第三人行为的具体责任与损害、是否执行工作任务、职权范围与限制的具体边界、相对人善意的认定与举证，以及第168条自己代理、第171条无权代理、第172条表见代理等，由外部规范或审理者核定。
 

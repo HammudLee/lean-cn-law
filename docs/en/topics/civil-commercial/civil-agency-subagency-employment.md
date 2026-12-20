@@ -16,7 +16,7 @@ Whether an agent may delegate to a subagent, who may directly instruct the subag
 - **Consequences of authorized subagency (Article 169(2))**: where subagency is consented to or ratified, the principal may directly instruct the subagent; the original agent is liable only for the subagent's selection and instructions, grounded in fault or impropriety in selection or instruction.
 - **Unauthorized subagency liability and emergency exception (Article 169(3))**: without consent or ratification the agent is liable for the subagent's acts, except in an emergency for the principal's interests; this liability basis is established only where authorization is negated and the emergency exception is negated.
 - **Employment-based agency (Article 170(1))**: a person carrying out work tasks of a legal person or unincorporated organization, acting within official authority and in the organization's name, binds the organization; a restriction that cannot be asserted against a good-faith counterparty serves as an alternative path to direct effect.
-- **Restriction cannot be asserted against good faith (Article 170(2))**: a restriction imposed by the organization on a worker's official authority cannot be asserted against a good-faith counterparty; both the restriction and good faith must hold, either clearly negated defeats it, and pending facts remain undetermined.
+- **When a restriction cannot be asserted against the counterparty (Article 170(2))**: An organization cannot invoke a restriction on a person’s authority against a counterparty if the person carries out work tasks for the organization, the restriction exists and the counterparty acts in good faith. If any condition is false, Article 170(2) does not apply. If none is false and any remains open, the result is undetermined.
 
 ## Examples and boundaries
 
@@ -24,7 +24,8 @@ Whether an agent may delegate to a subagent, who may directly instruct the subag
 - After authorized subagency, the principal may directly instruct the subagent; if the original agent was at fault or improper in selection or instruction: the liability basis holds; if neither: the original agent does not bear liability for the subagent's other acts beyond selection and instruction.
 - Subagency without authorization and without an emergency exception: the basis for the original agent's liability for the subagent's acts is established; an emergency subagency to protect the principal's interests: that basis is negated.
 - A worker acts within official authority in the organization's name: binds the organization; outside official authority but a restriction exists and the counterparty is good faith: the restriction cannot be asserted and the direct-effect path holds; counterparty not good faith and outside authority: no direct effect.
-- No restriction exists and the counterparty is not good faith: the non-assertability rule is negated; restriction exists but good faith is pending: the second component remains undetermined.
+- Suppose the restriction and the counterparty’s good faith are established. If the person does not carry out work tasks for the organization, neither paragraph applies. If that status is unknown and the person acts in the organization’s name, both results remain undetermined.
+- If the person carries out work tasks but does not act in the organization’s name, the restriction still cannot be asserted against the good-faith counterparty. The act does not bind the organization under paragraph 1.
 
 ## Questions for legal review
 
