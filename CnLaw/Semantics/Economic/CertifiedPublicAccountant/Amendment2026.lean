@@ -619,8 +619,8 @@ theorem tiered_cap_monotone (threshold cap : Nat) (hcap : cap = 10 * threshold) 
     simp [h1, h2]
     exact Nat.mul_le_mul_left 10 h
 
-/-- 实际作出罚款时，门槛前一日存在低于门槛的正数罚款，门槛当日任何正数罚款均不低于门槛：
-分档结构存在“起罚点跃升”，而不是上限倒挂。 -/
+/-- 违法所得比门槛少一分时，存在低于门槛的正数罚款。
+违法所得恰达门槛时，若并处罚款，罚款金额至少为门槛金额。 -/
 @[legal_auxiliary "纯算术分档性质，适用阈值与上限来自经法源绑定的模型"]
 theorem tiered_positive_cliff (threshold cap : Nat)
     (hgt : 1 < threshold) (hcap : 0 < cap) :
@@ -749,8 +749,8 @@ theorem art48_positive_cliff :
     · exact Or.inl h0
     · exact Or.inr h1
 
-/-- 第 47 条：违法所得五十万元恰好达到门槛时，任何正数罚款至少五十万元；
-前一日违法所得仍可在五百万元以下区间内处以低于五十万元的正数罚款。 -/
+/-- 第 47 条：违法所得恰达五十万元门槛时，若并处罚款，最低罚款为五十万元。
+违法所得比门槛少一分时，模型允许并处罚款一分。 -/
 theorem art47_boundary_examples :
     art47FirmFine.expected 50000000 50000000 ∧
     art47FirmFine.expected 49999999 1 ∧
