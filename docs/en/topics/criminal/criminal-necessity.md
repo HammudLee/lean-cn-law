@@ -22,7 +22,8 @@ Necessity and self-defence are separated by one line: self-defence responds to a
 - Avoiding an ongoing danger when unavoidable and causing damage without exceeding the necessary limit: no criminal liability.
 - Exceeding the necessary limit without causing undue damage: still outside paragraph 2; justified necessity holds when other elements are present.
 - Exceeding the necessary limit and causing undue damage: criminal liability is required, with a choice between mitigated punishment and exemption; paragraph 2 does not authorize lighter punishment.
-- A special-duty person found to be avoiding danger to themselves only (avoiding danger to themselves clearly negated) is not covered by paragraph 1's rule on avoiding danger to themselves; mixed purposes of protecting both oneself and others remain for external determination and are not decided directly by the model.
+- A person with a special duty acts solely to rescue someone else. The fact-finder has ruled out self-protection, so the exclusion in Article 21(3) does not apply. Justified necessity still depends on the other elements. If the person acts to protect both themselves and others, the fact-finder must determine whether the self-protection condition is met.
+- Suppose all four basic elements are established and the exclusion in paragraph 3 is ruled out. If the act exceeded the necessary limit but it remains unclear whether it caused undue damage, both justified and excessive necessity remain undetermined. The same holds if undue damage is established but it remains unclear whether the act exceeded the necessary limit.
 - On the same facts, justified necessity and excessive necessity are mutually exclusive.
 
 ## Questions for legal review
