@@ -20,26 +20,6 @@ namespace CnLaw.Semantics.CriminalNecessity
 
 open CnLaw CnLaw.Organization
 
-@[legal_auxiliary "三值合取否定的通用展开"]
-private theorem and_negated_iff (a b : FactStatus) :
-    a.and b = .negated ↔ a = .negated ∨ b = .negated := by
-  cases a <;> cases b <;> decide
-
-@[legal_auxiliary "三值否定成立的通用展开"]
-private theorem not_established_iff (s : FactStatus) :
-    s.not = .established ↔ s = .negated := by
-  cases s <;> decide
-
-@[legal_auxiliary "三值合取右侧否定吸收"]
-private theorem and_negated_right (a : FactStatus) :
-    a.and .negated = .negated := by
-  cases a <;> rfl
-
-@[legal_auxiliary "三值合取左侧否定吸收"]
-private theorem negated_and (a : FactStatus) :
-    (FactStatus.negated).and a = FactStatus.negated := by
-  cases a <;> rfl
-
 @[legal_model] structure NecessityFacts where
   /-- 为使国家、公共利益、本人或者他人的人身、财产和其他权利免受危险。 -/
   lawfulInterest : FactStatus
@@ -97,8 +77,20 @@ theorem art21_justification_iff (f : NecessityFacts) :
       (f.beyondNecessaryLimit = .negated ∨ f.causesUndueDamage = .negated) ∧
       (f.specialDuty = .negated ∨ f.avoidingOwnDanger = .negated) := by
   unfold art21Justification baseElements excessElements specialDutyBar
-  simp only [FactStatus.and_eq_established_iff, not_established_iff, and_negated_iff]
+  simp only [FactStatus.and_eq_established_iff, FactStatus.not_eq_established_iff,
+    FactStatus.and_eq_negated_iff]
   grind
+
+/-- 基本要素有一项为否、过当两项均成立或特定责任排除成立时，正当避险为否。 -/
+theorem art21_justification_negated_iff (f : NecessityFacts) :
+    art21Justification.expected f = .negated ↔
+      f.lawfulInterest = .negated ∨ f.ongoingDanger = .negated ∨
+      f.unavoidable = .negated ∨ f.causesDamage = .negated ∨
+      (f.beyondNecessaryLimit = .established ∧ f.causesUndueDamage = .established) ∨
+      (f.specialDuty = .established ∧ f.avoidingOwnDanger = .established) := by
+  simp only [art21Justification, baseElements, excessElements, specialDutyBar,
+    FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff,
+    FactStatus.and_eq_established_iff, or_assoc]
 
 theorem art21_justification_edges :
     art21Justification.expected
@@ -140,8 +132,20 @@ theorem art21_excessive_liability_iff (f : NecessityFacts) :
       f.beyondNecessaryLimit = .established ∧ f.causesUndueDamage = .established ∧
       (f.specialDuty = .negated ∨ f.avoidingOwnDanger = .negated) := by
   unfold art21ExcessiveLiability baseElements excessElements specialDutyBar
-  simp only [FactStatus.and_eq_established_iff, not_established_iff, and_negated_iff]
+  simp only [FactStatus.and_eq_established_iff, FactStatus.not_eq_established_iff,
+    FactStatus.and_eq_negated_iff]
   grind
+
+/-- 未查明超限或不应有的损害，本身不足以否定过当责任。 -/
+theorem art21_excessive_liability_negated_iff (f : NecessityFacts) :
+    art21ExcessiveLiability.expected f = .negated ↔
+      f.lawfulInterest = .negated ∨ f.ongoingDanger = .negated ∨
+      f.unavoidable = .negated ∨ f.causesDamage = .negated ∨
+      f.beyondNecessaryLimit = .negated ∨ f.causesUndueDamage = .negated ∨
+      (f.specialDuty = .established ∧ f.avoidingOwnDanger = .established) := by
+  simp only [art21ExcessiveLiability, baseElements, excessElements, specialDutyBar,
+    FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff,
+    FactStatus.and_eq_established_iff, or_assoc]
 
 theorem art21_excessive_edges :
     art21ExcessiveLiability.expected
@@ -182,7 +186,8 @@ theorem art21_excess_general_classification
       ⟨.established, .established, .established, .established,
         beyond, undue, specialDuty, avoidingOwnDanger⟩
     (((beyond = .undetermined ∧ undue = .established) ∨
-        (beyond = .established ∧ undue = .undetermined)) →
+        (beyond = .established ∧ undue = .undetermined) ∨
+        (beyond = .undetermined ∧ undue = .undetermined)) →
         art21Justification.expected f = .undetermined ∧
         art21ExcessiveLiability.expected f = .undetermined) ∧
     ((beyond = .negated ∨ undue = .negated) →
@@ -191,37 +196,9 @@ theorem art21_excess_general_classification
     ((beyond = .established ∧ undue = .established) →
         art21Justification.expected f = .negated ∧
         art21ExcessiveLiability.expected f = .established) := by
-  dsimp only
-  constructor
-  · intro hbu
-    rcases hbu with ⟨hb, hu⟩ | ⟨hb, hu⟩
-    · subst hb; subst hu
-      simp [art21Justification, art21ExcessiveLiability, baseElements,
-        excessElements, specialDutyBar, hspecial]
-      decide
-    · subst hb; subst hu
-      simp [art21Justification, art21ExcessiveLiability, baseElements,
-        excessElements, specialDutyBar, hspecial]
-      decide
-  · constructor
-    · intro hbu
-      rcases hbu with hb | hu
-      · subst hb
-        simp [art21Justification, art21ExcessiveLiability, baseElements,
-          excessElements, specialDutyBar, hspecial, negated_and,
-          FactStatus.not]
-        decide
-      · subst hu
-        simp [art21Justification, art21ExcessiveLiability, baseElements,
-          excessElements, specialDutyBar, hspecial, and_negated_right,
-          FactStatus.not]
-        decide
-    · intro hbu
-      rcases hbu with ⟨hb, hu⟩
-      subst hb; subst hu
-      simp [art21Justification, art21ExcessiveLiability, baseElements,
-        excessElements, specialDutyBar, hspecial]
-      decide
+  cases beyond <;> cases undue <;>
+    simp only [art21Justification, art21ExcessiveLiability, baseElements,
+      excessElements, specialDutyBar, hspecial] <;> decide
 
 /-- 超过必要限度但未造成不应有损害的，仍不落入第二十一条第二款的过当责任。 -/
 theorem art21_beyond_without_undue_remains_justified :
@@ -256,6 +233,11 @@ theorem art21_justification_not_excessive (f : NecessityFacts) :
      externalFacts := ["过当紧急避险的刑事责任是否成立，以及减轻或免除的个案选择。"] },
    fun excessive => (.negated, excessive, excessive)⟩
 
+/-- 三项依次为从轻、减轻、免除。后两项都保留过当责任的状态，包括未定。 -/
+theorem art21_excessive_disposition_exact (s : FactStatus) :
+    art21ExcessiveDisposition.expected s = (.negated, s, s) := by
+  rfl
+
 theorem art21_excessive_disposition_iff (s : FactStatus) :
     (art21ExcessiveDisposition.expected s).1 = .negated ∧
     ((art21ExcessiveDisposition.expected s).2.1 = .established ↔ s = .established) ∧
@@ -278,6 +260,12 @@ theorem art21_special_duty_iff (specialDuty avoidingOwnDanger : FactStatus) :
     art21SpecialDuty.expected specialDuty avoidingOwnDanger = .established ↔
       specialDuty = .established ∧ avoidingOwnDanger = .established := by
   simp [art21SpecialDuty, FactStatus.and_eq_established_iff]
+
+/-- 特定责任或避免本人危险有一项明确为否，第三款排除才明确为否。 -/
+theorem art21_special_duty_negated_iff (specialDuty avoidingOwnDanger : FactStatus) :
+    art21SpecialDuty.expected specialDuty avoidingOwnDanger = .negated ↔
+      specialDuty = .negated ∨ avoidingOwnDanger = .negated := by
+  simp only [art21SpecialDuty, FactStatus.and_eq_negated_iff]
 
 theorem art21_special_duty_edges :
     art21SpecialDuty.expected .established .established = .established ∧

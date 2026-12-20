@@ -11,20 +11,29 @@ Necessity and self-defence are separated by one line: self-defence responds to a
 
 ## Boundaries proved by the model
 
-- **Justified necessity (Article 21(1)–(3))**: protecting state, public, own or another's personal, property or other rights; ongoing danger; unavoidable; causing damage; not simultaneously exceeding the necessary limit and causing undue damage (either element clearly negated excludes excess; if one is undetermined and the other holds, both results remain pending); and not a special-duty person avoiding danger to themselves. All satisfied → no criminal liability.
-- **Excessive necessity (Article 21(2))**: with the basic necessity elements, exceeding the necessary limit and causing undue damage → criminal liability is required.
-- **Sentencing range (Article 21(2))**: choose between mitigated punishment and exemption; paragraph 2 does not list lighter punishment.
+The model requires four basic elements. The act protects a covered interest, the danger is ongoing, the act is unavoidable and it causes damage. The model also applies the exclusion in paragraph 3 to liability under paragraph 2. That extension is an interpretive choice.
+
+- **Justified necessity** requires all four elements, a finding that the exclusion does not apply and a negative finding on at least one of the two elements of excess.
+- **Liability for excessive necessity** requires all four elements, a finding that the exclusion does not apply and affirmative findings on both exceeding the necessary limit and causing undue damage.
+- **Sentencing options** follow the liability finding. The model always rules out lighter punishment under paragraph 2. When liability is undetermined, mitigation and exemption both remain undetermined. When liability is established, the court must choose one of the two.
 - **Mutual exclusion**: on the same facts, justified necessity (no liability) and excessive necessity (liability) cannot both hold.
-- **Special-duty persons (Article 21(3))**: a person with specific duties in office or business may not rely on paragraph 1's rule on avoiding danger to themselves when avoiding danger to themselves; both elements must hold.
+- **The special-duty exclusion** applies if the person has a specific duty and acts to avoid danger to themselves. A negative finding on either element rules it out. If one or both elements are unknown and neither has been ruled out, the exclusion remains undetermined.
 
 ## Examples and boundaries
 
-- Avoiding an ongoing danger when unavoidable and causing damage without exceeding the necessary limit: no criminal liability.
-- Exceeding the necessary limit without causing undue damage: still outside paragraph 2; justified necessity holds when other elements are present.
-- Exceeding the necessary limit and causing undue damage: criminal liability is required, with a choice between mitigated punishment and exemption; paragraph 2 does not authorize lighter punishment.
+Assume the four basic elements are established and the exclusion in paragraph 3 has been ruled out.
+
+| Limit exceeded | Undue damage caused | Justified necessity | Liability for excess |
+| --- | --- | --- | --- |
+| No | Any status | Yes | No |
+| Yes or unknown | No | Yes | No |
+| Yes | Yes | No | Yes |
+| Yes | Unknown | Unknown | Unknown |
+| Unknown | Yes | Unknown | Unknown |
+| Unknown | Unknown | Unknown | Unknown |
+
 - A person with a special duty acts solely to rescue someone else. The fact-finder has ruled out self-protection, so the exclusion in Article 21(3) does not apply. Justified necessity still depends on the other elements. If the person acts to protect both themselves and others, the fact-finder must determine whether the self-protection condition is met.
-- Suppose all four basic elements are established and the exclusion in paragraph 3 is ruled out. If the act exceeded the necessary limit but it remains unclear whether it caused undue damage, both justified and excessive necessity remain undetermined. The same holds if undue damage is established but it remains unclear whether the act exceeded the necessary limit.
-- On the same facts, justified necessity and excessive necessity are mutually exclusive.
+- If the act clearly exceeded the limit but the damage is still under review, both findings remain undetermined. The same holds if undue damage is established but it remains unclear whether the act exceeded the necessary limit. In either case, mitigation and exemption remain undetermined.
 
 ## Questions for legal review
 
@@ -37,6 +46,6 @@ Necessity and self-defence are separated by one line: self-defence responds to a
 - Proofs establish logical consequences of the conditions in Article 21 on given facts; danger, unavoidability, necessity, undue damage, special-duty status and sentencing are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --check-downstream` kills 14/14 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived` caught all 58 valid mutations (0 survived, 2 invalid candidates excluded).
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-necessity.json`](../../../../data/semantic_coverage/criminal-necessity.json).
