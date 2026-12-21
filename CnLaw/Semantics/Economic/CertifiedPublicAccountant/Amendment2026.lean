@@ -323,7 +323,7 @@ theorem art28_timeliness_exact (decision notification registration : Nat) :
     art28Timeliness.expected ⟨decision, notification, registration⟩ =
       (FactStatus.ofBool (decide (decision ≤ 15)),
        FactStatus.ofBool (decide (notification ≤ 15)),
-       FactStatus.ofBool (decide (registration ≤ 60))) := rfl
+       FactStatus.ofBool (decide (registration ≤ 60))) := by rfl
 
 theorem art28_components_exact (decision notification registration : Nat) :
     (art28Timeliness.expected ⟨decision, notification, registration⟩).1 =
@@ -586,14 +586,14 @@ def tieredFinePositive (threshold cap : Nat) (gain fine : Nat) : Prop :=
 theorem tiered_fine_allowed_iff (threshold cap gain fine : Nat) :
     tieredFineAllowed threshold cap gain fine ↔
       if gain < threshold then fine = 0 ∨ (0 < fine ∧ fine ≤ cap)
-      else fine = 0 ∨ (gain ≤ fine ∧ fine ≤ 10 * gain) := Iff.rfl
+      else fine = 0 ∨ (gain ≤ fine ∧ fine ≤ 10 * gain) := by rfl
 
 /-- 正数罚款分档的独立边界锚。 -/
 @[legal_auxiliary "分档正数区间定义展开锚定理"]
 theorem tiered_fine_positive_iff (threshold cap gain fine : Nat) :
     tieredFinePositive threshold cap gain fine ↔
       if gain < threshold then 0 < fine ∧ fine ≤ cap
-      else gain ≤ fine ∧ fine ≤ 10 * gain := Iff.rfl
+      else gain ≤ fine ∧ fine ≤ 10 * gain := by rfl
 
 /-- 同一分档结构下的罚款上限函数。 -/
 @[legal_auxiliary "三条共用的罚款上限函数"]
@@ -730,9 +730,7 @@ theorem art47_positive_cliff :
     unfold art47FirmFine tieredFineAllowed at h
     have hnot : ¬ 50000000 < 50000000 := by decide
     simp [hnot] at h
-    rcases h with h0 | ⟨h1, _⟩
-    · exact Or.inl h0
-    · exact Or.inr h1
+    omega
 
 theorem art48_positive_cliff :
     (∃ fine, art48FirmFine.expected 9999999 fine ∧ 0 < fine ∧ fine < 10000000) ∧
@@ -745,9 +743,7 @@ theorem art48_positive_cliff :
     unfold art48FirmFine tieredFineAllowed at h
     have hnot : ¬ 10000000 < 10000000 := by decide
     simp [hnot] at h
-    rcases h with h0 | ⟨h1, _⟩
-    · exact Or.inl h0
-    · exact Or.inr h1
+    omega
 
 /-- 第 47 条：违法所得恰达五十万元门槛时，若并处罚款，最低罚款为五十万元。
 违法所得比门槛少一分时，模型允许并处罚款一分。 -/
@@ -820,6 +816,83 @@ theorem art52_bands_meet :
     art52Fine.expected .negated 20000001 = .negated ∧
     art52Fine.expected .established 19999999 = .negated := by
   simp [art52Fine]
+
+/-! ## 否定条件、待核分支与辅助法源 -/
+
+theorem art22_breach_negated_iff (f : Art22Facts) :
+    art22Duty.expected f = .negated ↔
+      (f.solicitedMisstatement = .negated ∧ f.withheldMaterials = .negated ∧
+        f.unreasonableRequest = .negated) ∨
+      f.refused = .established ∨ f.nonUnqualified = .established := by
+  simp [art22Duty, FactStatus.all, FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff,
+    FactStatus.not_eq_negated_iff]
+
+/-- 第五项明确排除，未识别的项号保留待核。 -/
+theorem art23_should_know_scope_exact (item : Nat) (s : FactStatus) :
+    art23ShouldKnowScope.expected item s =
+      if 1 ≤ item ∧ item ≤ 4 then s else if item = 5 then .negated else .undetermined := by
+  have h : (item = 1 ∨ item = 2 ∨ item = 3 ∨ item = 4) ↔ 1 ≤ item ∧ item ≤ 4 := by omega
+  simp only [art23ShouldKnowScope, h]
+
+theorem art23_item5_violation_negated_iff (f : Art23Item5Facts) :
+    art23Item5Violation.expected f = .negated ↔
+      f.maintainedSkepticism = .established ∨
+      (f.performedProcedures = .established ∧ f.obtainedSufficientEvidence = .established) ∨
+      (f.appropriateOpinion = .established ∧ f.reportIssued = .negated) := by
+  simp [art23Item5Violation, FactStatus.all, FactStatus.and_eq_negated_iff,
+    FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff]
+
+/-- 两种读法的适用域相同。两项基础事实均待核时，不能仅凭“应当知道”进入比较。 -/
+theorem art23_readings_domain_iff (f : Art23ShouldKnowFacts) :
+    let eligible := f.cpaShouldKnow ≠ .undetermined ∧
+      ¬ (f.entityHasUnderlyingTreatment = .undetermined ∧ f.entityHasListedAct = .undetermined)
+    (art23ShouldKnowReadings.expected.1.applies f ↔ eligible) ∧
+    (art23ShouldKnowReadings.expected.2.applies f ↔ eligible) := by
+  simp only [art23ShouldKnowReadings]
+  grind
+
+theorem art23_readings_holds_iff (f : Art23ShouldKnowFacts) :
+    (art23ShouldKnowReadings.expected.1.holds f ↔
+      f.entityHasListedAct = .established ∧ f.cpaShouldKnow = .established) ∧
+    (art23ShouldKnowReadings.expected.2.holds f ↔
+      f.entityHasUnderlyingTreatment = .established ∧ f.cpaShouldKnow = .established) := by
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
+theorem art26_llc_negated_iff (f : LlcFacts) :
+    art26Llc.expected f = .negated ↔
+      f.registeredCapitalFen < 30000000 ∨ f.fullTimeCpas < 5 ∨
+      f.otherConditions = .negated ∨ f.securitiesBusiness = .established ∨
+      f.otherRestrictedBusiness = .established := by
+  simp [art26Llc, FactStatus.all, FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff,
+    FactStatus.ofBool_eq_negated_iff]
+
+theorem art43_breach_negated_iff (r o c : FactStatus) :
+    art43Breach.expected r o c = .negated ↔
+      r = .negated ∧ o = .negated ∧ c = .negated := by
+  simp only [art43Breach, FactStatus.or_eq_negated_iff]
+
+theorem art45_export_violation_negated_iff (f : ArchiveFacts) :
+    art45ExportViolation.expected f = .negated ↔
+      f.auditArchive = .negated ∨ f.stateException = .established ∨
+      f.carriedOrTransmitted = .negated ∨ f.authorized = .established := by
+  simp [art45ExportViolation, FactStatus.all, FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff]
+
+/-- 即使拟处罚款在两档交界处，情节是否严重尚未认定时，本模型仍将档次保留为待核。 -/
+theorem art52_band_undetermined_iff (s : FactStatus) (fine : Nat) :
+    art52Fine.expected s fine = .undetermined ↔ s = .undetermined := by
+  cases s <;> simp only [art52Fine] <;> split <;> decide
+
+-- 辅助引文逐组核对版别、条号和款号。同一条文在不同版别下可能使用不同条号。
+example :
+    [art22Duty.reading, art23ShouldKnowScope.reading, art26Llc.reading, art28Timeliness.reading,
+      art28RereviewDeadlineCandidates.reading, art45ExportViolation.reading].map
+        (fun r => r.supporting.map (fun s =>
+          (s.source.provision.edition, s.source.provision.article, s.source.provision.paragraph))) =
+      [[("2014-08-31", 20, "1")], [("2014-08-31", 21, "3")],
+       [("2027-01-01", 26, "2"), ("2014-08-31", 24, "1")],
+       [("2027-01-01", 28, "2"), ("2027-01-01", 28, "3"), ("2014-08-31", 26, "1")],
+       [("2014-08-31", 26, "2")], [("2027-01-01", 53, "1")]] := by
+  rfl
 
 -- 逐模块核对主法源条号与款号，防止引用错位或旧版、新版条号混同。
 example :

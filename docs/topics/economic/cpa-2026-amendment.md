@@ -36,6 +36,12 @@
 
 模型明确使用“可以并处”的可选含义：0 分罚款在文义上可行；上述“下限跃升”只在行政机关决定处以正数罚款时出现。是否应把这种阶梯视为立法有意设计，属于法学判断，不写成缺陷结论。
 
+### 三种容易把待核当成否定的情形
+
+- 第 23 条第 3 款明确不把第（五）项纳入“应当知道”规则。输入无法识别的项号（如 0）时，模型保留待核。
+- 比较第 23 条第 3 款的两种候选读法时，须先认定注册会计师是否应当知道，并对财务会计处理与所列行为中的至少一项作出肯定或否定判断。两种读法各自采用的事实不同。
+- 第 52 条两档罚款在 20 万元处相接。即使拟处罚款恰为 20 万元，情节是否严重尚未认定时，模型仍保留待核。
+
 ## 四、范围与验证
 
 - 模型证明的是法条所写条件在所述事实输入下的逻辑后果；事实认定、违法所得计算、处罚裁量、具体审计准则、国家秘密与个人信息等其他法源的评价均在模型之外。
@@ -46,6 +52,6 @@
 
 - `lake build CnLaw.Semantics.Economic.CertifiedPublicAccountant.Amendment2026`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题（工具只做结构检查，不是法学结论）。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Economic/CertifiedPublicAccountant/Amendment2026.lean --check-downstream`：24/24 个抽样变异被本模块定理或法源条号自检拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Economic/CertifiedPublicAccountant/Amendment2026.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`：全量检查模型输出和辅助法源条号。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部法源引文已逐字对照官方文本：[2026 年修正文本](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202609/t20260924_4879693.html)、[修改决定](http://www.npc.gov.cn/npc/c2/c30834/202606/t20260626_455830.html)、[主席令](https://www.gov.cn/yaowen/liebiao/202606/content_7073453.htm)、[2014 年文本](https://www.mof.gov.cn/gp/xxgkml/jdjcj/201509/t20150908_2512816.htm)。
