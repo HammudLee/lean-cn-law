@@ -13,7 +13,7 @@
 
 - **单位犯罪主体（第30条）**：公司、企业、事业单位、机关、团体五类，使用 `UnitKind` 枚举与 `EnumerationMapping` 逐项绑定。
 - **单位犯罪责任成立（第30条）**：属于所列单位之一、实施危害社会的行为、法律规定为单位犯罪，三项同时成立才应当负刑事责任。
-- **一般双罚制（第31条）**：单位犯罪成立且本法分则和其他法律没有另有规定的，对单位判处罚金，并对直接负责的主管人员和其他直接责任人员判处刑罚。
+- **一般双罚制（第31条）**：单位犯罪成立且本法分则和其他法律未另有规定的，对单位判处罚金，并对直接负责的主管人员和其他直接责任人员判处刑罚。
 - **特别规定优先（第31条）**：本法分则和其他法律另有规定时，一般双罚制不直接适用，特别规定优先；单位犯罪不成立时，双罚制与特别规定优先均不产生。
 
 ## 算例与边界
@@ -35,6 +35,6 @@
 - 模型证明的是第三十、三十一条所写条件在给定事实输入下的逻辑后果；单位人格、危害行为、具体罪名、直接责任人员、特别规定内容及个案裁量均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --check-downstream`：全量 6/6 变异全部被拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 27 个候选，0 个无效，27 个有效，拦截 27 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-unit-crime.json`](../../../data/semantic_coverage/criminal-unit-crime.json)。

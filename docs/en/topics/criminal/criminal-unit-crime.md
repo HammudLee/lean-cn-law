@@ -35,6 +35,6 @@ A unit crime is not simply “the entity did it, so punish the entity”. Articl
 - Proofs establish logical consequences of the conditions in Articles 30–31 on given facts; unit personality, harmful conduct, specific offences, directly responsible personnel, special provisions and individual sentencing are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --check-downstream` kills 6/6 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 27 candidates (0 invalid, 27 valid), killed 27 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-unit-crime.json`](../../../../data/semantic_coverage/criminal-unit-crime.json).
