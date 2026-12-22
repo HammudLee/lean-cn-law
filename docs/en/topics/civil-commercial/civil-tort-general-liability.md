@@ -20,7 +20,7 @@ Tort liability is based on fault liability, while statutes may provide fault pre
 - Fault, infringement of civil rights and damage all hold: ordinary fault liability established; fault negated or pending: liability respectively negated or undetermined.
 - Law presumes fault, the actor cannot prove no fault, infringement and damage hold: presumed-fault liability established; the actor proves no fault: not established.
 - No-fault liability: established where damage and statutory provision both hold; absence of fault does not matter; no statutory provision: not established.
-- An infringing act endangers personal or property safety: preventive liability established; either element negated: not established; pending: remains undetermined.
+- An infringing act that threatens another person’s safety or property can support a preventive claim before any damage occurs. If either element is ruled out, the conditions are not met. For example, if the act is uncertain but danger to both people and property has been ruled out, the result is no. With the same uncertainty about the act and a confirmed danger, the result is undetermined.
 
 ## Questions for legal review
 

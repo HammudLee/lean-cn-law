@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 第一千一百六十五条 | 一般过错责任须有过错、侵害他人民事权益并造成损害；法定过错推定路径须有法律规定推定过错、行为人不能证明自己没有过错、侵害民事权益并造成损害；两个分量分别记录。 | `art1165_fault_liability_exact`, `art1165_ordinary_fault_iff`, `art1165_ordinary_fault_negated_iff`, `art1165_presumed_fault_iff`, `art1165_presumed_fault_negated_iff`, `art1165_edges` |
 | 第一千一百六十六条 | 行为人造成他人民事权益损害，且法律规定不论有无过错应承担侵权责任的，无过错责任成立；不以过错为要件。 | `art1166_no_fault_exact`, `art1166_no_fault_iff`, `art1166_no_fault_negated_iff`, `art1166_edges` |
-| 第一千一百六十七条 | 侵权行为危及他人人身、财产安全的，被侵权人有权请求侵权人承担停止侵害、排除妨碍、消除危险等侵权责任；须侵权行为与危及安全两项成立。 | `art1167_preventive_claim_exact`, `art1167_preventive_claim_iff`, `art1167_preventive_claim_negated_iff`, `art1167_edges` |
+| 第一千一百六十七条 | 侵权行为与危及他人人身或财产安全须同时成立，方可依本条请求停止侵害、排除妨碍、消除危险等。侵权行为待查时，危险已排除则为否，危险已确认则待核。 | `art1167_preventive_claim_exact`, `art1167_preventive_claim_iff`, `art1167_preventive_claim_negated_iff`, `art1167_edges` |
 
 **未纳入本模块。** 过错、侵害民事权益、损害与因果关系的具体认定，法定过错推定与无过错责任的具体法律条文、免责事由，危及人身财产安全的具体判断及停止侵害、排除妨碍、消除危险等措施的适用与执行，由外部规范或审理者核定。
 
