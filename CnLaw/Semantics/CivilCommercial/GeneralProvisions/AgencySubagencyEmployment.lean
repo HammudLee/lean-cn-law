@@ -205,106 +205,117 @@ theorem art169_unauthorized_subagency_edges :
 @[legal_model] structure EmploymentAgencyFacts where
   /-- 执行法人或者非法人组织工作任务的人员。 -/
   performsWorkTasks : FactStatus
-  /-- 就其职权范围内的事项。 -/
+  /-- 事项属于通常职权范围，先不扣除组织内部限制。 -/
   withinOfficialAuthority : FactStatus
   /-- 以法人或者非法人组织的名义实施。 -/
   inOrganizationName : FactStatus
-  /-- 法人或者非法人组织对人员职权范围设有或主张限制。 -/
-  authorityRestriction : FactStatus
+  /-- 本次行为实际超出组织对该人员适用的内部限制。 -/
+  exceedsInternalLimit : FactStatus
   /-- 相对人善意（不知道且不应当知道限制）。 -/
   counterpartyGoodFaith : FactStatus
   deriving DecidableEq, Repr
 
 /-- 第一分量记录对法人或者非法人组织发生直接效力；第二分量记录职权范围限制不得对抗善意相对人。
-善意相对人情形下不得对抗的限制作为职权范围内事项的替代路径进入直接效果判断。 -/
+第二分量只检验内部限制能否对抗相对人。第一分量仍要求事项属于通常职权且以组织名义实施。 -/
 @[legal_model] def art170EmploymentAgency :
     LegalModel (EmploymentAgencyFacts → FactStatus × FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 170 "1"
        "执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织的名义实施的民事法律行为，对法人或者非法人组织发生效力。"
      methods := [.literal, .systematic]
      conclusion := "执行法人或者非法人组织工作任务的人员，就其职权范围内的事项，以法人或者非法人组织名义实施的民事法律行为，对法人或者非法人组织发生效力；法人或者非法人组织对执行其工作任务的人员职权范围的限制不得对抗善意相对人。"
-     scopeNote := "只核第一百七十条职务代理直接效果与职权限制不得对抗善意相对人的规则；是否执行工作任务、是否属于职权范围或受限、相对人是否善意由外部事实或审理者核定。将不得对抗的限制作为直接效果归属的替代路径属于本模型的体系适用。"
+     scopeNote := "只核第一百七十条职务代理直接效果与职权限制不得对抗善意相对人的规则；是否执行工作任务、通常职权范围、本次行为是否超内部限制与善意由审理者核定。合同场景参照合同编通则解释第二十一条，组织对相对人知道或应当知道限制负举证责任。客观越权时另核表见代理等事由。"
      supporting := [
        ⟨.inEdition ⟨"cn_03_001", "2021-01-01"⟩ 170 "2"
          "法人或者非法人组织对执行其工作任务的人员职权范围的限制，不得对抗善意相对人。",
-         .relatedProvision, "第二款规定职权范围限制不得对抗善意相对人。"⟩]
-     externalFacts := ["人员是否执行法人或者非法人组织工作任务，是否属于职权范围，是否以组织名义实施，是否存在职权范围限制，相对人是否善意。"] },
+         .relatedProvision, "第二款规定职权范围限制不得对抗善意相对人。"⟩,
+       ⟨.inEdition ⟨"civil_code_contract_general_interp", "2023-05-23"⟩ 21 "1"
+         "法人、非法人组织的工作人员就超越其职权范围的事项以法人、非法人组织的名义订立合同，相对人主张该合同对法人、非法人组织发生效力并由其承担违约责任的，人民法院不予支持。但是，法人、非法人组织有过错的，人民法院可以参照民法典第一百五十七条的规定判决其承担相应的赔偿责任。前述情形，构成表见代理的，人民法院应当依据民法典第一百七十二条的规定处理。",
+         .authoritativeInterpretation, "订约事项超出通常职权时另核表见代理及过错责任。"⟩,
+       ⟨.inEdition ⟨"civil_code_contract_general_interp", "2023-05-23"⟩ 21 "3"
+         "合同所涉事项未超越依据前款确定的职权范围，但是超越法人、非法人组织对工作人员职权范围的限制，相对人主张该合同对法人、非法人组织发生效力并由其承担违约责任的，人民法院应予支持。但是，法人、非法人组织举证证明相对人知道或者应当知道该限制的除外。",
+         .authoritativeInterpretation, "订约事项属于通常职权时，区分内部越限及相对人知道或应当知道限制的情形。"⟩]
+     externalFacts := ["人员是否执行法人或者非法人组织工作任务，事项是否属于通常职权，是否以组织名义实施，本次行为是否超出适用的内部限制，相对人是否善意。"] },
    fun f =>
-     let restrictionAndGoodFaith :=
-       f.authorityRestriction.and f.counterpartyGoodFaith
-     let scopeBasis :=
-       f.withinOfficialAuthority.or restrictionAndGoodFaith
-     let directEffect :=
-       f.performsWorkTasks.and (scopeBasis.and f.inOrganizationName)
-     (directEffect, f.performsWorkTasks.and restrictionAndGoodFaith)⟩
+     let internalLimitAllows := f.exceedsInternalLimit.not.or f.counterpartyGoodFaith
+     let directEffect := f.performsWorkTasks.and
+       (f.withinOfficialAuthority.and (f.inOrganizationName.and internalLimitAllows))
+     let nonassertable := f.performsWorkTasks.and
+       (f.exceedsInternalLimit.and f.counterpartyGoodFaith)
+     (directEffect, nonassertable)⟩
 
 theorem art170_employment_agency_exact (f : EmploymentAgencyFacts) :
     art170EmploymentAgency.expected f =
-      ((f.performsWorkTasks.and
-          ((f.withinOfficialAuthority.or
-            (f.authorityRestriction.and f.counterpartyGoodFaith)).and
-            f.inOrganizationName)),
-        f.performsWorkTasks.and (f.authorityRestriction.and f.counterpartyGoodFaith)) := rfl
+      (f.performsWorkTasks.and
+        (f.withinOfficialAuthority.and
+          (f.inOrganizationName.and (f.exceedsInternalLimit.not.or f.counterpartyGoodFaith))),
+       f.performsWorkTasks.and (f.exceedsInternalLimit.and f.counterpartyGoodFaith)) := rfl
 
 theorem art170_employment_direct_effect_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).1 = .established ↔
       f.performsWorkTasks = .established ∧
-        (f.withinOfficialAuthority = .established ∨
-          (f.authorityRestriction = .established ∧
-            f.counterpartyGoodFaith = .established)) ∧
-        f.inOrganizationName = .established := by
-  simp [art170EmploymentAgency, either_iff, FactStatus.and_eq_established_iff]
+        f.withinOfficialAuthority = .established ∧
+        f.inOrganizationName = .established ∧
+        (f.exceedsInternalLimit = .negated ∨ f.counterpartyGoodFaith = .established) := by
+  simp only [art170EmploymentAgency, either_iff, FactStatus.and_eq_established_iff,
+    FactStatus.not_eq_established_iff]
 
 theorem art170_employment_direct_effect_negated_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).1 = .negated ↔
       f.performsWorkTasks = .negated ∨
-        (f.withinOfficialAuthority = .negated ∧
-          (f.authorityRestriction = .negated ∨
-            f.counterpartyGoodFaith = .negated)) ∨
-        f.inOrganizationName = .negated := by
-  simp [art170EmploymentAgency, and_negated_iff, FactStatus.or_eq_negated_iff]
+        f.withinOfficialAuthority = .negated ∨
+        f.inOrganizationName = .negated ∨
+        (f.exceedsInternalLimit = .established ∧ f.counterpartyGoodFaith = .negated) := by
+  simp only [art170EmploymentAgency, and_negated_iff, FactStatus.or_eq_negated_iff,
+    FactStatus.not_eq_negated_iff]
 
 theorem art170_restriction_nonassertable_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).2 = .established ↔
       f.performsWorkTasks = .established ∧
-        f.authorityRestriction = .established ∧
+        f.exceedsInternalLimit = .established ∧
           f.counterpartyGoodFaith = .established := by
   simp [art170EmploymentAgency, FactStatus.and_eq_established_iff]
 
 theorem art170_restriction_nonassertable_negated_iff (f : EmploymentAgencyFacts) :
     (art170EmploymentAgency.expected f).2 = .negated ↔
       f.performsWorkTasks = .negated ∨
-        f.authorityRestriction = .negated ∨
+        f.exceedsInternalLimit = .negated ∨
           f.counterpartyGoodFaith = .negated := by
   simp [art170EmploymentAgency, and_negated_iff]
 
-/-- 职权限制和善意均已确认时，第二款的判断仍取决于是否执行工作任务。
-第一款另需以组织名义实施，不能从第二款成立直接推出。 -/
+/-- 本次超内部限制和善意均已确认时，第二款的判断仍取决于是否执行工作任务。
+第一款另需通常职权和组织名义，不能从第二款成立直接推出。 -/
 theorem art170_restriction_subject_exact (work scope inName : FactStatus) :
     art170EmploymentAgency.expected ⟨work, scope, inName, .established, .established⟩ =
-      (work.and inName, work) := by
+      (work.and (scope.and inName), work) := by
   cases work <;> cases scope <;> cases inName <;> decide
 
 theorem art170_employment_edges :
-    (art170EmploymentAgency.expected
-      ⟨.established, .established, .established, .negated, .negated⟩).1 = .established ∧
-    (art170EmploymentAgency.expected
-      ⟨.established, .negated, .established, .established, .established⟩).1 = .established ∧
-    (art170EmploymentAgency.expected
-      ⟨.established, .negated, .established, .established, .negated⟩).1 = .negated ∧
-    (art170EmploymentAgency.expected
-      ⟨.established, .negated, .established, .undetermined, .established⟩).1 = .undetermined ∧
-    (art170EmploymentAgency.expected
-      ⟨.established, .negated, .established, .established, .undetermined⟩).2 = .undetermined ∧
-    (art170EmploymentAgency.expected
-      ⟨.negated, .established, .established, .negated, .negated⟩).1 = .negated ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .negated, .negated⟩ = (.established, .negated) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .negated, .undetermined⟩ = (.established, .negated) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .established, .established⟩ = (.established, .established) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .established, .negated⟩ = (.negated, .negated) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .negated, .established, .established, .established⟩ = (.negated, .established) ∧
+    art170EmploymentAgency.expected
+      ⟨.undetermined, .established, .established, .established, .established⟩ = (.undetermined, .undetermined) ∧
+    art170EmploymentAgency.expected
+      ⟨.negated, .established, .established, .established, .established⟩ = (.negated, .negated) ∧
     art170EmploymentAgency.expected
       ⟨.negated, .negated, .established, .established, .established⟩ = (.negated, .negated) ∧
     art170EmploymentAgency.expected
-      ⟨.undetermined, .negated, .established, .established, .established⟩ =
-        (.undetermined, .undetermined) ∧
+      ⟨.established, .undetermined, .established, .established, .established⟩ = (.undetermined, .established) ∧
     art170EmploymentAgency.expected
-      ⟨.established, .negated, .negated, .established, .established⟩ = (.negated, .established) := by
+      ⟨.established, .established, .negated, .established, .established⟩ = (.negated, .established) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .undetermined, .negated⟩ = (.undetermined, .negated) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .established, .undetermined⟩ = (.undetermined, .undetermined) ∧
+    art170EmploymentAgency.expected
+      ⟨.established, .established, .established, .undetermined, .established⟩ = (.established, .undetermined) := by
   decide
 
 -- 逐模型核对主法源条号与款号，防止条文错位。
@@ -325,6 +336,6 @@ example :
       art169UnauthorizedSubagencyLiability.reading, art170EmploymentAgency.reading].map
         (fun r => r.supporting.map
           (fun s => (s.source.provision.article.base, s.source.provision.paragraph))) =
-      [[], [], [], [(170, "2")]] := rfl
+      [[], [], [], [(170, "2"), (21, "1"), (21, "3")]] := rfl
 
 end CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment
