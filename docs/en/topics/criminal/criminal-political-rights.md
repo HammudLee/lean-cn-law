@@ -40,6 +40,6 @@ Deprivation of political rights is both an accessory punishment and, where the S
 - Proofs establish logical consequences of the conditions in Articles 54–58 on given facts; specific crimes, sentencing, execution dates, parole/completion facts, supervision rules and individual discretion are external, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.Sentencing.PoliticalRights` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/PoliticalRights.lean --check-downstream` kills 46/46 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/PoliticalRights.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 73 candidates (0 invalid, 73 valid), killed 73 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-political-rights.json`](../../../../data/semantic_coverage/criminal-political-rights.json).

@@ -20,6 +20,6 @@
 
 **适用说明。** 第五十五条一般期限以第五十七条情形为例外；第五十六条将“应当附加”与“可以附加”分列，未把可以附加写成必须；第五十八条起算日以日序号表示，不自行换算日历；第五十八条第二款区分“应当遵守并服从监督”与“不得行使第五十四条权利”两项义务。以上不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.PoliticalRights`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/PoliticalRights.lean --check-downstream`（全量 46/46 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.PoliticalRights`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/PoliticalRights.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 73 个候选，0 个无效，73 个有效，拦截 73 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-political-rights.json`](../../../data/semantic_coverage/criminal-political-rights.json)。
