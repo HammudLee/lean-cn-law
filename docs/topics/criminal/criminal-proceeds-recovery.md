@@ -38,6 +38,6 @@
 - 模型证明的是第36、64条所写条件在给定事实输入下的逻辑后果；损失范围、赔偿数额、涉案财物范围、执行程序及个案裁量均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --check-downstream`：全量 10/10 变异全部被拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 37 个候选，1 个无效，36 个有效，拦截 36 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-proceeds-recovery.json`](../../../data/semantic_coverage/criminal-proceeds-recovery.json)。

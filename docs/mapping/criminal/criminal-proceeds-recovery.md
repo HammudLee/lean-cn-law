@@ -15,6 +15,6 @@
 
 **适用说明。** 第36条第二款将“同时被判处罚金且财产不足以全部支付”与“被判处没收财产”作为两条并列触发路径；第64条前段把追缴/责令退赔、返还、没收分列，允许同一财物同时触发不同义务而不自行确定先后；第64条后段以“上缴国库且未挪用未自行处理”刻画合规。第64条对犯罪工具的没收不能自动给第36条第二款的没收财产刑事实赋真，二者由不同事实字段输入。以上不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --check-downstream`（全量 10/10 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 37 个候选，1 个无效，36 个有效，拦截 36 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-proceeds-recovery.json`](../../../data/semantic_coverage/criminal-proceeds-recovery.json)。

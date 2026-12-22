@@ -38,6 +38,6 @@ How losses caused by crime are compensated, whether victims' lawful property is 
 - Proofs establish logical consequences of the conditions in Articles 36 and 64 on given facts; loss scope, compensation amount, scope of involved property, enforcement procedure and sentencing are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --check-downstream` kills 10/10 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ProceedsRecovery.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 37 candidates (1 invalid, 36 valid), killed 36 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-proceeds-recovery.json`](../../../../data/semantic_coverage/criminal-proceeds-recovery.json).
