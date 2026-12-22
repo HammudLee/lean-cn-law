@@ -33,6 +33,6 @@ Agency relationships do not last indefinitely; the law separately specifies grou
 - Proofs establish logical consequences of Articles 173 and 175 on given facts; factual findings are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyTerminationGrounds.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyTerminationGrounds.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 10 candidates (0 invalid, 10 valid), killed 10 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-agency-termination-grounds.json`](../../../../data/semantic_coverage/civil-agency-termination-grounds.json).

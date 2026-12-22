@@ -13,6 +13,6 @@
 
 **适用说明。** 本模块将委托代理与法定代理的终止事由分别枚举并逐项合并为终止状态：委托代理五类事由内部包含期限届满/事务完成、取消/辞去等并列选项；法定代理四类事由包含开放的其他法定情形。死亡作为终止事由之一被保留，但死亡后代理行为是否有效不在此重复判断。以上不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyTerminationGrounds.lean --check-downstream`（全量变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyTerminationGrounds.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 10 个候选，0 个无效，10 个有效，拦截 10 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-agency-termination-grounds.json`](../../../data/semantic_coverage/civil-agency-termination-grounds.json)。
