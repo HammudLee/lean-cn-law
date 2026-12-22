@@ -12,7 +12,7 @@ Entrusted agency requires not only asking whether an agent has authority, but al
 
 ## Boundaries proved by the model
 
-- **Written authorization (Article 165)**: where entrusted agency authorization is in writing, the authorization must state the agent's name, the agency matters, scope and duration and be signed or sealed by the principal; where no written form is used, the written-record requirement is not triggered. The model separates whether written form is triggered from whether the written authorization is compliant; when writing is used, any clearly missing item or signature makes compliance negated and pending facts remain undetermined.
+- **Written authorization (Article 165)**: where entrusted agency authorization is in writing, the authorization must state the agent's name, the agency matters, scope and duration and be signed or sealed by the principal; where no written form is used, the written-record requirement is not triggered. The model separates whether written form is triggered from whether the written authorization is compliant; when writing is used, a missing requirement defeats compliance. It remains open only if no requirement fails and at least one is unresolved.
 - **Joint agency (Article 166)**: where several persons are agents for the same agency matters, they shall jointly exercise authority unless the parties agree otherwise. The model addresses only the existence of the joint-exercise duty and the contrary-agreement exception, without inventing effects for failure to act jointly.
 - **Joint liability for unlawful agency (Article 167)**: where the agent knows or should know the agency matter is unlawful and still performs the agency act, or the principal knows or should know the agent's act is unlawful and fails to object, both the principal and the agent bear joint liability; either path suffices and the two liability components are always equal.
 
@@ -22,7 +22,7 @@ Entrusted agency requires not only asking whether an agent has authority, but al
 - Written authorization states the agent's name, agency matters, scope and duration and is signed or sealed: compliant; any missing item or signature: non-compliant; only one item pending: compliance undetermined.
 - Several persons are agents for the same matters and the parties did not agree otherwise: the joint-exercise duty is established; contrary agreement: the duty is not established.
 - The agent knows the agency matter is unlawful and still acts: joint liability of both principal and agent is established; the principal knows the act is unlawful and fails to object: likewise; both paths fail: joint liability negated.
-- The agent neither knows nor should know, the principal neither knows nor should know and no unlawful path exists: joint liability not established; where knowledge or objection is pending and no other path is established: both liability components remain undetermined.
+- If the agent did not act and the principal objected, both routes fail even if knowledge of illegality remains unknown. Both parties’ liability remains open only when neither route is established and at least one is still possible.
 
 ## Questions for legal review
 
@@ -35,6 +35,6 @@ Entrusted agency requires not only asking whether an agent has authority, but al
 - Proofs establish logical consequences of Articles 165–167 on given facts; written form, stated items, signature, joint agency and unlawful-agency facts are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyAuthorizationJoint.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyAuthorizationJoint.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 30 candidates (2 invalid, 28 valid), killed 28 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-agency-authorization-joint.json`](../../../../data/semantic_coverage/civil-agency-authorization-joint.json).

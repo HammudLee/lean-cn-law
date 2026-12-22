@@ -12,7 +12,7 @@
 
 ## 模型核到的边界
 
-- **书面授权委托书（第165条）**：委托代理授权采用书面形式的，授权委托书应当载明代理人姓名或者名称、代理事项、权限和期限，并由被代理人签名或者盖章；未采用书面形式时本条书面记载要求不触发。模型把“书面形式是否触发”和“书面授权是否合规”分列，采用书面形式时任一记载或签章明确缺失即不合规，待查时保持待定。
+- **书面授权委托书（第165条）**：委托代理授权采用书面形式的，授权委托书应当载明代理人姓名或者名称、代理事项、权限和期限，并由被代理人签名或者盖章；未采用书面形式时本条书面记载要求不触发。模型把“书面形式是否触发”和“书面授权是否合规”分列，采用书面形式时任一要件明确缺失即不合规。未发现缺项且仍有要件待核时，合规性才待核。
 - **共同代理（第166条）**：数人为同一代理事项的代理人的，应当共同行使代理权；当事人另有约定的除外。模型只核共同行使义务的成立与约定例外，不自行创设未共同行使的效力后果。
 - **违法代理连带责任（第167条）**：代理人知道或者应当知道代理事项违法仍然实施代理行为，或者被代理人知道或者应当知道代理人的代理行为违法未作反对表示的，被代理人和代理人均承担连带责任；两条路径任一成立即两者连带责任成立，两个责任分量始终一致。
 
@@ -22,7 +22,7 @@
 - 采用书面形式并载明代理人姓名、代理事项、权限、期限且有被代理人签章：书面授权合规；缺任何一项记载或签章：不合规；仅某一项待查：合规状态待定。
 - 数人为同一代理事项的代理人且当事人没有另有约定：共同行使代理权义务成立；当事人另有约定：义务不成立。
 - 代理人知道代理事项违法仍然实施：代理人与被代理人的连带责任均成立；被代理人知道代理行为违法且未反对：亦同；两条路径均不成立：连带责任否定。
-- 代理人不知道也不应当知道、被代理人不知道也不应当知道且不存在违法路径：连带责任不成立；任一知道事由或反对状态待查且无其他成立路径：两项责任均待定。
+- 代理人未实施代理行为，且被代理人已表示反对时，两条路径都被排除，即使是否知道违法仍待核，双方的连带责任也都不成立。仅在两条路径均未成立且至少一条仍有可能成立时，结论才待核。
 
 ## 待法学复核的问题
 
@@ -35,6 +35,6 @@
 - 模型证明的是第165至167条所写要件在给定事实输入下的逻辑后果；书面形式、记载事项、签章、共同代理及违法代理事实由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyAuthorizationJoint.lean --check-downstream`：全量变异全部拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/AgencyAuthorizationJoint.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 30 个候选，2 个无效，28 个有效，拦截 28 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-agency-authorization-joint.json`](../../../data/semantic_coverage/civil-agency-authorization-joint.json)。
