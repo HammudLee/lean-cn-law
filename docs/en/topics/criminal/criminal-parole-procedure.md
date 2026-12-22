@@ -14,7 +14,7 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 
 - **Life-sentence reduction start (Article 80)**: the fixed-term sentence substituted for life imprisonment runs from the date of the commutation ruling; the recorded start date must equal that date.
 - **Parole procedure (Article 82)**: follows the Article 79 procedure—executing organ submits a recommendation to an intermediate or higher court, which forms a collegial panel and rules; no parole without statutory procedure.
-- **Parole probation period (Article 83(1))**: the unserved portion of the fixed-term sentence, or ten years (120 months) for life imprisonment. If the unserved portion has not yet been ascertained, keep it pending rather than substituting zero or an arbitrary number.
+- **Parole probation period (Article 83(1))** For a fixed-term sentence, the probation period equals the unserved term. For life imprisonment, it is ten years (120 months). If the unserved term of a fixed sentence is unknown, the caller must wait until the number of months is confirmed before calling the function.
 - **Start of probation period (Article 83(2))**: runs from the date of parole.
 - **Duties during parole (Article 84)**: comply with laws and regulations and accept supervision; report activities as required by the supervising organ; observe meeting rules; obtain approval before leaving the city/county or moving. All four must be observed.
 
@@ -23,7 +23,7 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 - Life imprisonment reduced to fixed term with commutation ruling on day 100: recording day 100 is compliant; day 101 is not.
 - Recommendation, submission to an intermediate or higher court, collegial panel hearing and ruling all present: statutory procedure holds; any missing: no parole.
 - 30 months of fixed term unserved: parole probation is 30 months; life imprisonment: 120 months; recorded start date must equal the parole date.
-- Unserved fixed-term months not yet ascertained: keep pending and do not substitute 0 months; apply 30 months only after 30 months is ascertained.
+- The function accepts a natural number of months. For a fixed-term sentence, entering 0 returns 0 months whether the caller verified that value or used it as a placeholder. The function cannot return “pending”. The caller records the uncertainty outside the function. Once 30 months are confirmed, entering 30 returns 30 months.
 - All four Article 84 duties observed: compliant; leaving the city/county without approval: non-compliant.
 
 ## Questions for legal review
