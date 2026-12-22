@@ -111,7 +111,7 @@ theorem art21_justification_edges :
     LegalModel (NecessityFacts → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_08_001", "2024-03-01"⟩ 21 "2"
        "紧急避险超过必要限度造成不应有的损害的，应当负刑事责任，但是应当减轻或者免除处罚。"
-     methods := [.literal]
+     methods := [.literal, .systematic]
      conclusion := "紧急避险超过必要限度并造成不应有的损害的，应当负刑事责任；但应受特定责任人员本人危险排除约束，且以具备避险基本要素为前提。"
      scopeNote := "只核第二十一条第二款的刑事责任；避险基本要素、特定责任人员排除与过当的判断均需外部事实；不把超过限度但未造成不应有损害的情形纳入本款。将第三款特定责任人员障碍延及第二款过当责任，是本模型的体系解释，不是第二款字面直接规定。"
      supporting := [
