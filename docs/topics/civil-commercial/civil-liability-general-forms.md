@@ -19,7 +19,7 @@
 
 ## 算例与边界
 
-- 法律规定民事义务或当事人约定民事义务之一成立：义务依据成立；二者均否定：无第176条义务依据；仅一项待查：义务依据待定。
+- 法律规定或当事人约定任一成立，就有第176条的义务依据。法定依据已成立时，约定待核不影响结论。两项均否定时无此依据。两项都未成立且至少一项待核时，结论才待核。
 - 选择停止侵害一项：符合单独适用方式；同时选择返还财产和赔偿损失：符合合并适用方式；空列表：不产生适用。
 - 有法律规定惩罚性赔偿：特别依据成立；没有法律规定：不得依第179条第1款一般责任方式直接推定惩罚性赔偿。
 - 即使合并选择多项责任方式，各项责任是否成立仍须分别满足实体要件。
@@ -35,6 +35,6 @@
 - 模型证明的是第176、179条所写要件在给定事实输入下的逻辑后果；义务来源、责任方式选择与实体要件由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilLiabilityGeneralForms.lean --check-downstream`：全量变异全部拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilLiabilityGeneralForms.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 17 个候选，0 个无效，17 个有效，拦截 17 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-liability-general-forms.json`](../../../data/semantic_coverage/civil-liability-general-forms.json)。

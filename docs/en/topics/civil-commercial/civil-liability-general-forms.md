@@ -19,7 +19,7 @@ Civil obligations may arise from law or parties' agreement, and civil liability 
 
 ## Examples and boundaries
 
-- Law or agreement establishes a civil obligation: obligation basis established; both negated: no Article 176 basis; one pending: obligation basis undetermined.
+- Either law or agreement suffices under Article 176. An established statutory basis settles the issue even if agreement is unresolved. Two negative findings rule out a basis. Only when neither basis is established and at least one remains open is the result unresolved.
 - Selecting cessation of infringement alone: satisfies separate application; selecting return of property and compensation for loss together: satisfies combined application; empty list: no application.
 - Law provides for punitive damages: special basis established; no statutory provision: punitive damages cannot be inferred directly from Article 179(1) general forms.
 - Even where multiple forms are selected in combination, each form's substantive elements must still be satisfied separately.
@@ -35,6 +35,6 @@ Civil obligations may arise from law or parties' agreement, and civil liability 
 - Proofs establish logical consequences of Articles 176 and 179 on given facts; sources of obligations, selection of liability forms and substantive elements are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilLiabilityGeneralForms.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilLiabilityGeneralForms.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 17 candidates (0 invalid, 17 valid), killed 17 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-liability-general-forms.json`](../../../../data/semantic_coverage/civil-liability-general-forms.json).
