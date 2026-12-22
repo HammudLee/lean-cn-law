@@ -46,6 +46,6 @@
 - 模型证明的是第二十一条所写条件在给定事实输入下的逻辑后果；危险状态、不得已、必要限度、不应有损害、特定责任人员与个案裁量均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`：拦截全部 58 个有效变异（0 存活，另有 2 个无效样本）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 60 个候选，2 个无效，58 个有效，拦截 58 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-necessity.json`](../../../data/semantic_coverage/criminal-necessity.json)。

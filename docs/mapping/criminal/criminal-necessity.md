@@ -18,6 +18,6 @@
 
 **适用说明。** 模型把第二款的“超过必要限度”与“造成不应有的损害”作为两个独立要件，只有二者同时成立才进入过当责任；一项明确否定即可排除过当，仅一项未定且另一项成立时仍待核；仅超过必要限度但未造成不应有损害的，仍不落入第二款（见 `art21_beyond_without_undue_remains_justified`）。过当避险的处罚范围只列减轻与免除，未把从轻写入第二款；特定责任人员排除只针对“避免本人危险”，不扩张到避免他人危险；将第三款障碍延及第二款属于本模型的体系解释，混合目的由外部认定。以上不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`（58 个有效变异全部拦截，0 存活，另有 2 个无效样本）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 60 个候选，2 个无效，58 个有效，拦截 58 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-necessity.json`](../../../data/semantic_coverage/criminal-necessity.json)。

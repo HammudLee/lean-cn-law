@@ -46,6 +46,6 @@ Assume the four basic elements are established and the exclusion in paragraph 3 
 - Proofs establish logical consequences of the conditions in Article 21 on given facts; danger, unavoidability, necessity, undue damage, special-duty status and sentencing are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived` caught all 58 valid mutations (0 survived, 2 invalid candidates excluded).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 60 candidates (2 invalid, 58 valid), killed 58 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-necessity.json`](../../../../data/semantic_coverage/criminal-necessity.json).
