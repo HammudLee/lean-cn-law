@@ -20,7 +20,7 @@
 - 二人以上承担按份责任且能够确定责任大小：按各自责任大小承担相应责任；难以确定责任大小：平均承担；按份责任不成立：两项规则均不成立。
 - 二人以上且法律规定或当事人约定连带责任之一成立：连带责任成立；二者均否定或主体不是二人以上：连带责任不成立。
 - 连带责任成立：权利人可请求部分或全部连带责任人承担责任；责任大小确定：按责任大小确定份额；难以确定：平均承担；实际承担超过自己份额：追偿权成立。
-- 连带责任不成立或未超额承担：追偿权分别否定；实际是否超过份额待查：追偿权保持待定。
+- 已排除连带责任，即使是否超额承担待查，追偿权也不成立。已确认连带责任时，超额承担待查才使追偿权待核。未超额承担时无追偿权。
 
 ## 待法学复核的问题
 
@@ -33,6 +33,6 @@
 - 模型证明的是第177、178条所写要件在给定事实输入下的逻辑后果；责任大小、份额、支付数额与追偿范围由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilJointSeveralLiability.lean --check-downstream`：全量变异全部拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilJointSeveralLiability.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 47 个候选，0 个无效，47 个有效，拦截 47 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-joint-several-liability.json`](../../../data/semantic_coverage/civil-joint-several-liability.json)。

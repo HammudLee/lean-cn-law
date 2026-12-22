@@ -20,7 +20,7 @@ When two or more persons are liable for the same obligation, whether liability i
 - Two or more persons bear several liability and responsibility size is determinable: corresponding liability according to size; size not determinable: equal shares; several liability not established: both rules are negated.
 - Two or more persons and either law or agreement establishes joint liability: joint liability established; both negated or fewer than two persons: joint liability not established.
 - Joint liability established: creditor may claim against part or all joint debtors; responsibility size determinable: shares by size; not determinable: equal shares; actual payment exceeds one's share: recourse established.
-- Joint liability not established or no excess payment: recourse negated; whether actual payment exceeds share pending: recourse remains undetermined.
+- If joint and several liability is ruled out, uncertainty about excess payment cannot give rise to recourse. An unresolved excess payment leaves recourse open when joint and several liability is established. No excess payment means no recourse.
 
 ## Questions for legal review
 
@@ -33,6 +33,6 @@ When two or more persons are liable for the same obligation, whether liability i
 - Proofs establish logical consequences of Articles 177–178 on given facts; responsibility size, shares, payment amounts and scope of recourse are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilJointSeveralLiability.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilJointSeveralLiability.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 47 candidates (0 invalid, 47 valid), killed 47 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-joint-several-liability.json`](../../../../data/semantic_coverage/civil-joint-several-liability.json).
