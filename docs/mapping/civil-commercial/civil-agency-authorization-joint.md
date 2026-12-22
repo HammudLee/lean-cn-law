@@ -7,7 +7,7 @@
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
 | 第一百六十五条 | 委托代理授权采用书面形式的，授权委托书应当载明代理人姓名或者名称、代理事项、权限和期限，并由被代理人签名或者盖章；未采用书面形式时本条书面记载要求不触发。第一分量记录书面形式是否触发，第二分量记录形式合规状态。采用书面形式时，任一要件明确缺失即不合规。未发现缺项且仍有要件待核时，合规性才待核。 | `art165_written_authorization_exact`, `art165_written_form_triggered_iff`, `art165_written_form_triggered_negated_iff`, `art165_written_compliance_iff`, `art165_written_compliance_negated_iff`, `art165_written_edges` |
-| 第一百六十六条 | 数人为同一代理事项的代理人的，应当共同行使代理权；当事人另有约定的除外。仅在数人为同一事项代理人且无另有约定时共同行使义务成立，明确不属于共同代理或已有相反约定时不成立，其余情形待核。 | `art166_joint_requirement_exact`, `art166_joint_requirement_iff`, `art166_joint_requirement_negated_iff`, `art166_joint_requirement_edges` |
+| 第一百六十六条 | 数人为同一代理事项的代理人的，应当共同行使代理权；当事人另有约定的除外。仅在数人为同一事项代理人且当事人未另作约定时共同行使义务成立，明确不属于共同代理或已有相反约定时不成立，其余情形待核。 | `art166_joint_requirement_exact`, `art166_joint_requirement_iff`, `art166_joint_requirement_negated_iff`, `art166_joint_requirement_edges` |
 | 第一百六十七条 | 代理人知道或者应当知道代理事项违法仍然实施代理行为，或者被代理人知道或者应当知道代理人的代理行为违法未作反对表示的，被代理人和代理人承担连带责任；两条路径任一成立即两者连带责任成立，两个责任分量始终一致。 | `art167_joint_liability_exact`, `art167_joint_liability_components_equal`, `art167_joint_liability_iff`, `art167_joint_liability_negated_iff`, `art167_joint_liability_edges` |
 
 **未纳入本模块。** 第161至164条代理适用范围、效果归属及代理人不履职和恶意串通责任，第168条自己代理与双方代理、第169条转委托、第170条职务代理、第171条无权代理、第172条表见代理、第173条代理终止；以及授权是否必须采用书面形式、授权是否真实有效、各项记载与签章的具体认定、共同代理未共同行使的后果、代理事项是否违法、知道或者应当知道、反对表示、责任范围、内部份额及追偿等，由外部规范或审理者核定。
