@@ -21,10 +21,10 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 ## Examples and boundaries
 
 - Life imprisonment reduced to fixed term with commutation ruling on day 100: recording day 100 is compliant; day 101 is not.
-- Recommendation, submission to an intermediate or higher court, collegial panel hearing and ruling all present: statutory procedure holds; any missing: no parole.
+- Article 82 requires all four procedural steps. If the other three are confirmed but the panel hearing is unverified, the result remains undetermined. If the court is known to have issued no ruling, the procedure is incomplete even if the hearing is unverified.
 - 30 months of fixed term unserved: parole probation is 30 months; life imprisonment: 120 months; recorded start date must equal the parole date.
 - The function accepts a natural number of months. For a fixed-term sentence, entering 0 returns 0 months whether the caller verified that value or used it as a placeholder. The function cannot return “pending”. The caller records the uncertainty outside the function. Once 30 months are confirmed, entering 30 returns 30 months.
-- All four Article 84 duties observed: compliant; leaving the city/county without approval: non-compliant.
+- Article 84 requires compliance with all four duties. If only compliance with meeting rules is unknown and the other three duties are met, the result remains undetermined. Confirmed departure from the city or county without approval establishes noncompliance even if the meeting facts are unknown.
 
 ## Questions for legal review
 
@@ -37,6 +37,6 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 - Proofs establish logical consequences of the conditions in Articles 80 and 82–84 on given facts; rulings, recommendations, hearings, execution, dates and compliance are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 26 candidates (0 invalid, 26 valid), killed 26 and left 0 survivors.
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 28 candidates (0 invalid, 28 valid), killed 28 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-parole-procedure.json`](../../../../data/semantic_coverage/criminal-parole-procedure.json).

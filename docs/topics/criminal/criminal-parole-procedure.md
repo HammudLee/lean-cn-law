@@ -21,10 +21,10 @@
 ## 算例与边界
 
 - 无期徒刑减为有期徒刑，裁定减刑日为第100日：起算日记录为第100日合规；第101日不合规。
-- 假释建议、向中级以上法院提出、合议庭审理、裁定四项齐备：法定程序成立；任一缺失：不得假释。
+- 第82条的四个程序步骤均已确认，程序才齐备。若只有合议庭是否审理尚待核实，其余三项都已确认，结论仍为待核。若已查明法院未作裁定，即使合议庭审理情况待核，程序也不齐备。
 - 有期徒刑尚有30个月未执行完毕：假释考验期为30个月；无期徒刑：120个月；记录起算日等于假释日才合规。
 - 有期徒刑的余刑月数只能填自然数。误填 0 和据实填 0 都会返回 0 个月，函数无法区分两者，也不会返回“待核”。余刑未查明时，调用者在函数外记录待核。查明为 30 个月后，传入 30，得到 30 个月。
-- 假释期间四项义务全部遵守：符合第84条；未报经批准离开所居住的市、县：不符合。
+- 第84条的四项义务均已遵守，才符合规定。若只有会客情况待核，其余三项均已遵守，结论仍为待核。若已查明未经批准离开所居住的市、县，即使会客情况待核，也不符合规定。
 
 ## 待法学复核的问题
 
@@ -37,6 +37,6 @@
 - 模型证明的是第80、82–84条所写条件在给定事实输入下的逻辑后果；裁定、建议、审理、执行、日期与履行情况均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 26 个候选，0 个无效，26 个有效，拦截 26 个，存活 0 个。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 28 个候选，0 个无效，28 个有效，拦截 28 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-parole-procedure.json`](../../../data/semantic_coverage/criminal-parole-procedure.json)。

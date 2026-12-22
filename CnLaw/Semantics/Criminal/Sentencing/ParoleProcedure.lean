@@ -11,7 +11,7 @@ import CnLaw.Kernel.Organization
 考验期限从假释之日起计算；被宣告假释的犯罪分子应当遵守四项监督管理规定。
 
 本模块只核上述条文明列的起算日、程序步骤、考验期限数值与四项监督义务；
-减刑实体条件（第七十八条）、假释实体条件（第八十一条）与撤销假释（第八十五、八十六条）
+减刑实体条件（第七十八条）、假释实体条件（第八十一条）、假释期满的效果（第八十五条）与撤销假释（第八十六条）
 由既有模块或另行专题处理。判决、裁定、执行机关建议、假释之日与实际履行情况
 由外部事实核定；本模块不认定立法缺陷。
 -/
@@ -99,6 +99,15 @@ theorem art82_parole_procedure_iff (f : ParoleProcedureFacts) :
   rw [FactStatus.all_eq_established_iff]
   simp only [List.mem_cons, List.mem_nil_iff, or_false,
     forall_eq_or_imp, forall_eq]
+
+theorem art82_parole_procedure_negated_iff (f : ParoleProcedureFacts) :
+    art82ParoleProcedure.expected f = .negated ↔
+      f.executiveRecommendation = .negated ∨
+      f.intermediateOrHigherCourt = .negated ∨
+      f.collegialPanelHearing = .negated ∨ f.rulingMade = .negated := by
+  unfold art82ParoleProcedure
+  rw [FactStatus.all_eq_negated_iff]
+  simp only [List.mem_cons, List.mem_nil_iff, or_false, exists_eq_or_imp, exists_eq_left]
 
 theorem art82_parole_procedure_edges :
     art82ParoleProcedure.expected
@@ -227,6 +236,16 @@ theorem art84_compliance_iff (f : ParoleConductFacts) :
   rw [FactStatus.all_eq_established_iff]
   simp only [List.mem_cons, List.mem_nil_iff, or_false,
     forall_eq_or_imp, forall_eq]
+
+theorem art84_compliance_negated_iff (f : ParoleConductFacts) :
+    art84Compliance.expected f = .negated ↔
+      f.obeyLawsAndSupervision = .negated ∨
+      f.reportActivities = .negated ∨
+      f.observeMeetingRules = .negated ∨
+      f.approvalForLeaveOrMove = .negated := by
+  unfold art84Compliance
+  rw [FactStatus.all_eq_negated_iff]
+  simp only [List.mem_cons, List.mem_nil_iff, or_false, exists_eq_or_imp, exists_eq_left]
 
 theorem art84_compliance_edges :
     art84Compliance.expected
