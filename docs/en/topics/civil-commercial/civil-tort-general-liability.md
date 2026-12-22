@@ -33,6 +33,6 @@ Tort liability is based on fault liability, while statutes may provide fault pre
 - Proofs establish logical consequences of Articles 1165–1167 on given facts; fault, damage, statutory basis and danger are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/GeneralLiabilityRules.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/GeneralLiabilityRules.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 35 candidates (2 invalid, 33 valid), killed 33 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_tort.md`; national coverage entries are in [`data/semantic_coverage/civil-tort-general-liability.json`](../../../../data/semantic_coverage/civil-tort-general-liability.json).

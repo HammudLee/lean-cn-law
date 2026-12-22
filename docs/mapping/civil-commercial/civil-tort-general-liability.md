@@ -14,6 +14,6 @@
 
 **适用说明。** 本模块区分一般过错责任与法定过错推定两条路径；无过错责任须有法律明确规定；预防性侵权责任以侵权行为危及人身财产安全为前提，不要求已造成实际损害。以上均不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/GeneralLiabilityRules.lean --check-downstream`（全量变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/GeneralLiabilityRules.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 35 个候选，2 个无效，33 个有效，拦截 33 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_tort.md`；全国覆盖登记见 [`data/semantic_coverage/civil-tort-general-liability.json`](../../../data/semantic_coverage/civil-tort-general-liability.json)。
