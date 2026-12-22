@@ -14,6 +14,6 @@
 
 **适用说明。** 本模块只核第189条分期履行起算规则与锚点合规、第193条法院适用前提及主动适用违反状态、第198条特别规定与一般规定适用关系；不重复已有诉讼时效期间计算模块。以上均不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilPrescriptionSpecialRules.lean --check-downstream`（全量变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilPrescriptionSpecialRules.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 23 个候选，0 个无效，23 个有效，拦截 23 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-prescription-special-rules.json`](../../../data/semantic_coverage/civil-prescription-special-rules.json)。
