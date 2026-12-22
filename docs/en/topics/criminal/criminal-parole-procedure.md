@@ -2,13 +2,13 @@
 
 [中文](../../../topics/criminal/criminal-parole-procedure.md) · [Lean model](../../../../CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean) · [Mapping](../../mapping/criminal/criminal-parole-procedure.md)
 
-From what date does the fixed-term sentence substituted for life imprisonment run? What statutory procedure must parole follow? How long is the parole probation period for fixed-term and life imprisonment, and from what date does it run? What duties apply after parole is granted? This topic decomposes Articles 80 and 82–84 into checkable start dates, procedural steps, period values and four supervision duties, linking to the substantive conditions in Articles 78, 79 and 81 and revocation in Articles 85–86.
+From what date does the fixed-term sentence substituted for life imprisonment run? What statutory procedure must parole follow? How long is the parole probation period for fixed-term and life imprisonment, and from what date does it run? What duties apply after parole is granted? This topic decomposes Articles 80 and 82–84 into checkable start dates, procedural steps, period values and four supervision duties, linking to the substantive conditions in Articles 78, 79 and 81 and expiry under Article 85 and revocation under Article 86.
 
 ## Sources and scope
 
 - [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Articles 80 and 82–84.
-- `CommutationParole` covers the substantive commutation/parole conditions and minimum served terms in Articles 78, 79 and 81; `Recidivism` and related topics cover Articles 85–86 periods; this topic does not duplicate them.
-- Not covered: substantive commutation conditions (Article 78), substantive parole conditions (Article 81), revocation (Articles 85–86); recommending organ, intermediate-or-higher court jurisdiction, panel composition and hearing method; calculation of the unserved term; specific supervision rules, leave/move approval procedure, consequences of breach and individual discretion.
+- `CommutationParole` covers the substantive commutation/parole conditions and minimum served terms in Articles 78, 79 and 81; `Recidivism` computes time after successful expiry under Article 85 assuming no ground for revocation. Article 86 revocation is separate.
+- Not covered: substantive commutation conditions (Article 78), substantive parole conditions (Article 81), expiry (Article 85) and revocation (Article 86); recommending organ, intermediate-or-higher court jurisdiction, panel composition and hearing method; calculation of the unserved term; specific supervision rules, leave/move approval procedure, consequences of breach and individual discretion.
 
 ## Boundaries proved by the model
 
@@ -37,6 +37,6 @@ From what date does the fixed-term sentence substituted for life imprisonment ru
 - Proofs establish logical consequences of the conditions in Articles 80 and 82–84 on given facts; rulings, recommendations, hearings, execution, dates and compliance are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --check-downstream` kills 16/16 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 26 candidates (0 invalid, 26 valid), killed 26 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-parole-procedure.json`](../../../../data/semantic_coverage/criminal-parole-procedure.json).

@@ -2,13 +2,13 @@
 
 [English](../../en/topics/criminal/criminal-parole-procedure.md) · [Lean 模型](../../../CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean) · [映射分片](../../mapping/criminal/criminal-parole-procedure.md)
 
-无期徒刑减为有期徒刑从哪天起算？假释要经过哪些法定程序？有期徒刑与无期徒刑的假释考验期分别是多长、从哪天起算？被宣告假释后要遵守哪些规定？本专题把《刑法》第80、82–84条拆成可核对的起算日、程序步骤、期限数值与四项监督义务，与既有第78、79、81条实体条件及第85、86条撤销假释衔接。
+无期徒刑减为有期徒刑从哪天起算？假释要经过哪些法定程序？有期徒刑与无期徒刑的假释考验期分别是多长、从哪天起算？被宣告假释后要遵守哪些规定？本专题把《刑法》第80、82–84条拆成可核对的起算日、程序步骤、期限数值与四项监督义务，与既有第78、79、81条实体条件及第85条假释期满与第86条撤销假释衔接。
 
 ## 法源与范围
 
 - [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第八十条、第八十二条至第八十四条。
-- 既有 `CommutationParole` 覆盖第78、79、81条减刑假释实体条件与最低实际执行刑期；`Recidivism`/既有专题涉及第85、86条期间；本专题不重复。
-- 未纳入：第78条减刑实体条件、第81条假释实体条件、第85–86条撤销假释；建议机关、中级以上法院管辖、合议庭组成与审理方式；未执行完毕刑期的计算；监督机关具体规定、离开/迁居审批程序、违反义务后果及个案裁量。
+- 既有 `CommutationParole` 覆盖第78、79、81条减刑假释实体条件与最低实际执行刑期；`Recidivism` 仅在没有撤销事由的前提下处理第85条假释顺利期满后的期间计算。第86条撤销假释另核。
+- 未纳入：第78条减刑实体条件、第81条假释实体条件、第85条假释期满、第86条撤销假释；建议机关、中级以上法院管辖、合议庭组成与审理方式；未执行完毕刑期的计算；监督机关具体规定、离开/迁居审批程序、违反义务后果及个案裁量。
 
 ## 模型核到的边界
 
@@ -37,6 +37,6 @@
 - 模型证明的是第80、82–84条所写条件在给定事实输入下的逻辑后果；裁定、建议、审理、执行、日期与履行情况均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --check-downstream`：全量 16/16 变异全部被拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 26 个候选，0 个无效，26 个有效，拦截 26 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-parole-procedure.json`](../../../data/semantic_coverage/criminal-parole-procedure.json)。
