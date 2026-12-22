@@ -33,6 +33,6 @@ Force majeure, self-defence and necessity are grounds for exemption or allocatio
 - Proofs establish logical consequences of Articles 180–182 on given facts; findings of force majeure, self-defence, necessity and damage are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeDefenses.lean --check-downstream` kills all generated mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeDefenses.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 73 candidates (4 invalid, 69 valid), killed 69 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-code-defense-grounds.json`](../../../../data/semantic_coverage/civil-code-defense-grounds.json).

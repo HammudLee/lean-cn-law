@@ -14,6 +14,6 @@
 
 **适用说明。** 本模块将不可抗力成立、不能履行和法律另有规定分别写入免责条件；第181条将正当防卫不承担责任与过当适当责任互为对照并证明互斥；第182条将引起险情人责任、紧急避险人适当责任、紧急避险人不承担责任与自然原因下适当补偿分列，明确自然原因免责与补偿以不落入第三款适当责任为前提。以上均不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeDefenses.lean --check-downstream`（全量变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeDefenses.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 73 个候选，4 个无效，69 个有效，拦截 69 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-code-defense-grounds.json`](../../../data/semantic_coverage/civil-code-defense-grounds.json)。
