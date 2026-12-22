@@ -40,6 +40,6 @@
 - 模型证明的是第48–51条所写条件在给定事实输入下的逻辑后果；严重程度、是否必须立即执行、年龄、怀孕、重大立功、累犯、具体罪名与日期等均由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.Criminal.Sentencing.DeathPenalty`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --check-downstream`：全量 18/18 变异全部被拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 83 个候选，9 个无效，74 个有效，拦截 74 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-death-penalty.json`](../../../data/semantic_coverage/criminal-death-penalty.json)。

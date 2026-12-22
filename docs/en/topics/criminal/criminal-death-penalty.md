@@ -40,6 +40,6 @@ The death penalty applies only to offenders whose crimes are extremely serious; 
 - Proofs establish logical consequences of the conditions in Articles 48–51 on given facts; seriousness, necessity of immediate execution, age, pregnancy, major merit, recidivism, specific offences and dates are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.Criminal.Sentencing.DeathPenalty` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --check-downstream` kills 18/18 exhaustive mutants (0 survived).
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 83 candidates (9 invalid, 74 valid), killed 74 and left 0 survivors.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 - All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-death-penalty.json`](../../../../data/semantic_coverage/criminal-death-penalty.json).

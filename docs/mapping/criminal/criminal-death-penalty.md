@@ -17,6 +17,6 @@
 
 **适用说明。** 模型把第48条死刑适用与死缓适用分开记录，死缓为“可以”而非应当；第49条把不满18周岁、怀孕、年满75周岁并排除特别残忍手段致死合并为不适用死刑条件；第50条四个分量分别记录减为无期徒刑、减为二十五年有期徒刑、报请执行死刑与重新计算期间，并将重大立功减刑置于没有故意犯罪且二年期满的路径下（该解释前提见假设）；第50条重算分支区分程序决定与执行事实：待核准时未定，确定不予执行时成立，已核准应执行但尚未执行时否定；第51条以日序号核对起算日。以上不作为立法缺陷定性。
 
-**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.DeathPenalty`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --check-downstream`（全量 18/18 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.DeathPenalty`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/DeathPenalty.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 83 个候选，9 个无效，74 个有效，拦截 74 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-death-penalty.json`](../../../data/semantic_coverage/criminal-death-penalty.json)。
