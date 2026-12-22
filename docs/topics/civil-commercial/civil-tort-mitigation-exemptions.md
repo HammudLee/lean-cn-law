@@ -18,7 +18,7 @@
 
 ## 算例与边界
 
-- 被侵权人对损害发生有过错，或对损害扩大有过错：产生减轻责任许可；两者均否定：无减轻许可；仅一项待查：减轻许可待定。
+- 被侵权人对损害发生或扩大有过错，任一项成立即可减轻侵权人责任。发生过错成立时，扩大过错待核不影响许可。两项均否定时无此许可。仅在无成立项且至少一项待核时，许可才待核。
 - 受害人故意且损害系因该故意造成：行为人不承担责任；受害人故意或因果关系任一项否定：行为人不免责；待查时保持待定。
 - 损害因第三人造成：第三人责任成立；无损害或非第三人造成：第三人责任不成立；待查时保持待定。
 - 其他法律另有免责规定：法定免责分量成立；另有减责规定：法定减责分量成立；没有相应规定：分别否定；待查：待定。
@@ -35,6 +35,6 @@
 - 模型证明的是第1173至1175、1178条所写要件在给定事实输入下的逻辑后果；过错、故意、第三人原因及其他法定规定由外部核定，不代替个案裁判。
 - `lake build CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions`：通过。
 - `python scripts/check_semantics_conformance.py --base origin/main`：本模块 0 项架构问题。
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/MitigationAndExemptions.lean --check-downstream`：全量变异全部拦截（0 存活）。
+- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Tort/MitigationAndExemptions.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 23 个候选，0 个无效，23 个有效，拦截 23 个，存活 0 个。
 - 公开定理的 `#print axioms` 仅使用 `propext`、`Classical.choice`、`Quot.sound`。
 - 全部引文逐字核对自 `corpus/civil_code_tort.md`；全国覆盖登记见 [`data/semantic_coverage/civil-tort-mitigation-exemptions.json`](../../../data/semantic_coverage/civil-tort-mitigation-exemptions.json)。
