@@ -84,6 +84,7 @@ import CnLaw.Generated.DatedReferenceData
 import CnLaw.Generated.Ecology.EcologicalPunitiveInterp
 import CnLaw.Generated.Ecology.EcologicalTortInterp
 import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
+import CnLaw.Generated.Economic.CacCrossBorderFlows2024
 import CnLaw.Generated.Economic.IitTransitionNotice
 import CnLaw.Generated.Economic.IncomeTaxImpl
 import CnLaw.Generated.Economic.IncomeTaxLaw
@@ -241,6 +242,7 @@ import CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks
 import CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion
 import CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy
 import CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess
+import CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers
 import CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising
 import CnLaw.Semantics.Administrative.DrugControl.Definitions
 import CnLaw.Semantics.Administrative.DrugControl.Precursors
@@ -254,6 +256,7 @@ import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse
 import CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation
 import CnLaw.Semantics.Administrative.Enforcement.EmergencyCoercion
+import CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits
 import CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance
 import CnLaw.Semantics.Administrative.Enforcement.Suspension
 import CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation
@@ -337,6 +340,7 @@ import CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 import CnLaw.Semantics.Administrative.PeoplePolice.Appointment
 import CnLaw.Semantics.Administrative.PeoplePolice.Powers
 import CnLaw.Semantics.Administrative.Physicians.AssessmentTraining
+import CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence
 import CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 import CnLaw.Semantics.Administrative.Physicians.Practice
 import CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss
@@ -970,6 +974,8 @@ import CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures
 import CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection
 import CnLaw.Semantics.Constitutional.Assembly.ConductDispersal
 import CnLaw.Semantics.Constitutional.Assembly.Permits
+import CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandards
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence
 import CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability
@@ -1001,6 +1007,10 @@ import CnLaw.Semantics.Constitutional.JudgeSelection.Recusal
 import CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture
 import CnLaw.Semantics.Constitutional.LandBorders.BorderManagement
 import CnLaw.Semantics.Constitutional.LandBorders.BorderViolations
+import CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth
+import CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia
+import CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation
 import CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability
 import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 import CnLaw.Semantics.Constitutional.Legislation.Authority
@@ -1057,6 +1067,9 @@ import CnLaw.Semantics.Constitutional.NationalSecurity.Duties
 import CnLaw.Semantics.Constitutional.NpcscRules.Proceedings
 import CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure
 import CnLaw.Semantics.Constitutional.Organization.Authority
+import CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors
+import CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport
 import CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability
 import CnLaw.Semantics.Constitutional.PeopleAssessors.Panel
 import CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval
@@ -1078,6 +1091,8 @@ import CnLaw.Semantics.Constitutional.StandingSupervision.Reports
 import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty
 import CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings
 import CnLaw.Semantics.Constitutional.StateHonors.Revocation
 import CnLaw.Semantics.Constitutional.Supervisors.Office
 import CnLaw.Semantics.Constitutional.Supervisors.Oversight
@@ -1211,6 +1226,7 @@ import CnLaw.Semantics.Economic.ECommerceDuties.Transactions
 import CnLaw.Semantics.Economic.ElectricPower.Billing
 import CnLaw.Semantics.Economic.ElectricPower.Supply
 import CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment
+import CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence
 import CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit
 import CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties
 import CnLaw.Semantics.Economic.ExportControl.Licensing
@@ -1720,6 +1736,7 @@ import CnLaw.Semantics.Social.HousingProvidentFund.Withdrawal
 import CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention
 import CnLaw.Semantics.Social.JuvenileEducation.Placement
 import CnLaw.Semantics.Social.JuvenileReentry.Protection
+import CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence
 import CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
 import CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
