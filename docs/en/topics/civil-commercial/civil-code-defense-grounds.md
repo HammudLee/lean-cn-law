@@ -11,13 +11,13 @@ Force majeure, self-defence and necessity are grounds for exemption or allocatio
 
 ## Boundaries proved by the model
 
-- **Force majeure (Article 180)**: force majeure requires an objective circumstance that is unforeseeable, unavoidable and insurmountable; where non-performance is due to force majeure and no law provides otherwise, no civil liability is borne. Any clearly negated element defeats force majeure, and pending facts remain undetermined.
+- **Force majeure (Article 180)**: force majeure requires an objective circumstance that is unforeseeable, unavoidable and insurmountable; where non-performance is due to force majeure and no law provides otherwise, no civil liability is borne. Any negative finding rules out force majeure. It remains open only if none of the four conditions fails and at least one is unresolved.
 - **Self-defence (Article 181)**: where damage is caused by justified defence without exceeding the necessary limit or causing undue damage, no civil liability is borne; where defence exceeds the necessary limit and causes undue damage, the defender bears appropriate civil liability; the two outcomes are mutually exclusive.
 - **Necessity (Article 182)**: four components record the liability of the person causing the danger, the necessity actor's appropriate liability, the necessity actor's non-liability, and permitted appropriate compensation for natural causes. The actor's liability requires improper measures or exceeding the necessary limit plus undue damage; natural-cause exemption and compensation presuppose exclusion of paragraph 3 liability.
 
 ## Examples and boundaries
 
-- An objective circumstance that is unforeseeable, unavoidable and insurmountable, with non-performance due to force majeure and no other statutory provision: exemption is established; where another statutory provision applies or non-performance is pending: respectively negated or undetermined.
+- Assume force majeure is established and no law provides otherwise. Inability to perform caused by that event establishes the Article 180 exemption. If causation is open, so is the exemption. A special statutory rule takes precedence even if causation is unresolved.
 - Self-defence causes damage without exceeding the necessary limit: no civil liability; exceeds the limit without undue damage: no excessive liability; exceeds the limit and causes undue damage: appropriate liability applies.
 - Necessity causes damage and the danger was caused by another person: the danger creator is liable; danger from natural causes with no excess: the necessity actor bears no liability and compensation is permitted; improper measures or exceeding the limit with undue damage: the necessity actor bears appropriate liability.
 - Where the source of danger or propriety of measures is pending and no other path is established, the corresponding liability component remains undetermined.

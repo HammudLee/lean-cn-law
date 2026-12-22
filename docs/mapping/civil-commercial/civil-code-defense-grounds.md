@@ -6,7 +6,7 @@
 
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
-| 第一百八十条（不可抗力） | 不可抗力须同时具备客观情况、不能预见、不能避免且不能克服；因不可抗力不能履行民事义务且无法律另有规定的，不承担民事责任。任一要素明确否定即不可抗力不成立，未查清时保持待定。 | `art180_force_majeure_exact`, `art180_force_majeure_iff`, `art180_force_majeure_negated_iff`, `art180_exemption_iff`, `art180_exemption_negated_iff`, `art180_edges` |
+| 第一百八十条（不可抗力） | 不可抗力须同时具备客观情况、不能预见、不能避免且不能克服；因不可抗力不能履行民事义务且法律未另作规定的，不承担民事责任。任一要素被否定即排除不可抗力。只有四项要素均未被排除且至少一项待核时，不可抗力才待核。 | `art180_force_majeure_exact`, `art180_force_majeure_iff`, `art180_force_majeure_negated_iff`, `art180_exemption_iff`, `art180_exemption_negated_iff`, `art180_edges` |
 | 第一百八十一条（正当防卫） | 因正当防卫造成损害且未超过必要限度或未造成不应有损害的，不承担民事责任；超过必要限度并造成不应有损害的，正当防卫人承担适当民事责任；两分量互斥。 | `art181_self_defense_exact`, `art181_no_liability_iff`, `art181_excessive_liability_iff`, `art181_mutual_exclusion`, `art181_edges` |
 | 第一百八十二条（紧急避险） | 四个分量依次记录引起险情人的责任、紧急避险人的适当责任、紧急避险人不承担责任、自然原因下可以给予适当补偿；紧急避险人适当责任须措施不当或超过必要限度并造成不应有损害；自然原因下的免责与补偿以不落入第三款适当责任为前提。 | `art182_necessity_liability_exact`, `art182_danger_creator_iff`, `art182_danger_creator_negated_iff`, `art182_actor_liability_iff`, `art182_actor_no_liability_iff`, `art182_actor_no_liability_negated_iff`, `art182_natural_compensation_iff`, `art182_edges` |
 
