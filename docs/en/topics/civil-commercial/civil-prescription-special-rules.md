@@ -13,13 +13,13 @@ Beyond the three-year period and ordinary start date, limitation law includes sp
 ## Boundaries proved by the model
 
 - **Installment start (Article 189)**: where the parties agree that the same obligation is payable in installments, the limitation period runs from the due date of the last installment. The model separates whether the installment rule is triggered from whether the start date equals the last due date, and no last-installment anchor applies where there is no installment agreement.
-- **No application on the court's own motion (Article 193)**: a court may not apply the limitation period on its own motion; application presupposes a party's limitation defence, and court application on its own motion without such a defence constitutes a violation. The model separates the application premise from the active-application violation.
+- **No application on the court’s own motion (Article 193)** A court may not apply the limitation period on its own motion. For the same claim at the same point in time, the first column records whether a party raised a limitation defence. Its merits require separate review. The second column records whether the court applied the limitation period on its own motion without that defence.
 - **Arbitration limitation (Article 198)**: where law provides for arbitration limitation, those provisions govern; otherwise the limitation provisions apply. The model proves the special and general rules are complementary in established, negated and undetermined states.
 
 ## Examples and boundaries
 
 - The parties agree to installment payment of the same obligation and the start date equals the last installment due date: Article 189 is satisfied; start date differs: not satisfied; no installment agreement: the rule is not triggered.
-- The party raises a limitation defence: the court has the premise to apply limitation; the party raises no defence but the court applies on its own motion: Article 193 violation; whether the party raised a defence is pending: the relevant state is undetermined.
+- For the same claim at the same point in time, suppose it is unclear whether a party raised the defence. If the court clearly did not act on its own motion, the first column is undetermined and the second is no. If it did act on its own motion, both columns are undetermined until the defence is clarified. Confirming that no party raised the defence then gives no in the first column and yes in the second.
 - Law provides for arbitration limitation: the special rule applies; no provision: the limitation provisions apply; whether such provision exists is pending: both components are undetermined.
 
 ## Questions for legal review

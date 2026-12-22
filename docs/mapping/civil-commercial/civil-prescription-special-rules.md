@@ -7,7 +7,7 @@
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
 | 第一百八十九条 | 当事人约定同一债务分期履行的，诉讼时效期间自最后一期履行期限届满之日起计算；第一分量记录规则是否触发，第二分量记录起算日是否等于最后一期届满日，未约定分期履行时不以最后一期为锚点。 | `art189_installment_start_exact`, `art189_rule_applicable_iff`, `art189_rule_applicable_negated_iff`, `art189_start_compliant_iff`, `art189_start_compliant_negated_iff`, `art189_edges` |
-| 第一百九十三条 | 人民法院不得主动适用诉讼时效；第一分量记录适用以当事人提出抗辩为前提，第二分量记录法院主动适用且无当事人抗辩的违反状态。 | `art193_limitation_application_exact`, `art193_court_may_apply_iff`, `art193_court_may_apply_negated_iff`, `art193_active_violation_iff`, `art193_active_violation_negated_iff`, `art193_edges` |
+| 第一百九十三条 | 对同一请求，在同一判断时点，依次核对是否提出时效抗辩、法院是否在无抗辩时主动适用时效。抗辩待查且法院明确未主动适用时，前者待核，后者为否。 | `art193_limitation_application_exact`, `art193_court_may_apply_iff`, `art193_court_may_apply_negated_iff`, `art193_active_violation_iff`, `art193_active_violation_negated_iff`, `art193_edges` |
 | 第一百九十八条 | 法律对仲裁时效有规定的依照其规定；没有规定的适用诉讼时效规定；两分量在成立、否定与待定三态下互补。 | `art198_arbitration_limitation_exact`, `art198_special_rule_iff`, `art198_special_rule_negated_iff`, `art198_general_rule_iff`, `art198_general_rule_negated_iff`, `art198_components_complementary`, `art198_edges` |
 
 **未纳入本模块。** 同一债务分期履行约定的存在与同一债务判断、各期期限及最后一期届满日计算；当事人是否提出时效抗辩、法院是否主动适用；法律是否规定仲裁时效、具体仲裁时效期间与起算、是否适用诉讼时效及具体期间计算，由外部规范或审理者核定。
