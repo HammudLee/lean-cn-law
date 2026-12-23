@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "353",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art353_authority_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "353",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art353_authority_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art354_writing_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art354_writing_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art354_term_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art354_term_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "354",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.term_boundary"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "355",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art355_change_application_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "355",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art355_change_application_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "356",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art356_buildings_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "356",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art356_buildings_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "357",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art357_land_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "357",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.ConstructionLandDisposition.art357_land_negated_iff"
+  }
+]
