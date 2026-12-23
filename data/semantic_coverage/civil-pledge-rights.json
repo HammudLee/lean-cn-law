@@ -1,0 +1,170 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "440",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art440_eligibility_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "440",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art440_eligibility_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "441",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art441_publicity_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "441",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art441_publicity_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "442",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art442_early_collection_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "442",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art442_early_collection_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "442",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art442_early_arrangement_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "442",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art442_early_arrangement_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_registration_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_registration_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_restriction_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_restriction_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_proceeds_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "443",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art443_equity_proceeds_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_ip_registration_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_ip_registration_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_restriction_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_restriction_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_ip_proceeds_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "444",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art444_ip_proceeds_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_registration_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_registration_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_restriction_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_restriction_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_proceeds_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "445",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art445_receivable_proceeds_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "446",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art446_supplement_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "446",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.PledgeOfRights.art446_supplement_negated_iff"
+  }
+]
