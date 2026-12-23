@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
 /-!
 # 《民法典》第224至232条 · 动产交付、物权取得与处分登记
@@ -462,6 +463,17 @@ example :
       [("人民法院", [.court]),
        ("仲裁机构", [.arbitralBody]),
        ("人民政府", [.government])] }
+
+/-- 第229条的法院指人民法院这一机关类别，不预设法院层级或具体管辖。 -/
+@[legal_model, legal_organization_use] def instrumentOriginRefs :
+    OrganizationReferences InstrumentOriginTermsMap :=
+  ⟨fun
+    | .court => some (.organizationType CnLaw.Semantics.OrganizationAuthority.peopleCourtType)
+    | .arbitralBody | .government => none⟩
+
+example :
+    instrumentOriginRefs.referent .court =
+      some (.organizationType CnLaw.Semantics.OrganizationAuthority.peopleCourtType) := rfl
 
 example :
     InstrumentOriginTermsMap.decode "人民法院" = some [.court] ∧
