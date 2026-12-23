@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -26,7 +27,7 @@ open CnLaw CnLaw.Organization
 
 @[legal_model] def art289LocalCustom :
     LegalModel (LocalCustomFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 289 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 289 "1"
        "法律、法规对处理相邻关系有规定的，依照其规定；法律、法规没有规定的，可以按照当地习惯。"
      methods := [.literal]
      conclusion := "法律、法规均无规定时可以按相关当地习惯处理。"
@@ -69,7 +70,7 @@ example :
 
 @[legal_model] def art290WaterAccess :
     LegalModel (WaterAccessFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 290 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 290 "1"
        "不动产权利人应当为相邻权利人用水、排水提供必要的便利。"
      methods := [.literal]
      conclusion := "相邻权利人用水或排水时，不动产权利人应提供必要便利。"
@@ -110,7 +111,7 @@ example :
 
 @[legal_model] def art290NaturalFlowSharing :
     LegalModel (NaturalFlowSharingFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 290 "2"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 290 "2"
        "对自然流水的利用，应当在不动产的相邻权利人之间合理分配。对自然流水的排放，应当尊重自然流向。"
      methods := [.literal]
      conclusion := "相邻权利人利用自然流水应合理分配。"
@@ -149,7 +150,7 @@ example :
 
 @[legal_model] def art290NaturalFlowDirection :
     LegalModel (NaturalFlowDirectionFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 290 "2"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 290 "2"
        "对自然流水的利用，应当在不动产的相邻权利人之间合理分配。对自然流水的排放，应当尊重自然流向。"
      methods := [.literal]
      conclusion := "排放自然流水应尊重自然流向。"
@@ -189,7 +190,7 @@ example :
 
 @[legal_model] def art291NecessaryPassage :
     LegalModel (NecessaryPassageFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 291 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 291 "1"
        "不动产权利人对相邻权利人因通行等必须利用其土地的，应当提供必要的便利。"
      methods := [.literal]
      conclusion := "因通行等必须利用相邻土地时该土地权利人应提供必要便利。"
@@ -232,7 +233,7 @@ example :
 
 @[legal_model] def art292WorksAccess :
     LegalModel (WorksAccessFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 292 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 292 "1"
        "不动产权利人因建造、修缮建筑物以及铺设电线、电缆、水管、暖气和燃气管线等必须利用相邻土地、建筑物的，该土地、建筑物的权利人应当提供必要的便利。"
      methods := [.literal]
      conclusion := "建造、修缮或铺设管线等作业必须利用相邻土地或建筑物时，其权利人应提供必要便利。"
@@ -279,7 +280,7 @@ example :
 
 @[legal_model] def art293BuildingRestrictions :
     LegalModel (BuildingRestrictionsFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 293 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 293 "1"
        "建造建筑物，不得违反国家有关工程建设标准，不得妨碍相邻建筑物的通风、采光和日照。"
      methods := [.literal]
      conclusion := "建造建筑物违反国家有关工程建设标准，或妨碍相邻建筑物通风、采光、日照之一，即触及本条禁令。"
@@ -332,7 +333,7 @@ example :
 
 @[legal_model] def art294HarmfulDischarge :
     LegalModel (HarmfulDischargeFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 294 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 294 "1"
        "不动产权利人不得违反国家规定弃置固体废物，排放大气污染物、水污染物、土壤污染物、噪声、光辐射、电磁辐射等有害物质。"
      methods := [.literal]
      conclusion := "不动产权利人违反国家规定弃置固体废物或排放有害物质触及本条禁令。"
@@ -377,7 +378,7 @@ example :
 
 @[legal_model] def art295NeighborSafety :
     LegalModel (NeighborSafetyFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 295 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 295 "1"
        "不动产权利人挖掘土地、建造建筑物、铺设管线以及安装设备等，不得危及相邻不动产的安全。"
      methods := [.literal]
      conclusion := "不动产权利人作业危及相邻不动产安全即触及禁令。"
@@ -419,7 +420,7 @@ example :
 
 @[legal_model] def art296AvoidHarm :
     LegalModel (AvoidHarmFacts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 296 "1"
+  ⟨{ source := .inEdition ⟨"cn_03_001", "2020-05-28"⟩ 296 "1"
        "不动产权利人因用水、排水、通行、铺设管线等利用相邻不动产的，应当尽量避免对相邻的不动产权利人造成损害。"
      methods := [.literal]
      conclusion := "不动产权利人利用相邻不动产时应尽量避免给相邻权利人造成损害。"
@@ -447,18 +448,22 @@ example :
     art296AvoidHarm.expected ⟨.negated, .established, .established⟩ = .negated := by
   decide
 
--- 分开检查各模型的主引条款和辅助条款，避免数值逻辑正确但引文错位。
+-- 版别使用通过日。主引和辅助引文都要核对版别、条号与款号。
 example :
-    [art289LocalCustom.reading,
-     art290WaterAccess.reading,
-     art290NaturalFlowSharing.reading,
-     art290NaturalFlowDirection.reading,
-     art291NecessaryPassage.reading,
-     art292WorksAccess.reading,
-     art293BuildingRestrictions.reading,
-     art294HarmfulDischarge.reading,
-     art295NeighborSafety.reading,
-     art296AvoidHarm.reading].map
+    let readings :=
+      [art289LocalCustom.reading,
+       art290WaterAccess.reading,
+       art290NaturalFlowSharing.reading,
+       art290NaturalFlowDirection.reading,
+       art291NecessaryPassage.reading,
+       art292WorksAccess.reading,
+       art293BuildingRestrictions.reading,
+       art294HarmfulDischarge.reading,
+       art295NeighborSafety.reading,
+       art296AvoidHarm.reading]
+    (readings.all fun r => r.source.provision.edition == "2020-05-28" &&
+      r.supporting.all fun s => s.source.provision.edition == "2020-05-28") = true ∧
+    readings.map
       (fun r => ((r.source.provision.article.base, r.source.provision.paragraph),
         r.supporting.map (fun s => (s.source.provision.article.base, s.source.provision.paragraph)))) =
       [((289, "1"), []),
@@ -470,7 +475,7 @@ example :
        ((293, "1"), []),
        ((294, "1"), []),
        ((295, "1"), []),
-       ((296, "1"), [])] := rfl
+       ((296, "1"), [])] := ⟨rfl, rfl⟩
 
 /-! ## 原文词项与法律概念
 
@@ -703,5 +708,195 @@ example :
     art296NeighborUseTermsMap.decode "通行" = some [.passage] ∧
     art296NeighborUseTermsMap.decode "铺设管线" = some [.lines] := by
   decide
+
+/-! ## 逐款核对相邻关系的结构化记录
+
+全国库在第289条把两条适用路径列在一条记录内，在第290条第二款把两项义务列在
+一条记录内。投影核对各分句与条件字段是否完整，不把同一列表里的条件解释为必须同时成立。
+具体事实仍交给上面的三态判断。 -/
+
+open CnLaw.LegalModel
+
+@[legal_model, legal_non_action] inductive NeighborClause where
+  | statutoryRule | fallbackCustom | waterAccess | shareFlow | respectDirection
+  | passageNeed | passageAccess | workNeed | workAccess
+  | buildingWork | constructionStandard | neighboringInterests
+  | waste | emissions | dangerousWork | safety | neighboringUse | avoidHarm
+  deriving DecidableEq, Repr
+
+@[legal_model] def art289Clauses : LegalModel (List NeighborClause) :=
+  ⟨{ art289LocalCustom.reading with
+     conclusion := "有规定时依法处理，没有规定时可以依当地习惯。"
+     scopeNote := "核对两条路径，不将当地习惯置于制定法之前。"
+     externalFacts := [] },
+   [.statutoryRule, .fallbackCustom]⟩
+
+@[legal_model] def art289Mapping : EnumerationMapping art289Clauses :=
+  art289Clauses.mapAtoms
+    [("法律、法规对处理相邻关系有规定的，依照其规定", .statutoryRule),
+     ("法律、法规没有规定的，可以按照当地习惯", .fallbackCustom)]
+
+@[norm_projection] def art289Projection : EnumerationProjection art289Clauses :=
+  art289Mapping.statement .procedure "处理相邻关系的当事人"
+    (prerequisites := ["法律、法规对处理相邻关系有规定", "法律、法规没有规定"])
+    (decode := fun text => do
+      let [statute, custom] := text.splitOn "；" | none
+      let first ← art289Mapping.decodeExact "依照法律法规规定处理相邻关系"
+        "法律、法规对处理相邻关系有规定的，依照其规定" statute
+      let second ← art289Mapping.decodeStripped "法律法规" "" "法律、法规" "" custom
+      return first ++ second)
+    (variants := [(fun s => s.replace "没有规定" "有规定", none),
+                  (fun s => s.replace "可以" "应当", none)])
+    (wrongActors := ["行政机关"])
+
+@[legal_model] def art290AccessClauses : LegalModel (List NeighborClause) :=
+  art290WaterAccess.withExpected [.waterAccess]
+
+@[legal_model] def art290AccessMapping : EnumerationMapping art290AccessClauses :=
+  art290AccessClauses.mapSingle "不动产权利人应当为相邻权利人用水、排水提供必要的便利"
+
+@[norm_projection] def art290AccessProjection : EnumerationProjection art290AccessClauses :=
+  art290AccessMapping.statement .duty "不动产权利人"
+    (prerequisites := ["相邻权利人用水、排水需要便利"])
+    (decode := art290AccessMapping.decodeWrapped "不动产权利人应当" "")
+    (variants := [(fun s => s.replace "、排水" "", none),
+                  (fun s => s.replace "必要的" "", none)])
+    (wrongActors := ["供水单位"])
+
+@[legal_model] def art290FlowClauses : LegalModel (List NeighborClause) :=
+  ⟨{ art290NaturalFlowSharing.reading with
+     conclusion := "自然流水的利用须合理分配，排放须尊重自然流向。"
+     scopeNote := "核对同款的两个分句，利用和排放各自触发。"
+     externalFacts := [] },
+   [.shareFlow, .respectDirection]⟩
+
+@[legal_model] def art290FlowMapping : EnumerationMapping art290FlowClauses :=
+  art290FlowClauses.mapAtoms
+    [("对自然流水的利用，应当在不动产的相邻权利人之间合理分配", .shareFlow),
+     ("对自然流水的排放，应当尊重自然流向", .respectDirection)]
+
+@[norm_projection] def art290FlowProjection : EnumerationProjection art290FlowClauses :=
+  art290FlowMapping.statement .duty "不动产的相邻权利人"
+    (prerequisites := ["利用自然流水", "排放自然流水"])
+    (decode := fun text => do
+      let [use, discharge] := text.splitOn "；" | none
+      let share ← art290FlowMapping.decodeStripped "" "自然流水的利用"
+        "对自然流水的利用，应当在不动产的相邻权利人之间" "" use
+      let direction ← art290FlowMapping.decodeStripped "" "排放自然流水"
+        "对自然流水的排放，应当" "" discharge
+      return share ++ direction)
+    (variants := [(fun s => s.replace "合理分配" "平均分配", none),
+                  (fun s => s.replace "尊重自然流向" "改变自然流向", none)])
+    (wrongActors := ["供水单位"])
+
+@[legal_model] def art291Clauses : LegalModel (List NeighborClause) :=
+  art291NecessaryPassage.withExpected [.passageNeed, .passageAccess]
+
+@[legal_model] def art291Mapping : EnumerationMapping art291Clauses :=
+  art291Clauses.mapAtoms
+    [("不动产权利人对相邻权利人因通行等必须利用其土地的", .passageNeed),
+     ("应当提供必要的便利", .passageAccess)]
+
+@[norm_projection] def art291Projection : EnumerationProjection art291Clauses :=
+  let need := "相邻权利人因通行等必须利用其土地"
+  art291Mapping.statement .duty "不动产权利人"
+    (prerequisites := [need])
+    (decode := fun text => do
+      let premise ← art291Mapping.decodeWrapped "不动产权利人对" "的" need
+      let duty ← art291Mapping.decodeWrapped "应当" "" text
+      return premise ++ duty)
+    (variants := [(fun s => s.replace "必要的" "一切", none)])
+    (wrongActors := ["通行人"])
+
+@[legal_model] def art292Clauses : LegalModel (List NeighborClause) :=
+  art292WorksAccess.withExpected [.workNeed, .workAccess]
+
+@[legal_model] def art292Mapping : EnumerationMapping art292Clauses :=
+  art292Clauses.mapAtoms
+    [("不动产权利人因建造、修缮建筑物以及铺设电线、电缆、水管、暖气和燃气管线等必须利用相邻土地、建筑物的", .workNeed),
+     ("该土地、建筑物的权利人应当提供必要的便利", .workAccess)]
+
+@[norm_projection] def art292Projection : EnumerationProjection art292Clauses :=
+  let need := "不动产权利人因建造、修缮建筑物以及铺设电线、电缆、水管、暖气和燃气管线等必须利用相邻土地、建筑物"
+  art292Mapping.statement .duty "土地、建筑物的权利人"
+    (prerequisites := [need])
+    (decode := fun text => do
+      let premise ← art292Mapping.decodeWrapped "" "的" need
+      let duty ← art292Mapping.decodeWrapped "该土地、建筑物的权利人应当" "" text
+      return premise ++ duty)
+    (variants := [(fun s => s.replace "必要的" "无限制的", none)])
+    (wrongActors := ["施工作业人"])
+
+@[legal_model] def art293Clauses : LegalModel (List NeighborClause) :=
+  art293BuildingRestrictions.withExpected [.buildingWork, .constructionStandard, .neighboringInterests]
+
+@[legal_model] def art293Mapping : EnumerationMapping art293Clauses :=
+  art293Clauses.mapAtoms
+    [("建造建筑物", .buildingWork),
+     ("不得违反国家有关工程建设标准", .constructionStandard),
+     ("不得妨碍相邻建筑物的通风、采光和日照", .neighboringInterests)]
+
+@[norm_projection] def art293Projection : EnumerationProjection art293Clauses :=
+  let work := "建造建筑物"
+  art293Mapping.statement .prohibition "建造建筑物的行为人"
+    (prerequisites := [work])
+    (decode := art293Mapping.decodeSplit "，" (work ++ "，") "")
+    (variants := [(fun s => s.replace "不得违反国家有关工程建设标准，" "", some false),
+                  (fun s => s.replace "和日照" "", none)])
+    (wrongActors := ["相邻建筑物的权利人"])
+
+@[legal_model] def art294Clauses : LegalModel (List NeighborClause) :=
+  art294HarmfulDischarge.withExpected [.waste, .emissions]
+
+@[legal_model] def art294Mapping : EnumerationMapping art294Clauses :=
+  art294Clauses.mapAtoms
+    [("不动产权利人不得违反国家规定弃置固体废物", .waste),
+     ("排放大气污染物、水污染物、土壤污染物、噪声、光辐射、电磁辐射等有害物质", .emissions)]
+
+@[norm_projection] def art294Projection : EnumerationProjection art294Clauses :=
+  art294Mapping.statement .prohibition "不动产权利人"
+    (prerequisites := ["弃置固体废物或排放有害物质"])
+    (decode := art294Mapping.decodeParts "，" ["不动产权利人", ""])
+    (variants := [(fun s => s.replace "违反国家规定" "", none),
+                  (fun s => s.replace "等有害物质" "有害物质", none)])
+    (wrongActors := ["相邻受害人"])
+
+@[legal_model] def art295Clauses : LegalModel (List NeighborClause) :=
+  art295NeighborSafety.withExpected [.dangerousWork, .safety]
+
+@[legal_model] def art295Mapping : EnumerationMapping art295Clauses :=
+  art295Clauses.mapAtoms
+    [("不动产权利人挖掘土地、建造建筑物、铺设管线以及安装设备等", .dangerousWork),
+     ("不得危及相邻不动产的安全", .safety)]
+
+@[norm_projection] def art295Projection : EnumerationProjection art295Clauses :=
+  let work := "挖掘土地、建造建筑物、铺设管线以及安装设备等"
+  art295Mapping.statement .prohibition "不动产权利人"
+    (prerequisites := [work])
+    (decode := fun text => do
+      let premise ← art295Mapping.decodeWrapped "不动产权利人" "" work
+      let prohibition ← art295Mapping.decode text
+      return premise ++ prohibition)
+    (variants := [(fun s => s.replace "不得" "可以", none)])
+    (wrongActors := ["相邻受害人"])
+
+@[legal_model] def art296Clauses : LegalModel (List NeighborClause) :=
+  art296AvoidHarm.withExpected [.neighboringUse, .avoidHarm]
+
+@[legal_model] def art296Mapping : EnumerationMapping art296Clauses :=
+  art296Clauses.mapAtoms
+    [("不动产权利人因用水、排水、通行、铺设管线等利用相邻不动产的", .neighboringUse),
+     ("应当尽量避免对相邻的不动产权利人造成损害", .avoidHarm)]
+
+@[norm_projection] def art296Projection : EnumerationProjection art296Clauses :=
+  let use := "因用水、排水、通行、铺设管线等利用相邻不动产"
+  art296Mapping.statement .duty "不动产权利人"
+    (prerequisites := [use])
+    (decode := fun text => do
+      let premise ← art296Mapping.decodeWrapped "不动产权利人" "的" use
+      let duty ← art296Mapping.decodeWrapped "应当" "" text
+      return premise ++ duty)
+    (variants := [(fun s => s.replace "尽量" "", none)])
+    (wrongActors := ["相邻受害人"])
 
 end CnLaw.Semantics.CivilCommercial.NeighboringLandDuties

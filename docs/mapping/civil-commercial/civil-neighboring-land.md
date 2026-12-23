@@ -27,8 +27,10 @@
 
 [源码](../../../CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean) · [覆盖登记](../../../data/semantic_coverage/civil-neighboring-land.json) · [专题算例](../../topics/civil-commercial/civil-neighboring-land.md)
 
-本地全量变异生成 120 个候选，其中 13 个无效，107 个有效，有效变异全部拦截，存活 0 个。
+九份投影逐款对照[全国库记录](../../../CnLawNational/N/CivilCommercial/S001/Part004.lean#L35-L43)。版别键取通过日 `2020-05-28`，施行日为 `2021-01-01`。第289条的一条记录同时记载有规定和无规定两种情形，第290条第二款也将利用、排放列在一起。核验分别检查两段文字，不要求两种情形同时发生。第293条少列工程标准禁令会得到清单不符，删去日照则无法解码。两者都不能通过。
+
+可用以下命令复核变异及直接下游。
 
 ```sh
-python3 scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived
+python3 scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean --max-mutants-per-module 0 --jobs 1 --check-downstream --fail-on-survived
 ```

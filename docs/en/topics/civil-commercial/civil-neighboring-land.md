@@ -27,6 +27,6 @@ Even if the work meets the standards, proof that it obstructs sunshine suffices 
 
 Necessity is assessed for each use. The tests identify the trigger of a duty or a specified prohibition. Easements, damages, tort liability and administrative permission are outside scope.
 
-The module contains 10 three-valued decision models, 9 typed term lists, 20 public theorems and 46 input checks. Each model also checks the article and paragraph of its primary and supporting references.
+The module contains 10 three-valued decision models, 9 typed term lists, 20 public theorems and 46 input checks. Each model also checks the edition, article and paragraph of its primary and supporting references.
 
 [Provision mapping and proofs](../../mapping/civil-commercial/civil-neighboring-land.md)

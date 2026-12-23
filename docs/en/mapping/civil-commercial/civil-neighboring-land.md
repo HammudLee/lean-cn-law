@@ -27,8 +27,10 @@ Necessity is assessed for each use. The tests identify the trigger of a duty or 
 
 [Source](../../../../CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean) · [Evidence](../../../../data/semantic_coverage/civil-neighboring-land.json) · [Worked cases](../../topics/civil-commercial/civil-neighboring-land.md)
 
-Local mutation run without a sample cap produced 120 candidates, 13 invalid and 107 valid. All valid mutants were killed.
+Nine projections compare the [national records](../../../../CnLawNational/N/CivilCommercial/S001/Part004.lean#L35-L43) by paragraph. The edition key is the adoption date, 28 May 2020. The Code took effect on 1 January 2021. Article 289 lists two alternative situations in one record. Article 290(2) groups use and discharge in another. The projections check both parts of each record without requiring both situations to arise together. Under Article 293, omitting the standards prohibition yields a list mismatch. Dropping sunlight makes the clause unrecognisable. Both changes fail verification.
+
+To reproduce the mutation checks with direct downstream modules, run the following command.
 
 ```sh
-python3 scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived
+python3 scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/Property/NeighboringLandDuties.lean --max-mutants-per-module 0 --jobs 1 --check-downstream --fail-on-survived
 ```
