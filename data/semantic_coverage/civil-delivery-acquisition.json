@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art224_delivery_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art224_delivery_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art225_opposition_bar_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art225_opposition_bar_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "226",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art226_prior_possession_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "226",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art226_prior_possession_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "227",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art227_substitution_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "227",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art227_substitution_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "228",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art228_retained_possession_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "228",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art228_retained_possession_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "229",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art229_instrument_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "229",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art229_instrument_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "230",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art230_inheritance_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "230",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art230_inheritance_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "231",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art231_factual_act_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "231",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art231_factual_act_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "232",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art232_disposition_bar_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "232",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Property.DeliveryAndAcquisition.art232_disposition_bar_negated_iff"
+  }
+]
