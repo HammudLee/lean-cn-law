@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 第233条 | 物权受侵害时权利人可以通过和解、调解、仲裁、诉讼等途径解决。只核一般途径入口，具体仲裁协议、受案与诉讼条件另查。 | `art233_resolution_route_established_iff`, `art233_resolution_route_negated_iff` |
 | 第234条 | 利害关系人遇有物权归属或内容争议可以请求确认权利。请求人不必先取得确认结论，本条也未要求先有财产损害。 | `art234_confirmation_established_iff`, `art234_confirmation_negated_iff` |
-| 第235条 | 权利人可以对无权占有其动产或不动产者请求返还原物。占有依据待查时不能以未举示材料直接认定为无权。 | `art235_recovery_established_iff`, `art235_recovery_negated_iff` |
+| 第235条 | `holder` 只核请求人是否对该物享有物权。对方实际占有且已查明无可对抗请求人的占有依据时，三项事实通过初筛。占有依据待核时不能按无依据处理。具体请求权能、返还方向与受领人另核，不能由抵押权直接推定应向抵押权人交付。 | `art235_recovery_established_iff`, `art235_recovery_negated_iff` |
 | 第236条 | 已经妨害或者可能妨害物权时，权利人可请求排除妨害或消除危险。本项只判断请求入口，具体应采用何种措施仍取决于事实。 | `art236_interference_relief_established_iff`, `art236_interference_relief_negated_iff` |
 | 第237条 | 造成动产或不动产毁损时，权利人可以依法请求修理、重作、更换或恢复原状。只核同一物的毁损与因果关联，不判断每种措施是否可行。 | `art237_physical_restoration_established_iff`, `art237_physical_restoration_negated_iff` |
 | 第238条 | 侵害物权并因此造成权利人损害时，可以依法请求损害赔偿或其他民事责任。仅核本条明列的损害与因果条件，归责原则和金额另核。 | `art238_property_damages_established_iff`, `art238_property_damages_negated_iff` |

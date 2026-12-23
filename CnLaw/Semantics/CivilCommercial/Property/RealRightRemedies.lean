@@ -94,13 +94,13 @@ example :
     art234Confirmation.expected ⟨.negated, .established, .established⟩ = .negated := by
   decide
 
-/-- 第235条。权利人可以对无权占有其动产或不动产者请求返还原物。占有依据待查时不能以未举示材料直接认定为无权。 -/
+/-- 第235条。仅初筛返还原物请求所涉的物权人身份、占有及占有依据。具体请求权能和受领人另核。 -/
 @[legal_model] structure RecoveryFacts where
-  /-- 请求人是所涉物的物权人。 -/
+  /-- 请求人对该物享有物权。此项只核一般物权人身份，不预设其有权请求交付给本人。 -/
   holder : FactStatus
   /-- 对方实际占有所涉动产或不动产。 -/
   possession : FactStatus
-  /-- 对该权利人有可主张的占有依据。 -/
+  /-- 占有人有可对抗该请求人的占有依据。未查明时填待核。 -/
   basis : FactStatus
   deriving DecidableEq, Repr
 
@@ -109,9 +109,9 @@ example :
   ⟨{ source := .inEdition ⟨"cn_03_001", "2021-01-01"⟩ 235 "1"
        "无权占有不动产或者动产的，权利人可以请求返还原物。"
      methods := [.literal]
-     conclusion := "权利人可以对无权占有其动产或不动产者请求返还原物。"
-     scopeNote := "占有依据待查时不能以未举示材料直接认定为无权。"
-     externalFacts := ["请求人是所涉物的物权人", "对方实际占有所涉动产或不动产", "对该权利人有可主张的占有依据"] },
+     conclusion := "请求人享有物权、对方实际占有且无可对抗请求人的占有依据时，返还原物请求通过三项事实的初筛。"
+     scopeNote := "肯定结果仅说明三项事实齐备。谁能请求返还、原物应交给谁，均须另核。不能仅凭抵押权推定应将原物交给抵押权人。占有依据尚未查明时保留待核。"
+     externalFacts := ["请求人对所涉物享有物权", "对方实际占有所涉动产或不动产", "占有人有可对抗该请求人的占有依据"] },
    fun f =>
      (f.holder.and f.possession).and f.basis.not⟩
 
@@ -128,8 +128,10 @@ theorem art235_recovery_negated_iff (f : RecoveryFacts) :
   simp only [FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff]
 
 example :
+    -- 所有人和仅享抵押权者均可能满足这三项。受领依据待核时，初筛结果也不决定交给谁。
     art235Recovery.expected ⟨.established, .established, .negated⟩ = .established ∧
     art235Recovery.expected ⟨.established, .established, .established⟩ = .negated ∧
+    -- 占有依据是初筛的输入，待核时不能按无依据处理。
     art235Recovery.expected ⟨.established, .established, .undetermined⟩ = .undetermined ∧
     art235Recovery.expected ⟨.established, .negated, .negated⟩ = .negated ∧
     art235Recovery.expected ⟨.undetermined, .established, .negated⟩ = .undetermined := by
