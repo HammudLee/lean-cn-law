@@ -263,17 +263,17 @@ example :
     art292WorksAccess.expected ⟨.established, .negated, .undetermined, .undetermined⟩ = .negated := by
   decide
 
-/-- 第293条。建造建筑物违反国家有关工程建设标准，或妨碍相邻建筑物通风、采光、日照之一，即触及本条禁令。只核至少一项禁止，技术标准与妨碍程度外部核定。 -/
+/-- 第293条。各项事实均针对同一建造行为，施工期间和竣工后查明的事实按同一标准核对。 -/
 @[legal_model] structure BuildingRestrictionsFacts where
-  /-- 正在建造建筑物。 -/
+  /-- 被核行为是建造建筑物。竣工后复核仍按该行为填值。 -/
   building : FactStatus
-  /-- 违反国家有关工程建设标准。 -/
+  /-- 该建造行为违反国家有关工程建设标准。 -/
   violatesStandards : FactStatus
-  /-- 妨碍相邻建筑物通风。 -/
+  /-- 该建造行为妨碍相邻建筑物通风。 -/
   ventilation : FactStatus
-  /-- 妨碍相邻建筑物采光。 -/
+  /-- 该建造行为妨碍相邻建筑物采光。 -/
   lighting : FactStatus
-  /-- 妨碍相邻建筑物日照。 -/
+  /-- 该建造行为妨碍相邻建筑物日照。 -/
   sunshine : FactStatus
   deriving DecidableEq, Repr
 
@@ -283,8 +283,9 @@ example :
        "建造建筑物，不得违反国家有关工程建设标准，不得妨碍相邻建筑物的通风、采光和日照。"
      methods := [.literal]
      conclusion := "建造建筑物违反国家有关工程建设标准，或妨碍相邻建筑物通风、采光、日照之一，即触及本条禁令。"
-     scopeNote := "只核至少一项禁止，技术标准与妨碍程度外部核定。"
-     externalFacts := ["正在建造建筑物", "违反国家有关工程建设标准", "妨碍相邻建筑物通风", "妨碍相邻建筑物采光", "妨碍相邻建筑物日照"] },
+     scopeNote := "核对同一建造行为，竣工后查明的事实也适用。标准违反、妨碍程度及其与该行为的关联由外部核定。妨碍归因不明时，该项保留待核。"
+     externalFacts := ["被核行为是建造建筑物", "该建造行为违反国家有关工程建设标准",
+       "该建造行为妨碍相邻建筑物通风", "该建造行为妨碍相邻建筑物采光", "该建造行为妨碍相邻建筑物日照"] },
    fun f =>
      f.building.and (((f.violatesStandards.or f.ventilation).or f.lighting).or
        f.sunshine)⟩
@@ -304,11 +305,16 @@ theorem art293_building_restrictions_negated_iff (f : BuildingRestrictionsFacts)
   simp only [FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff]
 
 example :
+    -- 施工中或竣工后查明同一建造行为违反标准且妨碍日照，首项均为成立。
+    art293BuildingRestrictions.expected ⟨.established, .established, .negated, .negated, .established⟩ = .established ∧
     art293BuildingRestrictions.expected ⟨.established, .established, .negated, .negated, .negated⟩ = .established ∧
     art293BuildingRestrictions.expected ⟨.established, .negated, .negated, .negated, .established⟩ = .established ∧
     art293BuildingRestrictions.expected ⟨.established, .undetermined, .established, .negated, .negated⟩ = .established ∧
     art293BuildingRestrictions.expected ⟨.established, .negated, .negated, .undetermined, .negated⟩ = .undetermined ∧
+    -- 唯一遮挡已确认与本次建造无关，或尚未查明是否由本次建造造成。
     art293BuildingRestrictions.expected ⟨.established, .negated, .negated, .negated, .negated⟩ = .negated ∧
+    art293BuildingRestrictions.expected ⟨.established, .negated, .negated, .negated, .undetermined⟩ = .undetermined ∧
+    -- 首项为否仅指被核行为不属于建造建筑物。
     art293BuildingRestrictions.expected ⟨.negated, .established, .established, .established, .established⟩ = .negated := by
   decide
 

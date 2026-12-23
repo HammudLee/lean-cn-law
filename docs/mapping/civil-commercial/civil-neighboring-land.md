@@ -14,7 +14,7 @@
 | 第290条第2款 | 排放自然流水应尊重自然流向。只核自然流水排放的义务，不以已经改变流向作为触发条件。 | `art290_natural_flow_direction_established_iff`, `art290_natural_flow_direction_negated_iff` |
 | 第291条 | 因通行等必须利用相邻土地时该土地权利人应提供必要便利。只有通行便利性不足以证明必须利用，实际履行另核。 | `art291_necessary_passage_established_iff`, `art291_necessary_passage_negated_iff` |
 | 第292条 | 建造、修缮或铺设管线等作业必须利用相邻土地或建筑物时，其权利人应提供必要便利。必要性须对应同一作业，不能据此推定无限制进入。 | `art292_works_access_established_iff`, `art292_works_access_negated_iff` |
-| 第293条 | 建造建筑物违反国家有关工程建设标准，或妨碍相邻建筑物通风、采光、日照之一，即触及本条禁令。只核至少一项禁止，技术标准与妨碍程度外部核定。 | `art293_building_restrictions_established_iff`, `art293_building_restrictions_negated_iff` |
+| 第293条 | `building` 核对被查行为是否为建造建筑物，竣工后仍可核对。该行为违反国家有关工程建设标准，或妨碍相邻建筑物通风、采光、日照之一，即触及禁令。技术标准、妨碍程度和归因另核。与该行为无关的妨碍填否，归因不明填待核。 | `art293_building_restrictions_established_iff`, `art293_building_restrictions_negated_iff` |
 | 第294条 | 不动产权利人违反国家规定弃置固体废物或排放有害物质触及本条禁令。国家规定违反情况必须针对同一行为，污染损害赔偿另核。 | `art294_harmful_discharge_established_iff`, `art294_harmful_discharge_negated_iff` |
 | 第295条 | 不动产权利人作业危及相邻不动产安全即触及禁令。须核对危险来源，发生实际损害并非本条前提。 | `art295_neighbor_safety_established_iff`, `art295_neighbor_safety_negated_iff` |
 | 第296条 | 不动产权利人利用相邻不动产时应尽量避免给相邻权利人造成损害。义务由利用行为触发，未将便利请求的成立或损害已发生作为输入。 | `art296_avoid_harm_established_iff`, `art296_avoid_harm_negated_iff` |
