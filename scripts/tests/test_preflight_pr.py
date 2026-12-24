@@ -296,19 +296,101 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertTrue(any("scripts.tests.test_human_readability" in c for c in joined_cmds))
             self.assertTrue(any("semantic_mutation_check.py --file CnLaw/Semantics/Social/Demo/Rule.lean" in c for c in joined_cmds))
 
-    def test_pr_body_file_count_claim_matches_or_fails_against_head_diff(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+    def test_pr_receipt_current_prose_and_examples(self) -> None:
+        receipt = dict(version="merge-base-files-v1", base="a" * 40, head="b" * 40,
+                       merge_base="c" * 40, changed_files=7)
+        line = preflight_pr._receipt_line
+        wrong = line(dict(receipt, changed_files=9))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            preflight_pr, "_pr_diff_receipt", return_value=receipt
+        ):
             root = Path(tmp)
             body = root / "body.md"
-            body.write_text("本次共变更 7 个文件，新增 6 个文件。\n", encoding="utf-8")
-            with patch.object(preflight_pr, "_changed_file_count_for_preflight", return_value=7):
-                ok = preflight_pr.check_pr_body_file_count(root, "a" * 40, body)
-            self.assertEqual(ok.status, "PASS", ok)
-            with patch.object(preflight_pr, "_changed_file_count_for_preflight", return_value=6):
-                bad = preflight_pr.check_pr_body_file_count(root, "a" * 40, body)
-            self.assertEqual(bad.status, "FAIL")
-            self.assertIn("7 files", bad.items[0])
-            self.assertIn("has 6 changed file(s)", bad.items[0])
+            for text, expected in (
+                ("本次共变更 7 个文件，新增 6 个文件。", "PASS"),
+                ("上一版共变更 9 个文件，本版共变更 7 个文件", "WARN"),
+                ("语义层修改 2 个文件，另有 5 个测试文件", "WARN"),
+                ("并非变更 9 个文件，而是实际变更 7 个文件", "WARN"),
+                (line(receipt), "PASS"),
+                (wrong, "FAIL"),
+                (line(dict(receipt, merge_base="d" * 40)), "FAIL"),
+                (line(receipt) + "\n" + wrong, "FAIL"),
+                (line(dict(receipt, head="d" * 40, changed_files=9)), "WARN"),
+                (line(dict(receipt, base="d" * 40, changed_files=9)), "WARN"),
+                (line(dict(receipt, changed_files=True)), "WARN"),
+                (line(dict(receipt, changed_files=-1)), "WARN"),
+                (wrong[:-1] + ',"changed_files":12}', "WARN"),
+                ("PR-DIFF-RECEIPT {", "WARN"),
+                ("> " + wrong, "PASS"),
+                ("    " + wrong, "PASS"),
+                ("~~~text\n" + wrong + "\n~~~", "PASS"),
+                ("````json\n" + wrong + "\n```\n" + wrong + "\n````", "PASS"),
+                ("<!--\n" + wrong + "\n    -->", "PASS"),
+                ("<!-- example -->\n" + wrong, "FAIL"),
+            ):
+                with self.subTest(text=text):
+                    body.write_text(text, encoding="utf-8")
+                    result = preflight_pr.check_pr_body_file_count(root, receipt["base"], body)
+                    self.assertEqual(result.status, expected, result)
+                    self.assertEqual(result.items[0], line(receipt))
+
+    def test_pr_receipt_counts_only_topic_files_and_pins_rename_detection(self) -> None:
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+            git("init", "-q", "-b", "main")
+            git("config", "user.name", "PR count fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("config", "commit.gpgsign", "false")
+            git("config", "diff.renames", "false")
+            (root / "first").write_bytes(b"unchanged content for rename")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            fork = git("rev-parse", "HEAD")
+            git("switch", "-qc", "branch")
+            git("mv", "first", "renamed")
+            (root / "文件\nname").write_bytes(b"new")
+            git("add", ".")
+            git("commit", "-qm", "topic")
+            head = git("rev-parse", "HEAD")
+            git("switch", "-q", "main")
+            (root / "upstream-only").write_bytes(b"independent")
+            git("add", ".")
+            git("commit", "-qm", "upstream")
+            base = git("rev-parse", "HEAD")
+            git("switch", "-q", "branch")
+            self.assertEqual(git("diff", "--name-only", "-z", base + "..HEAD").count("\0"), 4)
+            receipt = preflight_pr._pr_diff_receipt(root, base)
+            self.assertEqual(receipt, dict(version="merge-base-files-v1", base=base, head=head,
+                                           merge_base=fork, changed_files=2))
+            body = root / "body.md"
+            changes = dict(committed=[], uncommitted=[], all=[], mapping=[])
+            with patch.object(preflight_pr, "collect_git_changes", return_value=changes), \
+                    patch.object(preflight_pr, "_run_subprocess", return_value=(0, "")):
+                for text, code, status in (
+                    ("上一版共变更 99 个文件，本次共变更 2 个文件。", 0, "WARN"),
+                    (preflight_pr._receipt_line(receipt), 0, "PASS"),
+                    (preflight_pr._receipt_line(dict(receipt, changed_files=99)), 1, "FAIL"),
+                ):
+                    body.write_text(text, encoding="utf-8")
+                    rc, results = preflight_pr.run_preflight(root, base, fast=True, pr_body_file=body)
+                    self.assertEqual(rc, code, results)
+                    self.assertIn(("pr_body_file_count", status), [(r.name, r.status) for r in results])
+
+    def test_receipt_does_not_guess_an_ambiguous_merge_base(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            body = Path(tmp) / "body.md"
+            body.write_text("No claim", encoding="utf-8")
+            with patch.object(preflight_pr, "resolve_base_sha", return_value="a" * 40), \
+                    patch.object(preflight_pr.subprocess, "check_output", return_value="one\ntwo\n"):
+                result = preflight_pr.check_pr_body_file_count(Path(tmp), "main", body)
+            self.assertEqual(result.status, "FAIL")
+            self.assertIn("unique merge base", result.detail)
 
     def test_pr_body_file_count_ignores_unrelated_numbers_and_code_fences(self) -> None:
         self.assertEqual(preflight_pr.parse_pr_body_total_file_claims("覆盖 4 条法条，新增 6 个文件。"), [])

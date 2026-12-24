@@ -494,69 +494,113 @@ _PR_BODY_EN_FILE_COUNT_RES = (
 )
 
 
+_RECEIPT = "PR-DIFF-RECEIPT "
+_RECEIPT_VERSION = "merge-base-files-v1"
+
+
+def _visible_pr_lines(body: str):
+    """Only plain, unquoted lines can contain a top-level declaration."""
+    fence = ""
+    comment = False
+    for raw in body.splitlines():
+        line = raw.lstrip()
+        if comment:
+            comment = raw.rfind("<!--") > raw.rfind("-->") or "-->" not in raw
+            continue
+        if raw.expandtabs(4).startswith("    ") or line.startswith(">"):
+            continue
+        if fence:
+            marker = line.rstrip()
+            if marker.startswith(fence) and not marker.strip(fence[0]):
+                fence = ""
+            continue
+        opening = re.match(r"`{3,}|~{3,}", line)
+        if opening:
+            fence = opening.group()
+            continue
+        if "<!--" in raw:
+            comment = raw.rfind("<!--") > raw.rfind("-->")
+            continue
+        yield raw
+
+
 def parse_pr_body_total_file_claims(body: str) -> list[tuple[int, str]]:
-    """Extract explicit total changed-file claims from a PR description."""
-    claims: list[tuple[int, str]] = []
-    seen: set[tuple[int, str]] = set()
-    in_fence = False
-    for raw_line in body.splitlines():
-        line = raw_line.strip()
-        if line.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
+    """Natural-language counts can be partial or historical. They are advisory."""
+    claims = {}
+    for line in _visible_pr_lines(body):
         for pattern in (*_PR_BODY_ZH_FILE_COUNT_RES, *_PR_BODY_EN_FILE_COUNT_RES):
             for match in pattern.finditer(line):
-                count = int(match.group(1))
-                phrase = match.group(0).strip()
-                key = (count, phrase)
-                if key not in seen:
-                    seen.add(key)
-                    claims.append(key)
-    return claims
+                if len(match[1]) <= 12:
+                    claims[int(match[1]), match[0].strip()] = None
+    return list(claims)
 
 
-def _changed_file_count_for_preflight(root: Path, base_sha: str) -> int:
-    output = subprocess.check_output(
-        ["git", "diff", "--name-only", "-z", f"{base_sha}..HEAD"],
-        cwd=root,
+def _pr_diff_receipt(root: Path, base_sha: str) -> dict[str, Any]:
+    """Pin both tips and compare only changes on the PR side of the fork."""
+    base = resolve_base_sha(root, base_sha)
+    head = resolve_base_sha(root, "HEAD")
+    bases = subprocess.check_output(
+        ["git", "merge-base", "--all", base, head], cwd=root, text=True
+    ).split()
+    if len(bases) != 1:
+        raise ValueError("The PR needs a unique merge base")
+    paths = subprocess.check_output(
+        ["git", "diff", "--no-ext-diff", "--no-textconv", "--find-renames=50%", "-l0",
+         "--name-only", "-z", bases[0], head, "--"], cwd=root
     )
-    return len([item for item in output.split(b"\0") if item])
+    return dict(version=_RECEIPT_VERSION, base=base, head=head, merge_base=bases[0],
+                changed_files=paths.count(b"\0"))
+
+
+def _receipt_line(value: dict[str, Any]) -> str:
+    return _RECEIPT + json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _read_receipt(line: str) -> dict[str, Any] | None:
+    """Reject ambiguous JSON, including repeated keys and booleans as counts."""
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("Duplicate key")
+        return dict(pairs)
+
+    try:
+        data = json.loads(line[len(_RECEIPT):], object_pairs_hook=unique)
+    except (ValueError, RecursionError):
+        return None
+    if (isinstance(data, dict) and set(data) == {"version", "base", "head", "merge_base", "changed_files"}
+            and data["version"] == _RECEIPT_VERSION
+            and type(data["changed_files"]) is int and data["changed_files"] >= 0
+            and all(isinstance(data[k], str) and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", data[k])
+                    for k in ("base", "head", "merge_base"))):
+        return data
+    return None
 
 
 def check_pr_body_file_count(root: Path, base_sha: str, pr_body_file: Path) -> CheckResult:
-    """Fail when the PR body's total changed-file count disagrees with base..HEAD."""
+    """Only an explicit, current machine receipt can contradict the Git result."""
+    name = "pr_body_file_count"
     try:
         body = pr_body_file.read_text(encoding="utf-8")
-    except OSError as exc:
-        return CheckResult("pr_body_file_count", "FAIL", f"Cannot read PR body: {exc}")
-    claims = parse_pr_body_total_file_claims(body)
-    if not claims:
-        return CheckResult(
-            "pr_body_file_count", "PASS", "No total changed-file count claim found in PR body"
-        )
-    try:
-        actual = _changed_file_count_for_preflight(root, base_sha)
-    except (OSError, subprocess.SubprocessError) as exc:
-        return CheckResult("pr_body_file_count", "FAIL", f"Cannot count base..HEAD changed files: {exc}")
-    mismatches = [
-        f"PR body claims `{phrase}` ({count} files) but base..HEAD has {actual} changed file(s)"
-        for count, phrase in claims
-        if count != actual
-    ]
-    if mismatches:
-        return CheckResult(
-            "pr_body_file_count",
-            "FAIL",
-            f"PR body file-count claim mismatch (actual={actual})",
-            mismatches,
-        )
-    return CheckResult(
-        "pr_body_file_count",
-        "PASS",
-        f"PR body total changed-file claim matches base..HEAD ({actual})",
-    )
+        actual = _pr_diff_receipt(root, base_sha)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        return CheckResult(name, "FAIL", f"Cannot read draft or compute PR diff: {exc}")
+
+    items = [_receipt_line(actual)]
+    for line in _visible_pr_lines(body):
+        if not line.startswith(_RECEIPT):
+            continue
+        value = _read_receipt(line)
+        if value is None:
+            items.append("Malformed receipt. Regenerate it from Git.")
+        elif (value["base"], value["head"]) != (actual["base"], actual["head"]):
+            items.append("Stale receipt. Regenerate it for the current base and head.")
+        elif value != actual:
+            return CheckResult(name, "FAIL", "Receipt contradicts Git for the same base and head", items)
+    count = actual["changed_files"]
+    for claimed, phrase in parse_pr_body_total_file_claims(body):
+        if claimed != count:
+            items.append(f"Check context of '{phrase}' against the PR total of {count}.")
+    return CheckResult(name, "WARN" if len(items) > 1 else "PASS", f"PR diff: {count} changed file(s)", items)
 
 
 def check_semantic_evidence(root: Path, base_sha: str, path: Path) -> CheckResult:
@@ -801,7 +845,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in results:
         print(f"  [{r.status:4s}] {r.name}: {r.detail}")
         for item in r.items:
-            print(f"         - {item}")
+            print(item if r.name == "pr_body_file_count" and item.startswith(_RECEIPT) else f"         - {item}")
 
     local_cues = collect_local_evolution_cues(ROOT)
     if local_cues:
