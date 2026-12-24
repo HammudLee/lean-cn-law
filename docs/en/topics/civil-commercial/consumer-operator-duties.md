@@ -15,14 +15,14 @@ When supplying goods or services, an operator must perform duties according to l
 - **Article 16 (law, agreement and fair dealing)**: three components record whether statutory duty exists, whether an agreement is enforceable (agreement exists and does not violate law), and whether fair dealing is compliant (honest operation and consumer protection without unfair/unreasonable terms or forced transactions).
 - **Article 17 (hearing opinions and accepting supervision)**: both hearing consumer opinions and accepting consumer supervision must hold; any clearly negated item makes compliance negated, and pending facts remain undetermined.
 - **Article 18 (safety protection)**: goods or services must meet personal/property safety requirements; where they may endanger safety, true explanation, clear warning and stated methods for proper use and preventing harm are required; operators of business premises must fulfil security obligations. The model separates goods/services safety from premises safety.
-- **Article 19 (defect response and recall costs)**: defect plus danger to safety triggers response duties—report to the authority, inform consumers and adopt at least one statutory measure; a recall requires bearing consumers' necessary costs. Where the duty is not triggered, response compliance is established.
+- **Article 19 (defect response and recall costs)**. When an operator discovers a defect endangering personal or property safety, it must immediately report to the authorities, inform consumers and take appropriate measures. A recall independently requires the operator to bear the necessary costs consumers incur because of it.
 
 ## Examples and boundaries
 
 - An agreement exists and does not violate law: performance according to agreement is enforceable; an agreement violates law: not enforceable; no statutory duty and no valid agreement: relevant components negated.
 - Hearing opinions and accepting supervision both hold: compliant; either negated: non-compliant; only one pending: compliance undetermined.
 - Goods meet safety requirements with no danger: goods-safety compliance; possible danger without true explanation or clear warning: non-compliant; whether danger exists is pending: remains undetermined.
-- Defect and danger exist, with immediate report, notice, recall and payment of necessary costs: response compliant; recall without paying necessary costs: non-compliant; no defect or no danger: response duty not triggered, compliance established.
+- A product has been recalled and the operator refuses to cover necessary return shipping. Compliance is negated even if it is unclear whether the operator discovered the defect. If the response duty is ruled out and payment remains unknown, overall compliance remains undetermined.
 
 ## Questions for legal review
 
@@ -36,6 +36,6 @@ When supplying goods or services, an operator must perform duties according to l
 - Proofs establish logical consequences of Articles 16–19 on given facts; performance, danger, defects and costs are determined externally, and the model does not replace individual adjudication.
 - `lake build CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties` passes.
 - `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module.
-- `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/ConsumerProtection/OperatorGeneralDuties.lean --check-downstream` kills all generated mutants (0 survived).
+- Run `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/ConsumerProtection/OperatorGeneralDuties.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`. Count invalid mutations separately.
 - `#print axioms` on its public theorems uses only `propext`, `Classical.choice`, `Quot.sound`.
 - All quotations were checked verbatim against `corpus/consumer_protection_law.md`; national coverage entries are in [`data/semantic_coverage/consumer-operator-duties.json`](../../../../data/semantic_coverage/consumer-operator-duties.json).

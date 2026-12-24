@@ -325,7 +325,7 @@ theorem art18_edges :
   ⟨{ source := art19p1
      methods := [.literal]
      conclusion := "经营者发现缺陷且存在危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或服务等措施；采取召回措施的，应承担消费者因商品被召回支出的必要费用。"
-     scopeNote := "第一分量记录发现缺陷且有危及安全危险时处置义务是否触发；第二分量记录是否立即报告、告知消费者、采取至少一种法定措施及在召回时承担必要费用。‘立即’、缺陷与危险认定、措施适当性和费用范围由外部核定。"
+     scopeNote := "第一分量记录发现缺陷且有危及安全危险时处置义务是否触发；第二分量分别核对处置义务和召回费用义务，取两者合规状态的合取。只要已采取召回措施，即独立核对必要费用承担情况。‘立即’、缺陷与危险认定、措施适当性和费用范围由外部核定。"
      externalFacts := ["是否发现缺陷且存在危及人身财产安全危险，是否立即报告行政部门，是否告知消费者，是否采取法定措施，是否采取召回措施，是否承担召回必要费用。"] },
    fun f =>
      let obligationTriggered :=
@@ -336,17 +336,16 @@ theorem art18_edges :
      let recallCostCompliant :=
        f.recallAdopted.not.or f.paysRecallCosts
      let responseCompliance :=
-       obligationTriggered.not.or
-         (reportNoticeMeasures.and recallCostCompliant)
+       (obligationTriggered.not.or reportNoticeMeasures).and recallCostCompliant
      (obligationTriggered, responseCompliance)⟩
 
 theorem art19_defect_response_exact (f : DefectResponseFacts) :
     art19DefectResponse.expected f =
       ((f.defectFound.and f.dangerToPersonOrProperty),
-        (f.defectFound.and f.dangerToPersonOrProperty).not.or
-          (((f.immediatelyReportedToAuthority.and f.informedConsumers).and
-              f.adoptedMeasures).and
-            (f.recallAdopted.not.or f.paysRecallCosts))) := rfl
+        ((f.defectFound.and f.dangerToPersonOrProperty).not.or
+          ((f.immediatelyReportedToAuthority.and f.informedConsumers).and
+            f.adoptedMeasures)).and
+          (f.recallAdopted.not.or f.paysRecallCosts)) := rfl
 
 theorem art19_obligation_triggered_iff (f : DefectResponseFacts) :
     (art19DefectResponse.expected f).1 = .established ↔
@@ -362,11 +361,10 @@ theorem art19_obligation_triggered_negated_iff (f : DefectResponseFacts) :
 
 theorem art19_response_compliance_iff (f : DefectResponseFacts) :
     (art19DefectResponse.expected f).2 = .established ↔
-      (f.defectFound = .negated ∨ f.dangerToPersonOrProperty = .negated) ∨
-        ((f.immediatelyReportedToAuthority = .established ∧
-            f.informedConsumers = .established ∧
-            f.adoptedMeasures = .established) ∧
-          (f.recallAdopted = .negated ∨ f.paysRecallCosts = .established)) := by
+      ((f.defectFound = .negated ∨ f.dangerToPersonOrProperty = .negated) ∨
+        (f.immediatelyReportedToAuthority = .established ∧
+          f.informedConsumers = .established ∧ f.adoptedMeasures = .established)) ∧
+      (f.recallAdopted = .negated ∨ f.paysRecallCosts = .established) := by
   unfold art19DefectResponse
   dsimp only
   simp only [either_iff, not_established_iff, and_negated_iff,
@@ -375,17 +373,38 @@ theorem art19_response_compliance_iff (f : DefectResponseFacts) :
 
 theorem art19_response_compliance_negated_iff (f : DefectResponseFacts) :
     (art19DefectResponse.expected f).2 = .negated ↔
-      f.defectFound = .established ∧
+      (f.defectFound = .established ∧
         f.dangerToPersonOrProperty = .established ∧
         (f.immediatelyReportedToAuthority = .negated ∨
-          f.informedConsumers = .negated ∨ f.adoptedMeasures = .negated ∨
-          (f.recallAdopted = .established ∧
-            f.paysRecallCosts = .negated)) := by
+          f.informedConsumers = .negated ∨ f.adoptedMeasures = .negated)) ∨
+      (f.recallAdopted = .established ∧ f.paysRecallCosts = .negated) := by
   unfold art19DefectResponse
   dsimp only
   simp only [FactStatus.or_eq_negated_iff, not_negated_iff,
     and_negated_iff, FactStatus.and_eq_established_iff]
   grind
+
+/-- 已召回而未承担必要费用时，无论是否查明发现缺陷，第二分量均为否证。 -/
+theorem art19_recall_cost_independent_of_discovery (f : DefectResponseFacts)
+    (recalled : f.recallAdopted = .established)
+    (unpaid : f.paysRecallCosts = .negated) :
+    (art19DefectResponse.expected f).2 = .negated :=
+  (art19_response_compliance_negated_iff f).mpr (Or.inr ⟨recalled, unpaid⟩)
+
+theorem art19_recall_cost_edges :
+    art19DefectResponse.expected
+      ⟨.negated, .established, .undetermined, .undetermined, .established, .established, .negated⟩ =
+        (.negated, .negated) ∧
+    art19DefectResponse.expected
+      ⟨.undetermined, .established, .undetermined, .undetermined, .established, .established, .negated⟩ =
+        (.undetermined, .negated) ∧
+    art19DefectResponse.expected
+      ⟨.negated, .established, .undetermined, .undetermined, .established, .established, .undetermined⟩ =
+        (.negated, .undetermined) ∧
+    art19DefectResponse.expected
+      ⟨.negated, .established, .undetermined, .undetermined, .established, .negated, .negated⟩ =
+        (.negated, .established) := by
+  decide
 
 theorem art19_edges :
     (art19DefectResponse.expected
