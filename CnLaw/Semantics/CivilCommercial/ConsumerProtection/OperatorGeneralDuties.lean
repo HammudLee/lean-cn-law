@@ -411,24 +411,8 @@ theorem art19_edges :
   | art18p1Warning
   | art18p2PremisesSafety
   | art19p1ReportRecall
-  | art19p1RecallCost
+  | { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }
   deriving DecidableEq, Repr
-
-private def art16p3FairDealingText : LawSource.SourceText where
-  provision := .fromFamily family .v2013 16 "3"
-  quotation := "经营者向消费者提供商品或者服务，应当恪守社会公德，诚信经营，保障消费者的合法权益；"
-
-private def art16p3ProhibitionText : LawSource.SourceText where
-  provision := .fromFamily family .v2013 16 "3"
-  quotation := "不得设定不公平、不合理的交易条件，不得强制交易。"
-
-private def art18p1SafetyText : LawSource.SourceText where
-  provision := .fromFamily family .v2013 18 "1"
-  quotation := "经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。"
-
-private def art18p1WarningText : LawSource.SourceText where
-  provision := .fromFamily family .v2013 18 "1"
-  quotation := "对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。"
 
 @[legal_model] def art16p1Clause : LegalModel (List OperatorNormClause) :=
   art16OperatorDuty.withExpected [.art16p1Duty]
@@ -441,12 +425,12 @@ private def art18p1WarningText : LawSource.SourceText where
     "对照第16条第2款抽取记录；约定可履行判断见 art16OperatorDuty。"
 
 @[legal_model] def art16p3DutyClause : LegalModel (List OperatorNormClause) :=
-  art16OperatorDuty.atSource art16p3FairDealingText [.art16p3FairDealing]
+  art16OperatorDuty.atSource { provision := .fromFamily family .v2013 16 "3", quotation := "经营者向消费者提供商品或者服务，应当恪守社会公德，诚信经营，保障消费者的合法权益；" } [.art16p3FairDealing]
     "第16条第3款前段：经营者应恪守社会公德、诚信经营并保障消费者合法权益。"
     "对照第16条第3款前段抽取记录；公平交易判断见 art16OperatorDuty。"
 
 @[legal_model] def art16p3ProhibitionClause : LegalModel (List OperatorNormClause) :=
-  art16OperatorDuty.atSource art16p3ProhibitionText [.art16p3Prohibition]
+  art16OperatorDuty.atSource { provision := .fromFamily family .v2013 16 "3", quotation := "不得设定不公平、不合理的交易条件，不得强制交易。" } [.art16p3Prohibition]
     "第16条第3款后段：不得设定不公平不合理交易条件或强制交易。"
     "对照第16条第3款后段抽取记录；禁止行为判断见 art16OperatorDuty。"
 
@@ -456,12 +440,12 @@ private def art18p1WarningText : LawSource.SourceText where
     "对照第17条抽取记录；合规判断见 art17SupervisionCompliance。"
 
 @[legal_model] def art18p1SafetyClause : LegalModel (List OperatorNormClause) :=
-  art18SafetyDuty.atSource art18p1SafetyText [.art18p1Safety]
+  art18SafetyDuty.atSource { provision := .fromFamily family .v2013 18 "1", quotation := "经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。" } [.art18p1Safety]
     "第18条第1款首句：经营者应保证商品或者服务符合人身财产安全要求。"
     "对照第18条第1款首句抽取记录；安全义务判断见 art18SafetyDuty。"
 
 @[legal_model] def art18p1WarningClause : LegalModel (List OperatorNormClause) :=
-  art18SafetyDuty.atSource art18p1WarningText [.art18p1Warning]
+  art18SafetyDuty.atSource { provision := .fromFamily family .v2013 18 "1", quotation := "对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。" } [.art18p1Warning]
     "第18条第1款后句：可能危及安全时应真实说明、明确警示并标明使用方法。"
     "对照第18条第1款后句抽取记录；警示义务判断见 art18SafetyDuty。"
 
@@ -470,21 +454,13 @@ private def art18p1WarningText : LawSource.SourceText where
     "第18条第2款：经营场所经营者应尽到安全保障义务。"
     "对照第18条第2款抽取记录；经营场所安全义务见 art18SafetyDuty。"
 
-private def art19p1Notice : LawSource.SourceText where
-  provision := .fromFamily family .v2013 19 "1"
-  quotation := "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。"
-
-private def art19p1RecallCost : LawSource.SourceText where
-  provision := .fromFamily family .v2013 19 "1"
-  quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。"
-
 @[legal_model] def art19p1ReportRecallClause : LegalModel (List OperatorNormClause) :=
-  art19DefectResponse.atSource art19p1Notice [.art19p1ReportRecall]
+  art19DefectResponse.atSource { provision := .fromFamily family .v2013 19 "1", quotation := "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。" } [.art19p1ReportRecall]
     "第19条前句：发现缺陷危险时立即报告、告知并采取法定措施。"
     "对照第19条前句抽取记录；缺陷处置判断见 art19DefectResponse。"
 
-@[legal_model] def art19p1RecallCostClause : LegalModel (List OperatorNormClause) :=
-  art19DefectResponse.atSource art19p1RecallCost [.art19p1RecallCost]
+@[legal_model] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause : LegalModel (List OperatorNormClause) :=
+  art19DefectResponse.atSource { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" } [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }]
     "第19条后句：采取召回措施的经营者承担消费者必要费用。"
     "对照第19条后句抽取记录；召回费用判断见 art19DefectResponse。"
 
@@ -579,16 +555,16 @@ private def art19p1RecallCost : LawSource.SourceText where
     decode := fun text =>
       if text == "经营者" then some [.art19p1ReportRecall] else none }
 
-@[legal_model] def art19p1RecallCostClauseMapping : LegalModel.EnumerationMapping art19p1RecallCostClause :=
-  art19p1RecallCostClause.mapSingleExplicit "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" [.art19p1RecallCost]
+@[legal_model] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }ClauseMapping : LegalModel.EnumerationMapping { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause :=
+  { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause.mapSingleExplicit "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }]
 
-@[norm_projection] def art19p1RecallCostProjection : LegalModel.EnumerationProjection art19p1RecallCostClause :=
+@[norm_projection] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Projection : LegalModel.EnumerationProjection { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause :=
   { relation := .duty
     focus := .subject "应当承担消费者因商品被召回支出的必要费用"
     actor := "经营者"
     prerequisites := ["采取召回措施的"]
     decode := fun text =>
-      if text == "经营者" then some [.art19p1RecallCost] else none }
+      if text == "经营者" then some [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }] else none }
 
 -- 逐模型核对主法源条号与款号，防止条文错位。
 example :
