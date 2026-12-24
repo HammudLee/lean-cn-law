@@ -1,6 +1,7 @@
 import CnLaw.Kernel.Edition
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Editions
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies
 
@@ -396,6 +397,188 @@ theorem art19_edges :
     (art19DefectResponse.expected
       ⟨.established, .established, .established, .established, .established, .established, .negated⟩).2 = .negated := by
   decide
+
+/-! ## NormVerify 原文—记录对照投影 -/
+
+/-- 第16至19条抽取记录对应的规范条款标记。 -/
+@[legal_model, legal_non_action] inductive OperatorNormClause where
+  | art16p1Duty
+  | art16p2Agreement
+  | art16p3FairDealing
+  | art16p3Prohibition
+  | art17p1Supervision
+  | art18p1Safety
+  | art18p1Warning
+  | art18p2PremisesSafety
+  | art19p1ReportRecall
+  | art19p1RecallCost
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p1Clause : LegalModel (List OperatorNormClause) :=
+  art16OperatorDuty.withExpected [.art16p1Duty]
+    "第16条第1款：经营者向消费者提供商品或者服务，应当依法履行义务。"
+    "对照第16条第1款抽取记录；实体责任判断见 art16OperatorDuty。"
+
+@[legal_model] def art16p2Clause : LegalModel (List OperatorNormClause) :=
+  art16OperatorDuty.atSource art16p2 [.art16p2Agreement]
+    "第16条第2款：有约定的按约定履行，但约定不得违背法律法规。"
+    "对照第16条第2款抽取记录；约定可履行判断见 art16OperatorDuty。"
+
+@[legal_model] def art16p3DutyClause : LegalModel (List OperatorNormClause) :=
+  art16OperatorDuty.atSource art16p3 [.art16p3FairDealing]
+    "第16条第3款前段：经营者应恪守社会公德、诚信经营并保障消费者合法权益。"
+    "对照第16条第3款前段抽取记录；公平交易判断见 art16OperatorDuty。"
+
+@[legal_model] def art16p3ProhibitionClause : LegalModel (List OperatorNormClause) :=
+  art16OperatorDuty.atSource art16p3 [.art16p3Prohibition]
+    "第16条第3款后段：不得设定不公平不合理交易条件或强制交易。"
+    "对照第16条第3款后段抽取记录；禁止行为判断见 art16OperatorDuty。"
+
+@[legal_model] def art17p1Clause : LegalModel (List OperatorNormClause) :=
+  art17SupervisionCompliance.withExpected [.art17p1Supervision]
+    "第17条：经营者应当听取消费者意见并接受监督。"
+    "对照第17条抽取记录；合规判断见 art17SupervisionCompliance。"
+
+@[legal_model] def art18p1SafetyClause : LegalModel (List OperatorNormClause) :=
+  art18SafetyDuty.atSource art18p1 [.art18p1Safety]
+    "第18条第1款首句：经营者应保证商品或者服务符合人身财产安全要求。"
+    "对照第18条第1款首句抽取记录；安全义务判断见 art18SafetyDuty。"
+
+@[legal_model] def art18p1WarningClause : LegalModel (List OperatorNormClause) :=
+  art18SafetyDuty.atSource art18p1 [.art18p1Warning]
+    "第18条第1款后句：可能危及安全时应真实说明、明确警示并标明使用方法。"
+    "对照第18条第1款后句抽取记录；警示义务判断见 art18SafetyDuty。"
+
+@[legal_model] def art18p2Clause : LegalModel (List OperatorNormClause) :=
+  art18SafetyDuty.atSource art18p2 [.art18p2PremisesSafety]
+    "第18条第2款：经营场所经营者应尽到安全保障义务。"
+    "对照第18条第2款抽取记录；经营场所安全义务见 art18SafetyDuty。"
+
+@[legal_source] def art19p1Notice : LawSource.SourceText where
+  provision := .fromFamily family .v2013 19 "1"
+  quotation := "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。"
+
+@[legal_source] def art19p1RecallCost : LawSource.SourceText where
+  provision := .fromFamily family .v2013 19 "1"
+  quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。"
+
+@[legal_model] def art19p1ReportRecallClause : LegalModel (List OperatorNormClause) :=
+  art19DefectResponse.atSource art19p1Notice [.art19p1ReportRecall]
+    "第19条前句：发现缺陷危险时立即报告、告知并采取法定措施。"
+    "对照第19条前句抽取记录；缺陷处置判断见 art19DefectResponse。"
+
+@[legal_model] def art19p1RecallCostClause : LegalModel (List OperatorNormClause) :=
+  art19DefectResponse.atSource art19p1RecallCost [.art19p1RecallCost]
+    "第19条后句：采取召回措施的经营者承担消费者必要费用。"
+    "对照第19条后句抽取记录；召回费用判断见 art19DefectResponse。"
+
+@[legal_model] def art16p1ClauseMapping : LegalModel.EnumerationMapping art16p1Clause :=
+  art16p1Clause.mapSingleExplicit "经营者" [.art16p1Duty]
+
+@[norm_projection] def art16p1Projection : LegalModel.EnumerationProjection art16p1Clause :=
+  { relation := .duty
+    actor := "经营者"
+    prerequisites := ["向消费者提供商品或者服务"]
+    decode := fun text =>
+      if text == "应当依照本法和其他有关法律、法规的规定履行义务" then some [.art16p1Duty] else none }
+
+@[legal_model] def art16p2ClauseMapping : LegalModel.EnumerationMapping art16p2Clause :=
+  art16p2Clause.mapSingleExplicit "经营者" [.art16p2Agreement]
+
+@[norm_projection] def art16p2Projection : LegalModel.EnumerationProjection art16p2Clause :=
+  { relation := .duty
+    actor := "经营者"
+    prerequisites := ["经营者和消费者有约定的"]
+    exceptions := ["双方的约定不得违背法律、法规的规定"]
+    decode := fun text =>
+      if text == "应当按照约定履行义务" then some [.art16p2Agreement] else none }
+
+@[legal_model] def art16p3DutyClauseMapping : LegalModel.EnumerationMapping art16p3DutyClause :=
+  art16p3DutyClause.mapSingleExplicit "经营者" [.art16p3FairDealing]
+
+@[norm_projection] def art16p3DutyProjection : LegalModel.EnumerationProjection art16p3DutyClause :=
+  { relation := .duty
+    paragraphRelations := [.duty, .prohibition]
+    actor := "经营者"
+    prerequisites := ["向消费者提供商品或者服务"]
+    decode := fun text =>
+      if text == "应当恪守社会公德，诚信经营，保障消费者的合法权益" then some [.art16p3FairDealing] else none }
+
+@[legal_model] def art16p3ProhibitionClauseMapping : LegalModel.EnumerationMapping art16p3ProhibitionClause :=
+  art16p3ProhibitionClause.mapSingleExplicit "经营者" [.art16p3Prohibition]
+
+@[norm_projection] def art16p3ProhibitionProjection : LegalModel.EnumerationProjection art16p3ProhibitionClause :=
+  { relation := .prohibition
+    paragraphRelations := [.duty, .prohibition]
+    actor := "经营者"
+    decode := fun text =>
+      if text == "不得设定不公平、不合理的交易条件，不得强制交易" then some [.art16p3Prohibition] else none }
+
+@[legal_model] def art17p1ClauseMapping : LegalModel.EnumerationMapping art17p1Clause :=
+  art17p1Clause.mapSingleExplicit "经营者" [.art17p1Supervision]
+
+@[norm_projection] def art17p1Projection : LegalModel.EnumerationProjection art17p1Clause :=
+  { relation := .duty
+    actor := "经营者"
+    decode := fun text =>
+      if text == "应当听取消费者对其提供的商品或者服务的意见，接受消费者的监督" then some [.art17p1Supervision] else none }
+
+@[legal_model] def art18p1SafetyClauseMapping : LegalModel.EnumerationMapping art18p1SafetyClause :=
+  art18p1SafetyClause.mapSingleExplicit "经营者" [.art18p1Safety]
+
+@[norm_projection] def art18p1SafetyProjection : LegalModel.EnumerationProjection art18p1SafetyClause :=
+  { relation := .duty
+    paragraphRelations := [.duty, .duty]
+    focus := .subject "应当保证其提供的商品或者服务符合保障人身、财产安全的要求"
+    actor := "经营者"
+    decode := fun text =>
+      if text == "经营者" then some [.art18p1Safety] else none }
+
+@[legal_model] def art18p1WarningClauseMapping : LegalModel.EnumerationMapping art18p1WarningClause :=
+  art18p1WarningClause.mapSingleExplicit "经营者" [.art18p1Warning]
+
+@[norm_projection] def art18p1WarningProjection : LegalModel.EnumerationProjection art18p1WarningClause :=
+  { relation := .duty
+    paragraphRelations := [.duty, .duty]
+    focus := .subject "应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法"
+    actor := "经营者"
+    prerequisites := ["对可能危及人身、财产安全的商品和服务"]
+    decode := fun text =>
+      if text == "经营者" then some [.art18p1Warning] else none }
+
+@[legal_model] def art18p2ClauseMapping : LegalModel.EnumerationMapping art18p2Clause :=
+  art18p2Clause.mapSingleExplicit "经营者" [.art18p2PremisesSafety]
+
+@[norm_projection] def art18p2Projection : LegalModel.EnumerationProjection art18p2Clause :=
+  { relation := .duty
+    actor := "宾馆、商场、餐馆、银行、机场、车站、港口、影剧院等经营场所的经营者"
+    decode := fun text =>
+      if text == "应当对消费者尽到安全保障义务" then some [.art18p2PremisesSafety] else none }
+
+@[legal_model] def art19p1ReportRecallClauseMapping : LegalModel.EnumerationMapping art19p1ReportRecallClause :=
+  art19p1ReportRecallClause.mapSingleExplicit "经营者" [.art19p1ReportRecall]
+
+@[norm_projection] def art19p1ReportRecallProjection : LegalModel.EnumerationProjection art19p1ReportRecallClause :=
+  { relation := .duty
+    paragraphRelations := [.duty, .duty]
+    focus := .subject "应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施"
+    actor := "经营者"
+    prerequisites := ["发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的"]
+    proceduralTiming := some "立即"
+    decode := fun text =>
+      if text == "经营者" then some [.art19p1ReportRecall] else none }
+
+@[legal_model] def art19p1RecallCostClauseMapping : LegalModel.EnumerationMapping art19p1RecallCostClause :=
+  art19p1RecallCostClause.mapSingleExplicit "经营者" [.art19p1RecallCost]
+
+@[norm_projection] def art19p1RecallCostProjection : LegalModel.EnumerationProjection art19p1RecallCostClause :=
+  { relation := .duty
+    paragraphRelations := [.duty, .duty]
+    focus := .subject "应当承担消费者因商品被召回支出的必要费用"
+    actor := "经营者"
+    prerequisites := ["采取召回措施的"]
+    decode := fun text =>
+      if text == "经营者" then some [.art19p1RecallCost] else none }
 
 -- 逐模型核对主法源条号与款号，防止条文错位。
 example :
