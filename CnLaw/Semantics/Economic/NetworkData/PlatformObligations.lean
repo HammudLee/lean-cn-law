@@ -36,12 +36,12 @@ open CnLaw CnLaw.Organization
      scopeNote := "只核核验规则、核验行为与发现不合规后的措施；应用是否不合规、具体措施选择是否适当由外部事实核定。"
      externalFacts := ["是否建立应用核验规则，是否开展网络数据安全核验，是否发现不符合规定或强制性标准的应用，是否采取法定措施之一。"] },
    fun f =>
-     f.establishedVerificationRules.and f.conductsSecurityVerification.and
+     (f.establishedVerificationRules.and f.conductsSecurityVerification).and
        (f.foundNonCompliantApp.not.or f.tookRequiredMeasure)⟩
 
 theorem art41_exact (f : AppDistributionFacts) :
     art41Compliance.expected f =
-      f.establishedVerificationRules.and f.conductsSecurityVerification.and
+      (f.establishedVerificationRules.and f.conductsSecurityVerification).and
         (f.foundNonCompliantApp.not.or f.tookRequiredMeasure) := rfl
 
 theorem art41_established_iff (f : AppDistributionFacts) :
@@ -50,7 +50,7 @@ theorem art41_established_iff (f : AppDistributionFacts) :
       f.conductsSecurityVerification = .established ∧
       (f.foundNonCompliantApp = .negated ∨ f.tookRequiredMeasure = .established) := by
   simp [art41Compliance, FactStatus.and_eq_established_iff,
-    FactStatus.or_eq_established_iff, FactStatus.not_eq_established_iff]
+    FactStatus.or_eq_established_iff, FactStatus.not_eq_established_iff, and_assoc]
 
 theorem art41_negated_iff (f : AppDistributionFacts) :
     art41Compliance.expected f = .negated ↔
@@ -58,13 +58,13 @@ theorem art41_negated_iff (f : AppDistributionFacts) :
       f.conductsSecurityVerification = .negated ∨
       (f.foundNonCompliantApp = .established ∧ f.tookRequiredMeasure = .negated) := by
   simp [art41Compliance, FactStatus.and_eq_negated_iff,
-    FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff]
+    FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff, and_assoc, or_assoc]
 
 theorem art41_edges :
     art41Compliance.expected ⟨.established, .established, .negated, .negated⟩ = .established ∧
     art41Compliance.expected ⟨.established, .established, .established, .established⟩ = .established ∧
     art41Compliance.expected ⟨.established, .established, .established, .negated⟩ = .negated ∧
-    art41Compliance.expected ⟨.established, .undetermined, .established, .negated⟩ = .undetermined := by
+    art41Compliance.expected ⟨.established, .undetermined, .negated, .negated⟩ = .undetermined := by
   decide
 
 @[legal_model] structure AutomatedPushFacts where
