@@ -414,19 +414,19 @@ theorem art19_edges :
   | art19p1RecallCost
   deriving DecidableEq, Repr
 
-@[legal_source] def art16p3FairDealingText : LawSource.SourceText where
+private def art16p3FairDealingText : LawSource.SourceText where
   provision := .fromFamily family .v2013 16 "3"
   quotation := "经营者向消费者提供商品或者服务，应当恪守社会公德，诚信经营，保障消费者的合法权益；"
 
-@[legal_source] def art16p3ProhibitionText : LawSource.SourceText where
+private def art16p3ProhibitionText : LawSource.SourceText where
   provision := .fromFamily family .v2013 16 "3"
   quotation := "不得设定不公平、不合理的交易条件，不得强制交易。"
 
-@[legal_source] def art18p1SafetyText : LawSource.SourceText where
+private def art18p1SafetyText : LawSource.SourceText where
   provision := .fromFamily family .v2013 18 "1"
   quotation := "经营者应当保证其提供的商品或者服务符合保障人身、财产安全的要求。"
 
-@[legal_source] def art18p1WarningText : LawSource.SourceText where
+private def art18p1WarningText : LawSource.SourceText where
   provision := .fromFamily family .v2013 18 "1"
   quotation := "对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示，并说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法。"
 
@@ -470,11 +470,11 @@ theorem art19_edges :
     "第18条第2款：经营场所经营者应尽到安全保障义务。"
     "对照第18条第2款抽取记录；经营场所安全义务见 art18SafetyDuty。"
 
-@[legal_source] def art19p1Notice : LawSource.SourceText where
+private def art19p1Notice : LawSource.SourceText where
   provision := .fromFamily family .v2013 19 "1"
   quotation := "经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施。"
 
-@[legal_source] def art19p1RecallCost : LawSource.SourceText where
+private def art19p1RecallCost : LawSource.SourceText where
   provision := .fromFamily family .v2013 19 "1"
   quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。"
 
