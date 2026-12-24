@@ -74,4 +74,23 @@ theorem art37_1_term_range_iff (years : Nat) :
     occupationalBanTermModel.expected years = true ↔ 3 ≤ years ∧ years ≤ 5 := by
   simp [occupationalBanTermModel]
 
+
+@[legal_model, legal_non_action] inductive OccupationalBanNormClause where
+  | art37_1ProbationStart
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37_1Clause : LegalModel (List OccupationalBanNormClause) :=
+  occupationalBanStartModel.withExpected [.art37_1ProbationStart]
+    "第37条之一：职业禁止自刑罚执行完毕或者假释之日起算，缓刑考验期满字面未列起算点。"
+    "对照第37条之一原文投影；起算效果判断见 occupationalBanStartModel。"
+
+@[legal_model] def art37_1ClauseMapping : LegalModel.EnumerationMapping art37_1Clause :=
+  art37_1Clause.mapSingleExplicit "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。" [.art37_1ProbationStart]
+
+@[norm_projection] def art37_1Projection : LegalModel.EnumerationProjection art37_1Clause :=
+  { relation := .duty
+    actor := "人民法院"
+    decode := fun text =>
+      if text == "禁止其自刑罚执行完毕之日或者假释之日起从事相关职业" then some [.art37_1ProbationStart] else none }
+
 end CnLaw.Semantics.Criminal.Sentencing.OccupationalBan
