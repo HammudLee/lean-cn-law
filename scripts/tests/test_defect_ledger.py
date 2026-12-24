@@ -257,6 +257,33 @@ end Two
         )
         self.assertEqual(len(committed_doc["items"]), cs["total_deduplicated"])
 
+    def test_input_order_does_not_change_proof_attribution(self) -> None:
+        source = ROOT / "results/faults.json"
+        read = pathlib.Path.read_text
+        rows = json.loads(read(source, encoding="utf-8"))
+
+        def build(ordered_rows: list[dict]) -> dict:
+            def read_input(path: pathlib.Path, *args, **kwargs):
+                if path == source:
+                    return json.dumps(ordered_rows, ensure_ascii=False)
+                return read(path, *args, **kwargs)
+
+            with patch.object(pathlib.Path, "read_text", read_input):
+                return bdl.build_ledger(ROOT)
+
+        forward = build(rows)
+        backward = build(list(reversed(rows)))
+        self.assertEqual(forward, backward)
+        by_id = {e["primary_id"]: e for e in forward["items"]}
+        self.assertNotIn(
+            "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
+            by_id["abea91320860"]["lean_theorems"],
+        )
+        self.assertIn(
+            "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
+            by_id["54190c21107c"]["lean_theorems"],
+        )
+
     def test_strict_check_mode_and_topic_isolation_in_sandbox(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sandbox = pathlib.Path(tmp)

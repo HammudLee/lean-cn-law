@@ -11,17 +11,17 @@
     }
   },
   "summary": {
-    "total_deduplicated": 770,
+    "total_deduplicated": 771,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 754,
-    "candidate_with_lean_proof": 544,
+    "candidate_to_review_total": 755,
+    "candidate_with_lean_proof": 545,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 560,
+    "total_with_lean_proof": 561,
     "review_progress_pct": 2.08,
     "raw_channel_counts": {
       "core_deep_audit": 22,
@@ -33,13 +33,13 @@
       "ji_static_audit": 80
     },
     "raw_total_before_dedup": 849,
-    "deduplicated_merged_count": 79,
+    "deduplicated_merged_count": 78,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 78,
+      "deep_semantics_exposed": 82,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -50,7 +50,7 @@
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
     "deep_semantics_exposed_scanned": 86,
-    "deep_semantics_exposed_new_unique": 54
+    "deep_semantics_exposed_new_unique": 55
   },
   "by_department": [
     {
@@ -119,10 +119,10 @@
       "slug": "social",
       "issue_number": 446,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
-      "total": 39,
+      "total": 40,
       "confirmed": 3,
-      "candidate_to_review": 36,
-      "candidate_with_lean_proof": 27,
+      "candidate_to_review": 37,
+      "candidate_with_lean_proof": 28,
       "candidate_doctrinal_only": 9
     },
     {
@@ -718,12 +718,17 @@
         "CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence"
       ],
       "source_channels": [
-        "core_deep_audit"
+        "core_deep_audit",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "core_deep_audit",
           "id": "64564114a634"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "8a7dce270305"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC%E4%B8%80%E5%8D%83%E4%B8%80%E7%99%BE%E4%BA%8C%E5%8D%81%E4%B8%80%E6%9D%A1%E7%AC%AC%E4%BA%8C%E6%AC%BE%20%2864564114a634%29",
@@ -933,10 +938,10 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/Taxation/IncomeTax.lean"
     },
     {
-      "id": "core_deep_audit:abea91320860",
-      "primary_id": "abea91320860",
+      "id": "core_deep_audit:a2b8cfda4ff2",
+      "primary_id": "a2b8cfda4ff2",
       "review_bucket": "confirmed",
-      "taxonomy": "legislativeDefect",
+      "taxonomy": "constructiveLeave",
       "law": "劳动合同法",
       "articles": [
         10,
@@ -946,84 +951,6 @@
         20,
         47,
         70
-      ],
-      "citation_zh": "《劳动合同法》第四十七条第二款",
-      "department": "社会法",
-      "department_en": "Social Law",
-      "topic_class": "arithmetic_or_penalty_inversion",
-      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
-      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
-      "priority": "high",
-      "title_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖…",
-      "summary_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖式暴跌（20年工龄少拿24万元，2N少拿48万元）。",
-      "summary_en": "Simultaneous triggering of the 3x local average wage cap and the 12-year tenure cap causes a severe non-monotonicity cliff: earning 1 RMB above 3x average wage cuts severance for >12y tenure.",
-      "counterexample_zh": "设某市上年度职工月平均工资为5000元，三倍为15000元。劳动者在本单位工作20年，解除前12个月平均工资为15000元，不高于三倍，经济补偿为15000×20=300000元；若其平均工资为15001元，仅多1元即高于三倍，经济补偿变为15000×12=180000元。多赚1元，补偿反而少120000元。",
-      "skeptic_reason_zh": "核对原文，15000元不触发、15001元触发；工作20年时补偿由30万降至18万，差12万，算式成立；同法无兜底或取高规则，非曲解。",
-      "quote": "劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。",
-      "official_url": "",
-      "has_lean_proof": true,
-      "lean_file": "CnLaw/Semantics/Social/LaborContract/Basic.lean",
-      "lean_files": [
-        "CnLaw/Semantics/Social/LaborContract/Basic.lean"
-      ],
-      "lean_theorems": [
-        "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
-        "CnLaw.Semantics.LaborContract.notice_pay_base_divergence",
-        "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
-        "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
-        "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade_max",
-        "CnLaw.Semantics.LaborContract.severance_cliff_concrete_20y",
-        "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
-        "CnLaw.Semantics.LaborContract.severance_patched_monotone_wage"
-      ],
-      "source_channels": [
-        "core_deep_audit",
-        "national_semantic_300",
-        "deep_semantics_exposed"
-      ],
-      "source_ids": [
-        {
-          "channel": "core_deep_audit",
-          "id": "abea91320860"
-        },
-        {
-          "channel": "national_semantic_300",
-          "id": "6fc6e93306fe"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "143bc3f87cac"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "24a4f2aa3c11"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "8d7d77b4475c"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "a2d434171791"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "a71a9c670ab4"
-        }
-      ],
-      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E6%9D%A1%E7%AC%AC%E4%BA%8C%E6%AC%BE%20%28abea91320860%29",
-      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
-      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E6%9D%A1%E7%AC%AC%E4%BA%8C%E6%AC%BE%20%28abea91320860%29",
-      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/Basic.lean"
-    },
-    {
-      "id": "core_deep_audit:a2b8cfda4ff2",
-      "primary_id": "a2b8cfda4ff2",
-      "review_bucket": "confirmed",
-      "taxonomy": "constructiveLeave",
-      "law": "劳动合同法",
-      "articles": [
-        19
       ],
       "citation_zh": "《劳动合同法》第十九条第一款",
       "department": "社会法",
@@ -1045,15 +972,21 @@
         "CnLaw/Semantics/Social/LaborContract/Basic.lean"
       ],
       "lean_theorems": [
-        "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months"
+        "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
+        "CnLaw.Semantics.LaborContract.severance_cliff_concrete_20y"
       ],
       "source_channels": [
-        "core_deep_audit"
+        "core_deep_audit",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "core_deep_audit",
           "id": "a2b8cfda4ff2"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "24a4f2aa3c11"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E5%8D%81%E4%B9%9D%E6%9D%A1%E7%AC%AC%E4%B8%80%E6%AC%BE%20%28a2b8cfda4ff2%29",
@@ -1068,6 +1001,7 @@
       "taxonomy": "interpretiveGap",
       "law": "劳动合同法",
       "articles": [
+        15,
         20
       ],
       "citation_zh": "《劳动合同法》第二十条与《劳动合同法实施条例》第十五条",
@@ -1090,20 +1024,83 @@
         "CnLaw/Semantics/Social/LaborContract/Basic.lean"
       ],
       "lean_theorems": [
-        "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade"
+        "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
+        "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade_max"
       ],
       "source_channels": [
-        "core_deep_audit"
+        "core_deep_audit",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "core_deep_audit",
           "id": "bdf96e4f49b5"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "8d7d77b4475c"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E4%BA%8C%E5%8D%81%E6%9D%A1%E4%B8%8E%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B%E3%80%8B%E7%AC%AC%E5%8D%81%E4%BA%94%E6%9D%A1%20%28bdf96e4f49b5%29",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E4%BA%8C%E5%8D%81%E6%9D%A1%E4%B8%8E%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B%E3%80%8B%E7%AC%AC%E5%8D%81%E4%BA%94%E6%9D%A1%20%28bdf96e4f49b5%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/Basic.lean"
+    },
+    {
+      "id": "core_deep_audit:abea91320860",
+      "primary_id": "abea91320860",
+      "review_bucket": "confirmed",
+      "taxonomy": "legislativeDefect",
+      "law": "劳动合同法",
+      "articles": [
+        47
+      ],
+      "citation_zh": "《劳动合同法》第四十七条第二款",
+      "department": "社会法",
+      "department_en": "Social Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖…",
+      "summary_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖式暴跌（20年工龄少拿24万元，2N少拿48万元）。",
+      "summary_en": "Simultaneous triggering of the 3x local average wage cap and the 12-year tenure cap causes a severe non-monotonicity cliff: earning 1 RMB above 3x average wage cuts severance for >12y tenure.",
+      "counterexample_zh": "设某市上年度职工月平均工资为5000元，三倍为15000元。劳动者在本单位工作20年，解除前12个月平均工资为15000元，不高于三倍，经济补偿为15000×20=300000元；若其平均工资为15001元，仅多1元即高于三倍，经济补偿变为15000×12=180000元。多赚1元，补偿反而少120000元。",
+      "skeptic_reason_zh": "核对原文，15000元不触发、15001元触发；工作20年时补偿由30万降至18万，差12万，算式成立；同法无兜底或取高规则，非曲解。",
+      "quote": "劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Social/LaborContract/Basic.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Social/LaborContract/Basic.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.LaborContract.severance_cliff_concrete_20y",
+        "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
+        "CnLaw.Semantics.LaborContract.severance_patched_monotone_wage"
+      ],
+      "source_channels": [
+        "core_deep_audit",
+        "national_semantic_300",
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "core_deep_audit",
+          "id": "abea91320860"
+        },
+        {
+          "channel": "national_semantic_300",
+          "id": "6fc6e93306fe"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "143bc3f87cac"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E6%9D%A1%E7%AC%AC%E4%BA%8C%E6%AC%BE%20%28abea91320860%29",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E6%9D%A1%E7%AC%AC%E4%BA%8C%E6%AC%BE%20%28abea91320860%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/Basic.lean"
     },
     {
@@ -5884,13 +5881,11 @@
       ],
       "lean_theorems": [
         "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art1121_both_no_other_heirs_not_asymmetric",
-        "CnLaw.Semantics.Succession.art1121_literal_none_iff",
-        "CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence"
+        "CnLaw.Semantics.Succession.art1121_literal_none_iff"
       ],
       "source_channels": [
         "core_deep_audit",
-        "national_semantic_300",
-        "deep_semantics_exposed"
+        "national_semantic_300"
       ],
       "source_ids": [
         {
@@ -5900,10 +5895,6 @@
         {
           "channel": "national_semantic_300",
           "id": "23513c342968"
-        },
-        {
-          "channel": "deep_semantics_exposed",
-          "id": "8a7dce270305"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
@@ -17714,6 +17705,57 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
     },
     {
+      "id": "deep_semantics_exposed:a71a9c670ab4",
+      "primary_id": "a71a9c670ab4",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "劳动合同法",
+      "articles": [
+        10,
+        14,
+        15,
+        19,
+        20,
+        47,
+        70
+      ],
+      "citation_zh": "《劳动合同法》第10条、第14条、第15条、第19条、第20条、第47条、第70条",
+      "department": "社会法",
+      "department_en": "Social Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《劳动合同法》第10条、第14条、第15条、第19条、第20条、第47条、第70条存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《劳动合同法》第10条、第14条、第15条、第19条、第20条、第47条、第70条存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Social/LaborContract/Basic.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Social/LaborContract/Basic.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.LaborContract.notice_pay_base_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a71a9c670ab4"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E3%80%8B%E7%AC%AC10%E6%9D%A1%E3%80%81%E7%AC%AC14%E6%9D%A1%E3%80%81%E7%AC%AC15%E6%9D%A1%E3%80%81%E7%AC%AC19%E6%9D%A1%E3%80%81%E7%AC%AC20%E6%9D%A1%E3%80%81%E7%AC%AC47%E6%9D%A1%E3%80%81%E7%AC%AC70%E6%9D%A1%20%28a71a9c670ab4%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/Basic.lean"
+    },
+    {
       "id": "core_deep_audit:54190c21107c",
       "primary_id": "54190c21107c",
       "review_bucket": "candidate_to_review",
@@ -17745,12 +17787,17 @@
         "CnLaw.Semantics.LaborContract.art14_interpretation_divergence"
       ],
       "source_channels": [
-        "core_deep_audit"
+        "core_deep_audit",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "core_deep_audit",
           "id": "54190c21107c"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a2d434171791"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
