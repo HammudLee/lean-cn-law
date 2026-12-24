@@ -1,5 +1,7 @@
-# 刑法第333条强迫卖血致轻伤的字面量刑倒挂
+# 强迫卖血致轻伤时的有期徒刑比较
 
-[English](../../en/topics/criminal/forced-blood-injury-inversion.md) · [Lean 模型](../../../CnLaw/Semantics/Criminal/ForcedBloodInjury.lean) · [映射分片](../../mapping/criminal/forced-blood-injury-inversion.md)
+[English](../../en/topics/criminal/forced-blood-injury-inversion.md) · [Lean 模型](../../../CnLaw/Semantics/Criminal/ForcedBloodInjury.lean) · [核验依据](../../mapping/criminal/forced-blood-injury-inversion.md)
 
-《刑法》第333条第1款规定强迫卖血未致伤处五年以上十年以下有期徒刑；第2款规定造成伤害的依照第234条定罪处罚。若造成轻伤，第234条第1款最高三年以下有期徒刑，字面出现“致伤反而更轻”的倒挂。本专题仅固定字面法定刑区间并证明倒挂，不预设限制转致或从一重处断的解释结论。
+《刑法》第333条第一款后段规定，以暴力、威胁方法强迫他人卖血，处五年以上十年以下有期徒刑，并处罚金。第二款将造成伤害的情形转致第234条。若致轻伤时直接适用第234条第一款，有期徒刑最高三年，比未致伤时的最低刑低两年。
+
+这一比较以直接转致为前提，只比较有期徒刑的两个端点。第234条第一款另列拘役、管制。本专题不折算刑种，不处理重伤、死亡，也不预断法院应如何解释转致条款。

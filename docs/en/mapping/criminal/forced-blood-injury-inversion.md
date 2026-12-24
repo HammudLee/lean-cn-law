@@ -1,12 +1,13 @@
-# Criminal Law Article 333(2) × Article 234: Literal Sentencing Inversion for Forced Blood Sale Causing Minor Injury
+# Criminal Law Articles 333 and 234 — Fixed-term imprisonment for forced blood sale resulting in minor injury
 
-Module `CnLaw.Semantics.Criminal.ForcedBloodInjury`; namespace `CnLaw.Semantics.Criminal.ForcedBloodInjury`.
+The module and namespace are `CnLaw.Semantics.Criminal.ForcedBloodInjury`.
 
-This topic compares the literal sentencing ranges under Articles 333(1), 333(2) and 234(1) of the Criminal Law (`cn_08_001`): forced blood sale without injury carries five to ten years (60–120 months); causing minor injury is literally redirected by Article 333(2) to Article 234(1), with a maximum of three years (0–36 months).
+Article 333(1) distinguishes illegally organizing blood sales from forcing another person to sell blood. Both carry a fine. The [regression test](../../../../scripts/tests/test_forced_blood_injury_projection.py) checks the full paragraph, actor, both conditions, conduct and penalties, and the quotation from Article 333(2) and all sentencing options in Article 234(1).
 
 | Check | Main theorems |
 | --- | --- |
-| Literal sentencing ranges by outcome | `art333_exact` |
-| Minor-injury ceiling is below the no-injury floor, an inversion of at least 24 months | `art333_minor_injury_ceiling_below_no_injury_floor` |
+| The minimum prison term without injury is 60 months. Assuming referral to Article 234(1) for minor injury, the maximum prison term is 36 months. | `art333_exact` |
+| The latter ceiling falls 24 months below the former floor. | `art333_minor_injury_ceiling_below_no_injury_floor` |
+| Referral positions, separate blood-sale offences and the basic injury penalty | `forcedSale_referral_positions`, `forcedSale_decoding` |
 
-The model proves only the literal sentencing inversion. It does not decide whether interpretation should limit the redirection or apply the heavier offence, and does not replace legal review.
+Only the forced-sale limb enters the comparison. Criminal detention and public surveillance are separate options under Article 234(1). The model does not convert these sanctions, address serious injury or death, or decide whether to restrict the referral or apply the heavier offence.
