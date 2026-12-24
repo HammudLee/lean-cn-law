@@ -369,24 +369,32 @@ exit "$STATUS"
     def test_regression_workers_skip_symlinked_sources_and_artifacts(self):
         from scripts.verification import run_ci_workers as ci
 
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            seed = root / "seed"
-            seed.mkdir()
-            record = "CnLawNational/S/CivilCommercial/S001/Part001"
-            source = seed / (record + ".lean")
-            source.parent.mkdir(parents=True)
-            real_source = root / "real.lean"
-            real_source.write_text("-- source\n")
-            source.symlink_to(real_source)
-            cache = Path(".lake/build/lib/lean")
-            olean = cache / (record + ".olean")
-            real_olean = root / "real.olean"
-            real_olean.write_bytes(b"real")
-            (root / olean).parent.mkdir(parents=True)
-            (root / olean).symlink_to(real_olean)
-            ci.seed_lake(root, seed)
-            self.assertFalse((seed / olean).exists())
+        # Exercise the same default seed pattern each time, changing just one input.
+        for case in ("regular", "source", "artifact"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                seed = root / "seed"
+                source = seed / "CnLawNormVerify/Example.lean"
+                source.parent.mkdir(parents=True)
+                source.write_text("-- source\n")
+                olean = Path(".lake/build/lib/lean/CnLawNormVerify/Example.olean")
+                artifact = root / olean
+                artifact.parent.mkdir(parents=True)
+                artifact.write_bytes(b"compiled")
+
+                if case != "regular":
+                    link = source if case == "source" else artifact
+                    target = link.rename(root / link.name)
+                    link.symlink_to(target)
+                    self.assertTrue(link.is_file())  # A valid link, not a missing input.
+
+                ci.seed_lake(root, seed)
+                copied = seed / olean
+                if case == "regular":
+                    self.assertEqual(copied.read_bytes(), b"compiled")
+                    self.assertFalse(copied.is_symlink())
+                else:
+                    self.assertFalse(os.path.lexists(copied))
 
     def test_full_core_runs_topic_checks_and_department_builds(self):
         steps = (ROOT / ".github/workflows/ci.yml").read_text().split("      - name:")
