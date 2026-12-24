@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Basic
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
