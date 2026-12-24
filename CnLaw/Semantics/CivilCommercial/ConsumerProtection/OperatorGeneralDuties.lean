@@ -1,6 +1,7 @@
 import CnLaw.Kernel.Edition
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Editions
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies
 
 /-!
@@ -25,7 +26,7 @@ namespace CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuti
 
 open CnLaw CnLaw.Organization
 
-open CnLaw.Semantics.ConsumerProtection.QualityRemedies
+open CnLaw.Semantics.ConsumerProtection.Editions (family)
 
 @[legal_source] def art16p1 : LawSource.SourceText where
   provision := .fromFamily family .v2013 16 "1"
