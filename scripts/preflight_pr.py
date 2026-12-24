@@ -484,6 +484,81 @@ def check_mutations(root: Path, modules: list[str], max_mutants: int, jobs: int,
     return CheckResult("semantic_mutation", "PASS", f"All sampled mutants killed across {len(modules)} module(s)")
 
 
+_PR_BODY_ZH_FILE_COUNT_RES = (
+    re.compile(r"(?:共|共计|合计|总计)\s*(?:变更|修改|改动|新增)?\s*(\d+)\s*个文件"),
+    re.compile(r"(?:变更|修改|改动)\s*(\d+)\s*个文件"),
+)
+_PR_BODY_EN_FILE_COUNT_RES = (
+    re.compile(r"\b(?:changes?|changed|modified|total(?:\s+of)?)\s+(\d+)\s+files?\b", re.I),
+    re.compile(r"\b(\d+)\s+files?\s+(?:changed|modified)\b", re.I),
+)
+
+
+def parse_pr_body_total_file_claims(body: str) -> list[tuple[int, str]]:
+    """Extract explicit total changed-file claims from a PR description."""
+    claims: list[tuple[int, str]] = []
+    seen: set[tuple[int, str]] = set()
+    in_fence = False
+    for raw_line in body.splitlines():
+        line = raw_line.strip()
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for pattern in (*_PR_BODY_ZH_FILE_COUNT_RES, *_PR_BODY_EN_FILE_COUNT_RES):
+            for match in pattern.finditer(line):
+                count = int(match.group(1))
+                phrase = match.group(0).strip()
+                key = (count, phrase)
+                if key not in seen:
+                    seen.add(key)
+                    claims.append(key)
+    return claims
+
+
+def _changed_file_count_for_preflight(root: Path, base_sha: str) -> int:
+    output = subprocess.check_output(
+        ["git", "diff", "--name-only", "-z", f"{base_sha}..HEAD"],
+        cwd=root,
+    )
+    return len([item for item in output.split(b"\0") if item])
+
+
+def check_pr_body_file_count(root: Path, base_sha: str, pr_body_file: Path) -> CheckResult:
+    """Fail when the PR body's total changed-file count disagrees with base..HEAD."""
+    try:
+        body = pr_body_file.read_text(encoding="utf-8")
+    except OSError as exc:
+        return CheckResult("pr_body_file_count", "FAIL", f"Cannot read PR body: {exc}")
+    claims = parse_pr_body_total_file_claims(body)
+    if not claims:
+        return CheckResult(
+            "pr_body_file_count", "PASS", "No total changed-file count claim found in PR body"
+        )
+    try:
+        actual = _changed_file_count_for_preflight(root, base_sha)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return CheckResult("pr_body_file_count", "FAIL", f"Cannot count base..HEAD changed files: {exc}")
+    mismatches = [
+        f"PR body claims `{phrase}` ({count} files) but base..HEAD has {actual} changed file(s)"
+        for count, phrase in claims
+        if count != actual
+    ]
+    if mismatches:
+        return CheckResult(
+            "pr_body_file_count",
+            "FAIL",
+            f"PR body file-count claim mismatch (actual={actual})",
+            mismatches,
+        )
+    return CheckResult(
+        "pr_body_file_count",
+        "PASS",
+        f"PR body total changed-file claim matches base..HEAD ({actual})",
+    )
+
+
 def check_semantic_evidence(root: Path, base_sha: str, path: Path) -> CheckResult:
     """Optional offline replay. Never load a provider from a contributor's evidence."""
     import semantic_crosscheck as cross
@@ -636,6 +711,7 @@ def run_preflight(
             root,
         )
         rc_hr = rc_hr or rc_draft
+        results.append(check_pr_body_file_count(root, base_sha, pr_body_file))
     results.append(
         CheckResult(
             "readability",

@@ -296,6 +296,31 @@ class PreflightOrchestrationTests(unittest.TestCase):
             self.assertTrue(any("scripts.tests.test_human_readability" in c for c in joined_cmds))
             self.assertTrue(any("semantic_mutation_check.py --file CnLaw/Semantics/Social/Demo/Rule.lean" in c for c in joined_cmds))
 
+    def test_pr_body_file_count_claim_matches_or_fails_against_head_diff(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body = root / "body.md"
+            body.write_text("本次共变更 7 个文件，新增 6 个文件。\n", encoding="utf-8")
+            with patch.object(preflight_pr, "_changed_file_count_for_preflight", return_value=7):
+                ok = preflight_pr.check_pr_body_file_count(root, "a" * 40, body)
+            self.assertEqual(ok.status, "PASS", ok)
+            with patch.object(preflight_pr, "_changed_file_count_for_preflight", return_value=6):
+                bad = preflight_pr.check_pr_body_file_count(root, "a" * 40, body)
+            self.assertEqual(bad.status, "FAIL")
+            self.assertIn("7 files", bad.items[0])
+            self.assertIn("has 6 changed file(s)", bad.items[0])
+
+    def test_pr_body_file_count_ignores_unrelated_numbers_and_code_fences(self) -> None:
+        self.assertEqual(preflight_pr.parse_pr_body_total_file_claims("覆盖 4 条法条，新增 6 个文件。"), [])
+        self.assertEqual(
+            preflight_pr.parse_pr_body_total_file_claims("```\n共变更 99 个文件\n```\n"),
+            [],
+        )
+        self.assertEqual(
+            preflight_pr.parse_pr_body_total_file_claims("changed 3 files; total of 4 files\n"),
+            [(3, "changed 3 files"), (4, "total of 4 files")],
+        )
+
     def test_collect_local_evolution_cues_detects_only_expired_manifests(self) -> None:
         import datetime as dt
 
