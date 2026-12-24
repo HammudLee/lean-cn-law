@@ -934,7 +934,7 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
         if qm:
             hdr_quote = qm.group(1).strip()
 
-        grouped: dict[str, dict[str, Any]] = {}
+        grouped: dict[tuple[str, str], dict[str, Any]] = {}
         for full_name, short_name, doc, section_doc in _extract_theorem_blocks(source):
             if _SEM_SAFE_NAME_RE.search(short_name):
                 continue
@@ -960,8 +960,13 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
             if not law_for_thm:
                 law_for_thm = path.stem
 
+            # A broad header can cover unrelated theorems with the same topic.
+            # Resolve them individually instead of letting a single match claim the group.
+            discriminator = full_name if arts and not explicit else ""
+            if discriminator:
+                arts = []
             grp = grouped.setdefault(
-                gkey,
+                (gkey, discriminator),
                 {
                     "law": law_for_thm,
                     "department": dept,
@@ -983,8 +988,12 @@ def scan_deep_semantics_conflicts(root: Path = ROOT) -> list[dict[str, Any]]:
                 if cleaned_doc and cleaned_doc not in grp["docs"]:
                     grp["docs"].append(cleaned_doc)
 
-        for gkey in sorted(grouped):
-            grp = grouped[gkey]
+        # Keep existing source IDs for unambiguous groups, including singleton
+        # findings referenced by past review records.
+        group_counts = Counter(key for key, _ in grouped)
+        for (gkey, discriminator), grp in sorted(grouped.items()):
+            if discriminator and group_counts[gkey] > 1:
+                gkey = f"{gkey}|{discriminator}"
             arts_sorted = sorted(grp["articles"])
             law = grp["law"]
             art_label = _format_articles_zh(arts_sorted)
@@ -1158,9 +1167,11 @@ def _merge_into(target: dict[str, Any], inc: dict[str, Any]) -> None:
     if sid_rec not in target["source_ids"]:
         target["source_ids"].append(sid_rec)
 
-    # Merge articles
-    merged_arts = sorted(set(target["articles"]) | set(inc["articles"]))
-    target["articles"] = merged_arts
+    # A matching proof does not confirm every article in its documentation.
+    # In particular, a comparison may also cite a different statute or regulation.
+    automatic = ch == "deep_semantics_exposed" and "shard" not in inc
+    if not automatic or (inc.get("_articles_explicit", True) and target["review_bucket"] != "confirmed"):
+        target["articles"] = sorted(set(target["articles"]) | set(inc["articles"]))
 
     # Merge Lean proofs (never lose an existing proof; prefer deeper lean_file as primary)
     if inc.get("has_lean_proof"):

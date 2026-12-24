@@ -275,14 +275,21 @@ end Two
         backward = build(list(reversed(rows)))
         self.assertEqual(forward, backward)
         by_id = {e["primary_id"]: e for e in forward["items"]}
-        self.assertNotIn(
-            "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
+        labor = "CnLaw.Semantics.LaborContract."
+        self.assertEqual(by_id["54190c21107c"]["lean_theorems"], [labor + "art14_interpretation_divergence"])
+        self.assertEqual(by_id["a2b8cfda4ff2"]["lean_theorems"], [labor + "probation_cliff_at_36_months"])
+        self.assertEqual(
             by_id["abea91320860"]["lean_theorems"],
+            [labor + name for name in (
+                "severance_cliff_concrete_20y", "severance_non_monotone_cliff",
+                "severance_patched_monotone_wage",
+            )],
         )
-        self.assertIn(
-            "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
-            by_id["54190c21107c"]["lean_theorems"],
-        )
+        # The header alone cannot promote a notice-pay comparison to an article finding.
+        notice = next(e for e in forward["items"] if labor + "notice_pay_base_divergence" in e["lean_theorems"])
+        self.assertEqual(notice["review_bucket"], "candidate_to_review")
+        self.assertEqual(notice["articles"], [])
+        self.assertEqual(notice["lean_theorems"], [labor + "notice_pay_base_divergence"])
 
     def test_strict_check_mode_and_topic_isolation_in_sandbox(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
