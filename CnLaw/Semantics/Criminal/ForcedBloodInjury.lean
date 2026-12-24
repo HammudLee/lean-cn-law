@@ -62,4 +62,23 @@ theorem art333_minor_injury_ceiling_below_no_injury_floor :
       (literalMonthsRange.expected .noInjury).1 := by
   decide
 
+
+@[legal_model, legal_non_action] inductive ForcedBloodNormClause where
+  | art333p1ForcedBlood
+  deriving DecidableEq, Repr
+
+@[legal_model] def art333p1Clause : LegalModel (List ForcedBloodNormClause) :=
+  literalMonthsRange.withExpected [.art333p1ForcedBlood]
+    "第333条第1款：以暴力威胁强迫他人出卖血液的法定刑为五年以上十年以下。"
+    "对照第333条第1款原文投影；区间比较见 literalMonthsRange。"
+
+@[legal_model] def art333p1ClauseMapping : LegalModel.EnumerationMapping art333p1Clause :=
+  art333p1Clause.mapSingleExplicit "以暴力、威胁方法强迫他人出卖血液的，处五年以上十年以下有期徒刑，并处罚金。" [.art333p1ForcedBlood]
+
+@[norm_projection] def art333p1Projection : LegalModel.EnumerationProjection art333p1Clause :=
+  { relation := .penalty
+    actor := "强迫他人出卖血液者"
+    decode := fun text =>
+      if text == "以暴力、威胁方法强迫他人出卖血液的，处五年以上十年以下有期徒刑，并处罚金" then some [.art333p1ForcedBlood] else none }
+
 end CnLaw.Semantics.Criminal.ForcedBloodInjury
