@@ -366,6 +366,28 @@ exit "$STATUS"
             with patch.object(ci.subprocess, "check_output", side_effect=OSError("query unavailable")):
                 self.assertFalse(ci.lake_inputs(root, ci.FAST_TARGETS))
 
+    def test_regression_workers_skip_symlinked_sources_and_artifacts(self):
+        from scripts.verification import run_ci_workers as ci
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seed = root / "seed"
+            seed.mkdir()
+            record = "CnLawNational/S/CivilCommercial/S001/Part001"
+            source = seed / (record + ".lean")
+            source.parent.mkdir(parents=True)
+            real_source = root / "real.lean"
+            real_source.write_text("-- source\n")
+            source.symlink_to(real_source)
+            cache = Path(".lake/build/lib/lean")
+            olean = cache / (record + ".olean")
+            real_olean = root / "real.olean"
+            real_olean.write_bytes(b"real")
+            (root / olean).parent.mkdir(parents=True)
+            (root / olean).symlink_to(real_olean)
+            ci.seed_lake(root, seed)
+            self.assertFalse((seed / olean).exists())
+
     def test_full_core_runs_topic_checks_and_department_builds(self):
         steps = (ROOT / ".github/workflows/ci.yml").read_text().split("      - name:")
         for group, stages in (("site", ["topic --ci", "checks --ci"]), ("departments", ["departments"])):
