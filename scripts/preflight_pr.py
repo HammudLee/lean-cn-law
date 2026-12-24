@@ -62,10 +62,7 @@ _FACT_THREE_VALUED_PROOF_RE = re.compile(
     r"|eq_iff_established_and_negated|eq_undetermined_iff"
 )
 _LEGAL_MODEL_RE = re.compile(r"@\[[^\]]*\blegal_model\b[^\]]*\]")
-_LEGAL_SOURCE_RE = re.compile(r"@\[[^\]]*\blegal_source\b[^\]]*\]")
-_TOP_LEVEL_THEOREM_RE = re.compile(
-    r"(?m)^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*theorem\s"
-)
+_LEGAL_SOURCE_RE = re.compile(r"@\[(?:[^\]]*?,)?\s*legal_source\s*(?:,|\])")
 _LEGAL_AUX_RE = re.compile(r"@\[[^\]]*\blegal_auxiliary\b[^\]]*\]")
 _YUAN_PARAM_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*(?:Yuan|yuan)\b")
 
@@ -301,12 +298,16 @@ def scan_static_pitfalls(root: Path, all_paths: list[str]) -> CheckResult:
                 "(do not use `@[legal_auxiliary]` to bypass LegalModel source binding)."
             )
 
-        # B2. Files carrying @[legal_source] must also contain at least one top-level theorem.
-        if _LEGAL_SOURCE_RE.search(text) and not _TOP_LEVEL_THEOREM_RE.search(text):
-            errors.append(
-                f"{rel}: contains `@[legal_source]` but no top-level theorem; add a top-level theorem "
-                "binding the source to a checkable claim (or move pure source data to a generated module)."
-            )
+        # B2 checks declaration presence only. Source binding is verified separately.
+        if "legal_source" in text:
+            masked = mutation.mask_lean_source(text, referent_docs={})
+            if _LEGAL_SOURCE_RE.search(masked) and not any(
+                decl.kind == "theorem" for decl in mutation.parse_declarations(text, masked)
+            ):
+                errors.append(
+                    f"{rel}: contains `@[legal_source]` but no top-level theorem. "
+                    "Add a theorem or move pure source data to a generated module."
+                )
 
         # C. Detect integer-Yuan arithmetic instead of integer-Fen.
         if _YUAN_PARAM_RE.search(text) and "Fen" not in text and "fen" not in text:

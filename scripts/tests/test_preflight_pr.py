@@ -166,6 +166,33 @@ class StaticPitfallScannerTests(unittest.TestCase):
             res = preflight_pr.scan_static_pitfalls(root, [rel])
             self.assertNotEqual(res.status, "FAIL", res.items)
 
+    def test_legal_source_ignores_inactive_declarations(self) -> None:
+        source = "@[legal_source] def src := 1\n"
+        proof = "theorem ok : True := True.intro\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "CnLaw/Semantics/Social/Demo.lean"
+            lean = root / rel
+            lean.parent.mkdir(parents=True)
+            for code, expected in [
+                (source + "/- TODO:\n" + proof + "-/\n", "FAIL"),
+                (source + "/- outer /- nested -/\n" + proof + "-/\n", "FAIL"),
+                (source + 'def s := r#"\n' + proof + '"#\n', "FAIL"),
+                (source + "-- " + proof, "FAIL"),
+                (source + 'def s := "note\n' + proof + '"\n', "FAIL"),
+                (source + "def theoremLike := 2\n", "FAIL"),
+                ("/- outer /- nested -/\n" + source + "-/\n", "PASS"),
+                ("-- " + source, "PASS"),
+                ('def s := "@[legal_source] def fake := 1"\n', "PASS"),
+                ("@[legal_source, inline]\ndef src := 1\n", "FAIL"),
+                ("@[inline] @[legal_source]\ndef src := 1\n@[simp] private " + proof, "PASS"),
+                (source + "/- example -/ " + proof, "PASS"),
+            ]:
+                with self.subTest(code=code):
+                    lean.write_text(code, encoding="utf-8", newline="\n")
+                    result = preflight_pr.scan_static_pitfalls(root, [rel])
+                    self.assertEqual(result.status, expected, result.items)
+
     def test_legal_auxiliary_bypass_fails_static_scan(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
