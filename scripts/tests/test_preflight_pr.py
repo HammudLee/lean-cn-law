@@ -142,6 +142,30 @@ class StaticPitfallScannerTests(unittest.TestCase):
             )
             self.assertEqual(res.status, "PASS", res.items)
 
+    def test_legal_source_requires_top_level_theorem(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lean = root / "CnLaw/Semantics/Social/Demo/SourceOnly.lean"
+            lean.parent.mkdir(parents=True, exist_ok=True)
+            rel = "CnLaw/Semantics/Social/Demo/SourceOnly.lean"
+            lean.write_text(
+                '@[legal_source] def demoSource : LawSource.SourceText := by sorry\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            res = preflight_pr.scan_static_pitfalls(root, [rel])
+            self.assertEqual(res.status, "FAIL")
+            self.assertTrue(any("@[legal_source]" in item for item in res.items))
+
+            lean.write_text(
+                '@[legal_source] def demoSource : LawSource.SourceText := by sorry\n'
+                'theorem demo_check : True := True.intro\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            res = preflight_pr.scan_static_pitfalls(root, [rel])
+            self.assertNotEqual(res.status, "FAIL", res.items)
+
     def test_legal_auxiliary_bypass_fails_static_scan(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
