@@ -326,6 +326,14 @@ class PreflightOrchestrationTests(unittest.TestCase):
                 ("~~~text\n" + wrong + "\n~~~", "PASS"),
                 ("````json\n" + wrong + "\n```\n" + wrong + "\n````", "PASS"),
                 ("<!--\n" + wrong + "\n    -->", "PASS"),
+                ("<pre>\n" + wrong + "\n</pre>", "PASS"),
+                ("<CODE class=\"json\">\n" + wrong + "\n</CODE>", "PASS"),
+                ("> 示例\n" + wrong, "PASS"),
+                ("> 示例\n\n" + wrong, "FAIL"),
+                ("```git diff```\n\n" + wrong, "FAIL"),
+                ("注释形如 `<!--`\n\n" + wrong, "FAIL"),
+                ("- ```text\n  example\n  ```\n\n" + wrong, "FAIL"),
+                ("1. ~~~text\n  " + wrong + "\n  ~~~", "PASS"),
                 ("<!-- example -->\n" + wrong, "FAIL"),
             ):
                 with self.subTest(text=text):
@@ -381,6 +389,18 @@ class PreflightOrchestrationTests(unittest.TestCase):
                     rc, results = preflight_pr.run_preflight(root, base, fast=True, pr_body_file=body)
                     self.assertEqual(rc, code, results)
                     self.assertIn(("pr_body_file_count", status), [(r.name, r.status) for r in results])
+
+                # Run outside the fixture: both checks must still read the same draft.
+                with patch.object(preflight_pr, "_run_subprocess", return_value=(0, "")) as run:
+                    rc, results = preflight_pr.run_preflight(
+                        root, base, fast=True, pr_body_file=Path("body.md")
+                    )
+                    result = next(r for r in results if r.name == "pr_body_file_count")
+                    self.assertEqual(rc, 1)
+                    self.assertIn("contradicts", result.detail)
+                    drafts = [args.args[0][-1] for args in run.call_args_list
+                              if "--check-draft" in args.args[0]]
+                    self.assertEqual(drafts, [str(body)])
 
     def test_receipt_does_not_guess_an_ambiguous_merge_base(self):
         with tempfile.TemporaryDirectory() as tmp:

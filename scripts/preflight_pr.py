@@ -499,29 +499,54 @@ _RECEIPT_VERSION = "merge-base-files-v1"
 
 
 def _visible_pr_lines(body: str):
-    """Only plain, unquoted lines can contain a top-level declaration."""
+    """Limit declarations to plain lines outside Markdown examples."""
     fence = ""
-    comment = False
+    html_end = ""
+    quoted = False
     for raw in body.splitlines():
         line = raw.lstrip()
-        if comment:
-            comment = raw.rfind("<!--") > raw.rfind("-->") or "-->" not in raw
-            continue
-        if raw.expandtabs(4).startswith("    ") or line.startswith(">"):
+        if html_end:
+            if html_end in raw.lower():
+                html_end = ""
             continue
         if fence:
             marker = line.rstrip()
             if marker.startswith(fence) and not marker.strip(fence[0]):
                 fence = ""
             continue
-        opening = re.match(r"`{3,}|~{3,}", line)
-        if opening:
-            fence = opening.group()
+        if not line:
+            quoted = False
             continue
-        if "<!--" in raw:
-            comment = raw.rfind("<!--") > raw.rfind("-->")
+        if line.startswith(">"):
+            quoted = True
             continue
-        yield raw
+        if raw.expandtabs(4).startswith("    "):
+            continue
+
+        # A list item can open a fence. An inline code span cannot.
+        item = re.sub(r"^(?:[-+*]|[0-9]{1,9}[.)])[ \t]+", "", line)
+        opening = re.match(r"(`{3,}|~{3,})(.*)", item)
+        if opening and not (opening[1][0] == "`" and "`" in opening[2]):
+            quoted = False
+            fence = opening[1]
+            continue
+        masked = re.sub(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", " ", item)
+        tag = re.match(r"<(pre|code)(?=[\s>])", masked, re.I)
+        if tag:
+            quoted = False
+            end = f"</{tag[1].lower()}>"
+            if end not in masked.lower():
+                html_end = end
+            continue
+        if "<!--" in masked:
+            quoted = False
+            if masked.rfind("<!--") > masked.rfind("-->"):
+                html_end = "-->"
+            continue
+        if item != line or re.match(r"#{1,6}(?:\s|$)", line):
+            quoted = False
+        if not quoted:  # A following unmarked line can continue a quote.
+            yield raw
 
 
 def parse_pr_body_total_file_claims(body: str) -> list[tuple[int, str]]:
@@ -750,6 +775,7 @@ def run_preflight(
     # 6. Human readability & optional PR draft cold-reader linter
     rc_hr, _ = _run_subprocess([py, "-m", "unittest", "scripts.tests.test_human_readability"], root)
     if pr_body_file is not None:
+        pr_body_file = root / pr_body_file
         rc_draft, _ = _run_subprocess(
             [py, "-m", "scripts.tests.test_human_readability", "--check-draft", str(pr_body_file)],
             root,
