@@ -2911,6 +2911,26 @@
       "bytes": 5776,
       "lines": 55,
       "document_number": "国家互联网信息办公室令第16号"
+    },
+    {
+      "id": "securities_futures_investment_consultation_measures",
+      "department": "CivilCommercial",
+      "local_file": "corpus/securities_futures_investment_consultation_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "行政法规/证券、期货投资咨询管理暂行办法",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=500",
+      "title_zh": "证券、期货投资咨询管理暂行办法",
+      "title_en": "Interim Measures for the Administration of Securities and Futures Investment Consulting",
+      "norm_level": "adminRegulation",
+      "enacted_date": "1997-12-25",
+      "amended_date": "1997-12-25",
+      "effective_date": "1998-04-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "6b486aacb1b909eef090bd713f010a4fd72e752ca64061fe2e98e5b94c491b16",
+      "bytes": 15230,
+      "lines": 214,
+      "document_number": "证委发〔1997〕96号"
     }
   ],
   "historical_editions": [
