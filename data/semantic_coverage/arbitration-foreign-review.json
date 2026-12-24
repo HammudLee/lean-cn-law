@@ -39,6 +39,12 @@
     "law_id": "cn_09_004",
     "article": "81",
     "module": "CnLaw.Semantics.Procedural.Arbitration.ForeignReview",
+    "theorem": "CnLaw.Semantics.Arbitration.ForeignReview.seatAgreementAndEffect_status"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.ForeignReview",
     "theorem": "CnLaw.Semantics.Arbitration.ForeignReview.tribunal_last"
   },
   {

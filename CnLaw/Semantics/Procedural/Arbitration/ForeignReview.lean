@@ -465,6 +465,20 @@ theorem art27p2ContentsMapping_decode_pinned :
     (fun seatAgreed otherApplicableLaw => (seatAgreed, seatAgreed.and otherApplicableLaw.not))
     (externalFacts := ["是否书面约定仲裁地、是否对仲裁程序适用法另有约定。"])
 
+/-- 第81条第1款。第一项保留书面约定仲裁地的事实状态。
+第二项仅核对书面约定仲裁地且未另约程序适用法这一条件。 -/
+theorem seatAgreementAndEffect_status (seatAgreed otherApplicableLaw : FactStatus) :
+    seatAgreementAndEffect.expected seatAgreed otherApplicableLaw =
+      (seatAgreed, match seatAgreed, otherApplicableLaw with
+          | .negated, _ | _, .established => .negated
+          | .established, .negated => .established
+          | _, _ => .undetermined) := by
+  cases seatAgreed <;> cases otherApplicableLaw <;> rfl
+
+example :
+    seatAgreementAndEffect.reading.source.provision.article.base = 81 ∧
+    seatAgreementAndEffect.reading.source.provision.paragraph = "1" := by decide
+
 /-- 第 82 条第 2 款：当事人申请保全或行为责令时，仲裁庭应当依法提交人民法院，人民法院应当依法及时处理。 -/
 @[legal_model] def interimMeasuresSubmission : LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
   LegalModel.literal
