@@ -1,5 +1,7 @@
 # 《网络数据安全管理条例》第十八至二十条：自动化访问、生成式人工智能与投诉举报
 
+模块 `CnLaw.Semantics.Economic.NetworkData.SecurityDuties`，命名空间 `CnLaw.Semantics.NetworkData.SecurityDuties`。
+
 本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第十八至二十条，核验三项合规义务。模型位于 `CnLaw.Semantics.NetworkData.SecurityDuties`。
 
 | 条文 | 合规判断 | 主要定理 |

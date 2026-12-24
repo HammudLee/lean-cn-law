@@ -1,5 +1,7 @@
 # Network Data Security Regulation Articles 18–20: Automated Access, Generative AI and Complaint Channels
 
+Module `CnLaw.Semantics.Economic.NetworkData.SecurityDuties`; namespace `CnLaw.Semantics.NetworkData.SecurityDuties`.
+
 This topic verifies Articles 18–20 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`). The Lean model is `CnLaw.Semantics.NetworkData.SecurityDuties`.
 
 | Article | Compliance rule | Main theorems |

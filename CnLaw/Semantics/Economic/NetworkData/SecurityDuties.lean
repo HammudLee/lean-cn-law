@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Basic
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -140,5 +141,61 @@ theorem art20_edges :
     art20Compliance.expected ⟨.established, .established, .negated, .established⟩ = .negated ∧
     art20Compliance.expected ⟨.undetermined, .established, .established, .established⟩ = .undetermined := by
   decide
+
+
+/-- 第18至20条 NormVerify 文本对照标记。 -/
+@[legal_model, legal_non_action] inductive NetworkSecurityClause where
+  | art18Rule
+  | art19Rule
+  | art20Rule
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18Clause : LegalModel (List NetworkSecurityClause) :=
+  art18Compliance.withExpected [.art18Rule]
+    "第18条：自动化工具访问网络数据应评估影响、不得非法侵入、不得干扰网络服务。"
+    "对照第18条原文投影；实体三值判断见 art18Compliance。"
+
+@[legal_model] def art19Clause : LegalModel (List NetworkSecurityClause) :=
+  art19Compliance.withExpected [.art19Rule]
+    "第19条：生成式人工智能服务提供者应加强训练数据安全管理并采取有效措施。"
+    "对照第19条原文投影；实体三值判断见 art19Compliance。"
+
+@[legal_model] def art20Clause : LegalModel (List NetworkSecurityClause) :=
+  art20Compliance.withExpected [.art20Rule]
+    "第20条：面向社会提供产品服务的处理者应接受监督、建立投诉举报渠道、公布方式并及时处理。"
+    "对照第20条原文投影；实体三值判断见 art20Compliance。"
+
+@[legal_model] def art18ClauseMapping : LegalModel.EnumerationMapping art18Clause :=
+  art18Clause.mapSingleExplicit "网络数据处理者使用自动化工具访问、收集网络数据，应当评估对网络服务带来的影响，不得非法侵入他人网络，不得干扰网络服务正常运行。" [.art18Rule]
+
+@[norm_projection] def art18Projection : LegalModel.EnumerationProjection art18Clause :=
+  { relation := .duty
+    actor := "网络数据处理者"
+    decode := fun text =>
+      if text == "应当评估对网络服务带来的影响，不得非法侵入他人网络，不得干扰网络服务正常运行" then
+        some [.art18Rule]
+      else none }
+
+@[legal_model] def art19ClauseMapping : LegalModel.EnumerationMapping art19Clause :=
+  art19Clause.mapSingleExplicit "提供生成式人工智能服务的网络数据处理者应当加强对训练数据和训练数据处理活动的安全管理，采取有效措施防范和处置网络数据安全风险。" [.art19Rule]
+
+@[norm_projection] def art19Projection : LegalModel.EnumerationProjection art19Clause :=
+  { relation := .duty
+    actor := "提供生成式人工智能服务的网络数据处理者"
+    decode := fun text =>
+      if text == "应当加强对训练数据和训练数据处理活动的安全管理，采取有效措施防范和处置网络数据安全风险" then
+        some [.art19Rule]
+      else none }
+
+@[legal_model] def art20ClauseMapping : LegalModel.EnumerationMapping art20Clause :=
+  art20Clause.mapSingleExplicit "面向社会提供产品、服务的网络数据处理者应当接受社会监督，建立便捷的网络数据安全投诉、举报渠道，公布投诉、举报方式等信息，及时受理并处理网络数据安全投诉、举报。" [.art20Rule]
+
+@[norm_projection] def art20Projection : LegalModel.EnumerationProjection art20Clause :=
+  { relation := .duty
+    actor := "面向社会提供产品、服务的网络数据处理者"
+    decode := fun text =>
+      if text == "应当接受社会监督，建立便捷的网络数据安全投诉、举报渠道，公布投诉、举报方式等信息，及时受理并处理网络数据安全投诉、举报" then
+        some [.art20Rule]
+      else none }
 
 end CnLaw.Semantics.NetworkData.SecurityDuties
