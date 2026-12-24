@@ -626,4 +626,41 @@ theorem maritimeProcedure_art108_guarantee_double_interest_or_indeterminate
   · simp only [maritimeFundAmount, maritimeGuaranteeReadingB]
     omega
 
+/-! ## 7.5 反电信网络诈骗法第25条第2款：支付结算监测义务主体字面缺口（刑法常规 #11） -/
+
+/-- 第二十五条第二款明列主体与支付结算服务提供者的类别。 -/
+inductive TelecomMonitoringSubject where
+  | telecomOperator
+  | internetServiceProvider
+  | bankingInstitution
+  | nonBankPaymentInstitution
+  deriving DecidableEq, Repr
+
+/-- 第二十五条第二款明列义务主体：仅电信业务经营者与互联网服务提供者。 -/
+def listedTelecomMonitoringSubject : TelecomMonitoringSubject → Bool
+  | .telecomOperator => true
+  | .internetServiceProvider => true
+  | .bankingInstitution => false
+  | .nonBankPaymentInstitution => false
+
+/-- 支付结算服务提供者：银行业金融机构与非银行支付机构。 -/
+def telecomPaymentSettlementProvider : TelecomMonitoringSubject → Bool
+  | .telecomOperator => false
+  | .internetServiceProvider => false
+  | .bankingInstitution => true
+  | .nonBankPaymentInstitution => true
+
+/-- 字面主体集合与支付结算提供者集合不相交。仅证明法条文字关系，不认定立法瑕疵。 -/
+theorem antiTelecomFraud_art25p2_payment_subject_literal_gap (s : TelecomMonitoringSubject) :
+    telecomPaymentSettlementProvider s = true → listedTelecomMonitoringSubject s = false := by
+  cases s <;> simp [telecomPaymentSettlementProvider, listedTelecomMonitoringSubject]
+
+/-- 具体边界：银行业金融机构与非银行支付机构均提供支付结算服务，却不在明列主体中。 -/
+theorem antiTelecomFraud_art25p2_payment_providers_outside_listed_subjects :
+    telecomPaymentSettlementProvider .bankingInstitution = true ∧
+    listedTelecomMonitoringSubject .bankingInstitution = false ∧
+    telecomPaymentSettlementProvider .nonBankPaymentInstitution = true ∧
+    listedTelecomMonitoringSubject .nonBankPaymentInstitution = false := by
+  decide
+
 end CnLaw.Findings.NationalAudit.CriminalProcedural
