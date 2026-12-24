@@ -411,7 +411,7 @@ theorem art19_edges :
   | art18p1Warning
   | art18p2PremisesSafety
   | art19p1ReportRecall
-  | { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }
+  | art19p1RecallCost
   deriving DecidableEq, Repr
 
 @[legal_model] def art16p1Clause : LegalModel (List OperatorNormClause) :=
@@ -459,8 +459,8 @@ theorem art19_edges :
     "第19条前句：发现缺陷危险时立即报告、告知并采取法定措施。"
     "对照第19条前句抽取记录；缺陷处置判断见 art19DefectResponse。"
 
-@[legal_model] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause : LegalModel (List OperatorNormClause) :=
-  art19DefectResponse.atSource { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" } [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }]
+@[legal_model] def art19p1RecallCostClause : LegalModel (List OperatorNormClause) :=
+  art19DefectResponse.atSource { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" } [.art19p1RecallCost]
     "第19条后句：采取召回措施的经营者承担消费者必要费用。"
     "对照第19条后句抽取记录；召回费用判断见 art19DefectResponse。"
 
@@ -555,16 +555,16 @@ theorem art19_edges :
     decode := fun text =>
       if text == "经营者" then some [.art19p1ReportRecall] else none }
 
-@[legal_model] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }ClauseMapping : LegalModel.EnumerationMapping { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause :=
-  { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause.mapSingleExplicit "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }]
+@[legal_model] def art19p1RecallCostClauseMapping : LegalModel.EnumerationMapping art19p1RecallCostClause :=
+  art19p1RecallCostClause.mapSingleExplicit "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" [.art19p1RecallCost]
 
-@[norm_projection] def { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Projection : LegalModel.EnumerationProjection { provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }Clause :=
+@[norm_projection] def art19p1RecallCostProjection : LegalModel.EnumerationProjection art19p1RecallCostClause :=
   { relation := .duty
     focus := .subject "应当承担消费者因商品被召回支出的必要费用"
     actor := "经营者"
     prerequisites := ["采取召回措施的"]
     decode := fun text =>
-      if text == "经营者" then some [.{ provision := .fromFamily family .v2013 19 "1", quotation := "采取召回措施的，经营者应当承担消费者因商品被召回支出的必要费用。" }] else none }
+      if text == "经营者" then some [.art19p1RecallCost] else none }
 
 -- 逐模型核对主法源条号与款号，防止条文错位。
 example :
