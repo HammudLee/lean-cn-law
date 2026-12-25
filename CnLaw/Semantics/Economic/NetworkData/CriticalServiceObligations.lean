@@ -85,7 +85,7 @@ theorem art16_edges :
     "对照第16条原文投影；实体判断见 art16Compliance。"
 
 @[legal_model] def art16ClauseMapping : LegalModel.EnumerationMapping art16Clause :=
-  art16Clause.mapSingleExplicit "网络数据处理者为国家机关、关键信息基础设施运营者提供服务，或者参与其他公共基础设施、公共服务系统建设、运行、维护的，应当依照法律、法规的规定和合同约定履行网络数据安全保护义务。" [.art16CriticalServiceSecurity]
+  art16Clause.mapSingleExplicit "网络数据处理者为国家机关、关键信息基础设施运营者提供服务，或者参与其他公共基础设施、公共服务系统建设、运行、维护的，应当依照法律、法规的规定和合同约定履行网络数据安全保护义务，提供安全、稳定、持续的服务。" [.art16CriticalServiceSecurity]
 
 @[norm_projection] def art16Projection : LegalModel.EnumerationProjection art16Clause :=
   { relation := .duty
