@@ -8,7 +8,7 @@ import CnLaw.Kernel.Organization
 
 《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，
 已入库 `network_data_security_regulation`）第四十一至四十二条。只核条文列明的合规状态；
-应用是否不合规、措施选择、推送是否自动化及功能是否易于理解等由外部事实核定。
+应用是否不合规、措施选择、是否通过自动化决策向个人推送信息及功能是否易于理解等由外部事实核定。
 -/
 
 namespace CnLaw.Semantics.NetworkData.PlatformObligations
@@ -58,7 +58,7 @@ theorem art41_negated_iff (f : AppDistributionFacts) :
       f.conductsSecurityVerification = .negated ∨
       (f.foundNonCompliantApp = .established ∧ f.tookRequiredMeasure = .negated) := by
   simp [art41Compliance, FactStatus.and_eq_negated_iff,
-    FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff, and_assoc, or_assoc]
+    FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff, or_assoc]
 
 theorem art41_edges :
     art41Compliance.expected ⟨.established, .established, .negated, .negated⟩ = .established ∧
@@ -68,7 +68,9 @@ theorem art41_edges :
   decide
 
 @[legal_model] structure AutomatedPushFacts where
-  automatedPersonalizedPush : FactStatus
+  automatedDecisionPushToIndividual : FactStatus
+  /-- 记录信息是否个性化，以核查该属性的变化不影响第42条的适用。 -/
+  personalizedContent : FactStatus
   easyOptOutOption : FactStatus
   refusalFunction : FactStatus
   tagDeletionFunction : FactStatus
@@ -78,20 +80,20 @@ theorem art41_edges :
   ⟨{ source := art42Source
      methods := [.literal]
      conclusion := "通过自动化决策向个人进行信息推送的，应设置易于理解、便于访问和操作的个性化推荐关闭选项，并提供拒绝接收推送与删除个人特征标签等功能。"
-     scopeNote := "只核关闭选项、拒绝接收与删除标签功能；推送是否自动化、是否易于理解便于访问操作由外部事实核定。"
-     externalFacts := ["是否通过自动化决策推送信息，是否设置易于理解便于访问操作的关闭选项，是否提供拒绝接收功能，是否提供删除个人特征标签功能。"] },
+     scopeNote := "推送内容是否个性化不影响触发。只核关闭选项、拒绝接收与删除标签功能。是否通过自动化决策向个人推送信息、是否易于理解便于访问操作由外部事实核定。"
+     externalFacts := ["是否通过自动化决策向个人推送信息，是否设置易于理解便于访问操作的关闭选项，是否提供拒绝接收功能，是否提供删除个人特征标签功能。"] },
    fun f =>
-     f.automatedPersonalizedPush.not.or
+     f.automatedDecisionPushToIndividual.not.or
        (f.easyOptOutOption.and (f.refusalFunction.and f.tagDeletionFunction))⟩
 
 theorem art42_exact (f : AutomatedPushFacts) :
     art42Compliance.expected f =
-      f.automatedPersonalizedPush.not.or
+      f.automatedDecisionPushToIndividual.not.or
         (f.easyOptOutOption.and (f.refusalFunction.and f.tagDeletionFunction)) := rfl
 
 theorem art42_established_iff (f : AutomatedPushFacts) :
     art42Compliance.expected f = .established ↔
-      f.automatedPersonalizedPush = .negated ∨
+      f.automatedDecisionPushToIndividual = .negated ∨
       (f.easyOptOutOption = .established ∧
        f.refusalFunction = .established ∧
        f.tagDeletionFunction = .established) := by
@@ -100,16 +102,29 @@ theorem art42_established_iff (f : AutomatedPushFacts) :
 
 theorem art42_negated_iff (f : AutomatedPushFacts) :
     art42Compliance.expected f = .negated ↔
-      f.automatedPersonalizedPush = .established ∧
+      f.automatedDecisionPushToIndividual = .established ∧
       (f.easyOptOutOption = .negated ∨ f.refusalFunction = .negated ∨ f.tagDeletionFunction = .negated) := by
   simp [art42Compliance, FactStatus.or_eq_negated_iff,
     FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff]
 
+/-- 第42条限定关闭选项的对象。改变推送内容的个性化状态不改变任何一项合规判断。 -/
+theorem art42_independent_of_personalization (f : AutomatedPushFacts) (p : FactStatus) :
+    art42Compliance.expected { f with personalizedContent := p } =
+      art42Compliance.expected f := rfl
+
+/-- 同一条非个性化消息、三项功能均缺失，只改变是否通过自动化决策向个人推送。 -/
+theorem art42_nonpersonalized_trigger :
+    art42Compliance.expected ⟨.established, .negated, .negated, .negated, .negated⟩ = .negated ∧
+    art42Compliance.expected ⟨.negated, .negated, .negated, .negated, .negated⟩ = .established ∧
+    art42Compliance.expected ⟨.undetermined, .negated, .negated, .negated, .negated⟩ = .undetermined := by
+  decide
+
 theorem art42_edges :
-    art42Compliance.expected ⟨.negated, .negated, .negated, .negated⟩ = .established ∧
-    art42Compliance.expected ⟨.established, .established, .established, .established⟩ = .established ∧
-    art42Compliance.expected ⟨.established, .established, .negated, .established⟩ = .negated ∧
-    art42Compliance.expected ⟨.established, .undetermined, .established, .established⟩ = .undetermined := by
+    art42Compliance.expected ⟨.negated, .established, .negated, .negated, .negated⟩ = .established ∧
+    art42Compliance.expected ⟨.established, .established, .established, .established, .established⟩ = .established ∧
+    art42Compliance.expected ⟨.established, .established, .established, .negated, .established⟩ = .negated ∧
+    art42Compliance.expected ⟨.established, .negated, .undetermined, .established, .established⟩ = .undetermined ∧
+    art42Compliance.expected ⟨.undetermined, .negated, .established, .established, .established⟩ = .established := by
   decide
 
 @[legal_model, legal_non_action] inductive PlatformNormClause where
@@ -124,7 +139,7 @@ theorem art42_edges :
 
 @[legal_model] def art42Clause : LegalModel (List PlatformNormClause) :=
   art42Compliance.withExpected [.art42Rule]
-    "第42条：自动化决策推送应提供关闭选项、拒绝接收与删除个人特征标签等功能。"
+    "第42条：网络平台服务提供者通过自动化决策向个人推送信息时应提供个性化推荐关闭选项、拒绝接收与删除个人特征标签等功能。"
     "对照第42条原文投影；实体判断见 art42Compliance。"
 
 @[legal_model] def art41ClauseMapping : LegalModel.EnumerationMapping art41Clause :=
@@ -142,7 +157,21 @@ theorem art42_edges :
 @[norm_projection] def art42Projection : LegalModel.EnumerationProjection art42Clause :=
   { relation := .duty
     actor := "网络平台服务提供者"
+    prerequisites := ["通过自动化决策方式向个人进行信息推送"]
     decode := fun text =>
       if text == "应当设置易于理解、便于访问和操作的个性化推荐关闭选项，为用户提供拒绝接收推送信息、删除针对其个人特征的用户标签等功能" then some [.art42Rule] else none }
+
+set_option maxRecDepth 4096 in
+/-- 分别核对两条法源定位、分发核验的两项义务以及推送义务的前提和完整事项。 -/
+theorem platform_projection_boundaries :
+    art41Source.provision.article = ArticleId.ordinary 41 ∧
+    art42Source.provision.article = ArticleId.ordinary 42 ∧
+    art41Projection.decode "应当建立应用程序核验规则并开展网络数据安全相关核验" = some [.art41Rule] ∧
+    art41Projection.decode "应当采取警示、不予分发、暂停分发或者终止分发等措施" = some [.art41Rule] ∧
+    art41Projection.decode "应当建立应用程序核验规则" = none ∧
+    art42Projection.prerequisites = ["通过自动化决策方式向个人进行信息推送"] ∧
+    art42Projection.decode "应当设置易于理解、便于访问和操作的个性化推荐关闭选项，为用户提供拒绝接收推送信息、删除针对其个人特征的用户标签等功能" = some [.art42Rule] ∧
+    art42Projection.decode "应当设置易于理解、便于访问和操作的个性化推荐关闭选项" = none := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.NetworkData.PlatformObligations

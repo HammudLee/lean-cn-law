@@ -1,11 +1,11 @@
 # Platform Obligation Boundaries under Articles 41–42 of the Network Data Security Regulation
 
-[Chinese](../../../topics/economic/network-data-platform-obligations.md) · [Lean model](../../../CnLaw/Semantics/Economic/NetworkData/PlatformObligations.lean) · [Mapping shard](../../mapping/economic/network-data-platform-obligations.md)
+[Chinese](../../../topics/economic/network-data-platform-obligations.md) · [Lean model](../../../../CnLaw/Semantics/Economic/NetworkData/PlatformObligations.lean) · [Mapping shard](../../mapping/economic/network-data-platform-obligations.md)
 
-Articles 41–42 of the Network Data Security Regulation (State Council Order No. 790, effective 1 January 2025) govern app-distribution verification and opt-out rights for automated personalized pushes. This topic checks each duty with three-valued `FactStatus`; undetermined facts are never reported as negation.
+Article 41 always requires app distribution platforms to establish verification rules and conduct network data security checks. A finding of non-compliance triggers the additional duty to act. If both basic duties are satisfied and no breach was found, lack of a response does not count against the platform.
 
-## Model boundaries
+Article 42 applies when a network platform service provider uses automated decision-making to push information to individuals. The content can be identical for all recipients. The platform must provide an understandable, accessible and easy-to-use option to turn off personalized recommendations, a way to refuse pushes and a way to delete user tags based on personal characteristics.
 
-- Article 41: establishing verification rules and conducting network-data-security verification must both be established, and either no non-compliant app is found or a statutory measure is taken; any explicit negation means non-compliance, otherwise the result remains undetermined.
-- Article 42: the literal duty is not triggered when no automated personalized push is made; when such pushes occur, the opt-out option, refusal function and tag-deletion function must all be established; any explicit negation means non-compliance.
-- External facts: non-compliance findings, measure choices, automated-push status and usability are assessed externally. Penalties and civil liability are outside this topic.
+For each conditional duty, a confirmed trigger requires all listed safeguards. One missing safeguard then defeats compliance. If the trigger is ruled out, the conditional check passes without asserting that any safeguard exists. If the trigger remains unknown, the check passes only if all safeguards are confirmed and otherwise remains undetermined. With all three controls missing and non-personalized content, a confirmed, excluded or unknown Article 42 trigger therefore yields `.negated`, `.established` or `.undetermined`, respectively.
+
+Findings, the adequacy of measures, the mode of delivery and usability are external facts. Penalties and civil liability are outside this model.
