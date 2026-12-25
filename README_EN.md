@@ -28,9 +28,9 @@ Current progress at a glance (full breakdowns on the [Progress Dashboard](https:
 | Dimension | Progress | Overview |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100%** | All **300 / 300** active national laws structured and screened (**23,256** articles, **48,546** rules), plus **584** State Council administrative regulations |
-| **Topic-Level Modeling (Lean 4)** | `██████████` **100.0%** | **300 / 300** national laws have a rule model and proof for at least one topic (each law counts once), plus 36 judicial interpretations, 19 administrative regulations, and 42 departmental and local rules (41,793 public Lean proofs in total). |
-| **Article-Level Machine Verification** | `█░░░░░░░░░` **5.65%** | **1,314 / 23,249** active numbered articles passed full verbatim text-to-rule machine verification (1,938 article groups checked; partial or uncertain items excluded). |
-| **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.1%** | **16** confirmed by legal review · **754** machine-screened candidates awaiting review (**544** backed by Lean 4 proofs) |
+| **Topic-Level Modeling (Lean 4)** | `██████████` **100.0%** | **300 / 300** national laws have a rule model and proof for at least one topic (each law counts once), plus 36 judicial interpretations, 19 administrative regulations, and 42 departmental and local rules (42,406 public Lean proofs in total). |
+| **Article-Level Machine Verification** | `█░░░░░░░░░` **5.72%** | **1,330 / 23,249** active numbered articles passed full verbatim text-to-rule machine verification (1,975 article groups checked; partial or uncertain items excluded). |
+| **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.1%** | **16** confirmed by legal review · **755** machine-screened candidates awaiting review (**545** backed by Lean 4 proofs) |
 <!-- status-summary:end -->
 
 ---
@@ -315,7 +315,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
   <a href="https://github.com/tongkeliu" title="@tongkeliu"><img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="52" height="52" alt="@tongkeliu" /></a>
   <a href="https://github.com/topologic007" title="@topologic007"><img src="https://avatars.githubusercontent.com/u/166348729?v=4&amp;s=96" width="52" height="52" alt="@topologic007" /></a>
   <a href="https://github.com/Trut2110" title="@Trut2110"><img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="52" height="52" alt="@Trut2110" /></a>
-  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
+  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
   <a href="https://github.com/viceversah90-commits" title="@viceversah90-commits"><img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="52" height="52" alt="@viceversah90-commits" /></a>
   <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
   <a href="https://github.com/visail" title="@visail"><img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="52" height="52" alt="@visail" /></a>

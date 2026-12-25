@@ -28,9 +28,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 | 核心维度 | 当前进度 | 说明 |
 |---|---|---|
 | **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成结构化建模与全网排查（覆盖 **23,256 条**法条、**48,546 条**规则），同步完成 **584 部**国务院行政法规排查 |
-| **专题深度建模（Lean 4）** | `██████████` **100.0%** | **300 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、19 部行政法规与 42 件部门规章与地方细则，累计 41,793 项公开 Lean 证明。 |
-| **逐条机器对齐核验** | `█░░░░░░░░░` **5.65%** | 已完成 **1,314 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 1,938 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
-| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.1%** | 已人工复核确认 **16 项** · 机器筛出待复核 **754 项**（其中 **544 项**已附 Lean 4 证明） |
+| **专题深度建模（Lean 4）** | `██████████` **100.0%** | **300 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、19 部行政法规与 42 件部门规章与地方细则，累计 42,406 项公开 Lean 证明。 |
+| **逐条机器对齐核验** | `█░░░░░░░░░` **5.72%** | 已完成 **1,330 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 1,975 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
+| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.1%** | 已人工复核确认 **16 项** · 机器筛出待复核 **755 项**（其中 **545 项**已附 Lean 4 证明） |
 <!-- status-summary:end -->
 
 ---
@@ -315,7 +315,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <a href="https://github.com/tongkeliu" title="@tongkeliu"><img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="52" height="52" alt="@tongkeliu" /></a>
   <a href="https://github.com/topologic007" title="@topologic007"><img src="https://avatars.githubusercontent.com/u/166348729?v=4&amp;s=96" width="52" height="52" alt="@topologic007" /></a>
   <a href="https://github.com/Trut2110" title="@Trut2110"><img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="52" height="52" alt="@Trut2110" /></a>
-  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
+  <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
   <a href="https://github.com/viceversah90-commits" title="@viceversah90-commits"><img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="52" height="52" alt="@viceversah90-commits" /></a>
   <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
   <a href="https://github.com/visail" title="@visail"><img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="52" height="52" alt="@visail" /></a>
