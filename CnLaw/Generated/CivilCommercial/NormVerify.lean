@@ -59,6 +59,24 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"3","前款规定的个人和民政部门以外的组织未及时向人民法院申请撤销监护人资格的，民政部门应当向人民法院申请。"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,49]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",96,0,"1","本节规定的机关法人、农村集体经济组织法人、城镇农村的合作经济组织法人、基层群众性自治组织法人，为特别法人。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,9],[10,20],[21,34],[35,46],[47,52]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",97,0,"1","有独立经费的机关和承担行政职能的法定机构从成立之日起，具有机关法人资格，可以从事为履行职能所需要的民事活动。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,26],[27,35],[36,53]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",98,0,"1","机关法人被撤销的，法人终止，其民事权利和义务由继任的机关法人享有和承担；没有继任的机关法人的，由作出撤销决定的机关法人享有和承担。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,8],[9,13],[14,35],[36,46],[47,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",99,0,"1","农村集体经济组织依法取得法人资格。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,16]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",99,0,"2","法律、行政法规对农村集体经济组织有规定的，依照其规定。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,2],[3,20],[21,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",100,0,"1","城镇农村的合作经济组织依法取得法人资格。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,19]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",100,0,"2","法律、行政法规对城镇农村的合作经济组织有规定的，依照其规定。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,2],[3,23],[24,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",101,0,"1","居民委员会、村民委员会具有基层群众性自治组织法人资格，可以从事为履行职能所需要的民事活动。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,5],[6,26],[27,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",101,0,"2","未设立村集体经济组织的，村民委员会可以依法代行村集体经济组织的职能。"],"owners":["CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons"],"spans":[[0,11],[12,33]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",289,0,"1","法律、法规对处理相邻关系有规定的，依照其规定；法律、法规没有规定的，可以按照当地习惯。"],"owners":["CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties"],"spans":[[0,22],[23,42]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",290,0,"1","不动产权利人应当为相邻权利人用水、排水提供必要的便利。"],"owners":["CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties"],"spans":[[0,26]],"unmappedClauses":[]}
@@ -193,15 +211,15 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",940,0,"1","建设单位依法与物业服务人订立的前期物业服务合同约定的服务期限届满前，业主委员会或者业主与新物业服务人订立的物业服务合同生效的，前期物业服务合同终止。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding"],"spans":[[34,39],[41,43]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",941,0,"1","物业服务人将物业服务区域内的部分专项服务事项委托给专业性服务组织或者其他第三人的，应当就该部分专项服务事项向业主负责。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[25,32],[34,39]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",941,0,"1","物业服务人将物业服务区域内的部分专项服务事项委托给专业性服务组织或者其他第三人的，应当就该部分专项服务事项向业主负责。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[0,40],[41,58]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",941,0,"2","物业服务人不得将其应当提供的全部物业服务转委托给第三人，或者将全部物业服务支解后分别转委托给第三人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[7,27],[30,49]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",941,0,"2","物业服务人不得将其应当提供的全部物业服务转委托给第三人，或者将全部物业服务支解后分别转委托给第三人。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[0,27],[28,49]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",942,0,"1","物业服务人应当按照约定和物业的使用性质，妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分，维护物业服务区域内的基本秩序，采取合理措施保护业主的人身、财产安全。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[22,24],[25,27],[28,30],[31,33],[34,38],[53,67],[68,76],[79,81],[82,84]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",942,0,"1","物业服务人应当按照约定和物业的使用性质，妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分，维护物业服务区域内的基本秩序，采取合理措施保护业主的人身、财产安全。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[0,19],[20,52],[53,67],[68,86]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",942,0,"2","对物业服务区域内违反有关治安、环保、消防等法律法规的行为，物业服务人应当及时采取合理措施制止、向有关行政主管部门报告并协助处理。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[12,14],[15,17],[18,20],[36,46],[47,58],[59,63]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",942,0,"2","对物业服务区域内违反有关治安、环保、消防等法律法规的行为，物业服务人应当及时采取合理措施制止、向有关行政主管部门报告并协助处理。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[0,28],[29,46],[47,63]],"unmappedClauses":[]}
 
--- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",943,0,"1","物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[10,15],[16,20],[21,25],[26,30],[31,35],[36,40],[43,51],[52,66],[73,77],[79,83],[84,91]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",943,0,"1","物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"],"spans":[[0,40],[41,51],[52,91]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",944,0,"1","业主应当按照约定向物业服务人支付物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection"],"spans":[[0,19]],"unmappedClauses":[]}
 
@@ -828,6 +846,54 @@ end
   (CnLawNormVerify.enumerationProjectionRegressions
     CnLaw.Semantics.MandateLoss.art929P1PaidClauses
     CnLaw.Semantics.MandateLoss.art929P1PaidProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",942,0,"1","物业服务人应当按照约定和物业的使用性质，妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分，维护物业服务区域内的基本秩序，采取合理措施保护业主的人身、财产安全。","List CnLaw.Semantics.PropertyDelegation.PropertyServiceClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.commonAreaClauses
+    CnLaw.Semantics.PropertyDelegation.commonAreaProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",943,0,"1","物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。","List CnLaw.Semantics.PropertyDelegation.InformationItem","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.listedInformation
+    CnLaw.Semantics.PropertyDelegation.listedInformationProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",941,0,"1","物业服务人将物业服务区域内的部分专项服务事项委托给专业性服务组织或者其他第三人的，应当就该部分专项服务事项向业主负责。","List CnLaw.Semantics.PropertyDelegation.PropertyServiceClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.partialDelegationClauses
+    CnLaw.Semantics.PropertyDelegation.partialDelegationProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",942,0,"2","对物业服务区域内违反有关治安、环保、消防等法律法规的行为，物业服务人应当及时采取合理措施制止、向有关行政主管部门报告并协助处理。","List CnLaw.Semantics.PropertyDelegation.PropertyServiceClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.responseClauses
+    CnLaw.Semantics.PropertyDelegation.responseProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",941,0,"2","物业服务人不得将其应当提供的全部物业服务转委托给第三人，或者将全部物业服务支解后分别转委托给第三人。","List CnLaw.Semantics.PropertyDelegation.PropertyServiceClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.totalDelegationClauses
+    CnLaw.Semantics.PropertyDelegation.totalDelegationProjection
+    NormSemanticsPilot.civilCode)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation","key":["cn_03_001","2020-05-28",943,0,"1","物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。","List CnLaw.Semantics.PropertyDelegation.PropertyServiceClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.PropertyDelegation.disclosureClauses
+    CnLaw.Semantics.PropertyDelegation.disclosureProjection
     NormSemanticsPilot.civilCode)
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection","key":["cn_03_001","2020-05-28",944,0,"2","合理期限届满仍不支付的，物业服务人可以提起诉讼或者申请仲裁。","List CnLaw.Semantics.PropertyFeeCollection.PropertyFeeNormClause","enumeration"]}

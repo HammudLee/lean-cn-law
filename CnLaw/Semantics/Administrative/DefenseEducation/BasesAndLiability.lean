@@ -258,6 +258,24 @@ theorem isDefenseEducationDay_iff (d : Ymd) (hv : d.valid = true) :
         | .militaryPersonnel | .veteran | .student => .established
         | .generalPublic => if isDay then .established else .negated
 
+/-- 施行后有效日期内基地对军队人员、退役军人和学生均须免费，本款对社会的免费义务限全民国防教育日，基地身份未明则待核。 -/
+theorem baseFreeAdmissionRequired_status (b : FactStatus) (v : VisitorCategory) (d : Ymd) :
+    baseFreeAdmissionRequired b v d =
+      if d.lt ⟨2024, 9, 21⟩ then .undetermined
+      else match isDefenseEducationDay d with
+        | none => .undetermined
+        | some day =>
+          if b = .established then
+            if v = .generalPublic then FactStatus.ofBool day else .established
+          else b := by
+  unfold baseFreeAdmissionRequired
+  split
+  · rfl
+  generalize isDefenseEducationDay d = day
+  cases day with
+  | none => rfl
+  | some flag => cases flag <;> cases v <;> cases b <;> rfl
+
 @[legal_model] def baseFreeAdmissionBinding :
     LegalModel (FactStatus → VisitorCategory → Ymd → FactStatus) :=
   ⟨{ source := source2024Art27p2
@@ -399,6 +417,14 @@ def factAnd (a b : FactStatus) : FactStatus :=
     | .undetermined => .undetermined
   factAnd isCurrentlyNamed (factAnd lostCondition actingIsNamingOrgan)
 
+/-- 已命名基地丧失条件时由命名机关撤销，资格待核且其余要件成立时撤销义务也待核。 -/
+theorem mustRevokeDefenseBase_status (b : FactStatus) (q : BaseQualification) (a : FactStatus) :
+    mustRevokeDefenseBase b q a =
+      (b.and a).and (baseConditionsMet q).not := by
+  unfold mustRevokeDefenseBase
+  generalize baseConditionsMet q = x
+  cases b <;> cases a <;> cases x <;> rfl
+
 @[legal_model] def canNameDefenseBaseBinding :
     LegalModel (BaseQualification → AdminLevel → FactStatus → FactStatus) :=
   ⟨{ source := source2024Art31p1
@@ -406,11 +432,11 @@ def factAnd (a b : FactStatus) : FactStatus :=
      conclusion := "具备第31条第1款全部五项条件，且由设区的市级以上全民国防教育主管部门会同同级军事机关实施，方具备法定命名资格与权限。"
      scopeNote := "法条采用“可以”表述，具备条件不推出必须命名；任一条件缺失、层级低于设区的市级或未会同同级军事机关均不具备命名权限。"
      supporting := [
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-1"⟩, "（一）有明确的国防教育主题内容；"⟩, .relatedProvision, "第一项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-2"⟩, "（二）有健全的管理机构和规章制度；"⟩, .relatedProvision, "第二项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-3"⟩, "（三）有相应的国防教育设施；"⟩, .relatedProvision, "第三项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-4"⟩, "（四）有必要的经费保障；"⟩, .relatedProvision, "第四项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-5"⟩, "（五）有显著的社会教育效果。"⟩, .relatedProvision, "第五项条件。"⟩]
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1.1"⟩, "（一）有明确的国防教育主题内容；"⟩, .relatedProvision, "第一项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1.2"⟩, "（二）有健全的管理机构和规章制度；"⟩, .relatedProvision, "第二项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1.3"⟩, "（三）有相应的国防教育设施；"⟩, .relatedProvision, "第三项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1.4"⟩, "（四）有必要的经费保障；"⟩, .relatedProvision, "第四项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1.5"⟩, "（五）有显著的社会教育效果。"⟩, .relatedProvision, "第五项条件。"⟩]
      externalFacts := ["五项实质条件的评估结论。", "同级军事机关是否实际会同命名。"] },
    canNameDefenseBase⟩
 

@@ -269,9 +269,13 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
             rsi.classify_issue("[工程跟踪] 门户指标升级", "例如《民法典》第100条展示。", []),
             [rsi.KIND_INFRA],
         )
-        # [RSI Radar] never acquires bogus dept:* or needs-decision from quoted PR titles or AGENTS.md mentions.
+        # [RSI Radar] and [Agent Queue] never acquire bogus dept:* or needs-decision from quoted PR titles or AGENTS.md mentions.
         self.assertEqual(
             rsi.classify_issue("[RSI Radar] 仓库全景自进化总台", "涉及《刑法》示例与 AGENTS.md 讨论。", []),
+            [rsi.KIND_INFRA],
+        )
+        self.assertEqual(
+            rsi.classify_issue("[Agent Queue] 仓库自进化任务池", "涉及《刑法》示例与 AGENTS.md 讨论。", []),
             [rsi.KIND_INFRA],
         )
         # Good-first-review umbrella legal review index issues are not auto-escalated to needs-legal-review.
@@ -1208,23 +1212,23 @@ class RSIBacklogTriageTests(unittest.TestCase):
         self.assertIn("### Ready PR Concentration by Author", md)
         self.assertIn("| `@alice` | 13 | 76.5% |", md)
 
-    def test_default_repo_loads_checked_in_semantics_transition_manifest(self) -> None:
-        now = datetime(2026, 12, 17, 0, 0, 0, tzinfo=timezone.utc)
-        # #1070 is grandfathered in scripts/verification/semantics_conformance_transition.json (expires 2026-12-20);
+    def test_default_repo_loads_checked_in_active_transition_manifests(self) -> None:
+        now = datetime(2026, 12, 25, 0, 0, 0, tzinfo=timezone.utc)
+        # #2066 is grandfathered in scripts/verification/normverify_transition.json (expires 2026-12-28);
         # #1856 is explicitly in excluded_negative_controls.
         snap_default = {
             "repo": rsi.DEFAULT_REPO,
-            "generated_at": "2026-12-17T00:00:00Z",
+            "generated_at": "2026-12-25T00:00:00Z",
             "open_prs": [
-                {"number": 1070, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []},
+                {"number": 2066, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []},
                 {"number": 1856, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []},
             ],
         }
         m_default = rsi.compute_rsi_metrics(snap_default, now=now)
-        self.assertEqual(m_default.backlog_triage["stale_conflicting_or_expiring"], [1070])
+        self.assertEqual(m_default.backlog_triage["stale_conflicting_or_expiring"], [2066])
         self.assertEqual(len(m_default.expiring_transition_prs), 1)
-        self.assertEqual(m_default.expiring_transition_prs[0]["window"], "semantics_conformance_transition")
-        self.assertEqual(m_default.expiring_transition_prs[0]["expires_on"], "2026-12-20")
+        self.assertEqual(m_default.expiring_transition_prs[0]["window"], "normverify_transition")
+        self.assertEqual(m_default.expiring_transition_prs[0]["expires_on"], "2026-12-28")
         self.assertEqual(m_default.expiring_transition_prs[0]["days_remaining"], 3)
 
         # Unrelated repositories must not inherit lean-cn-law's checked-in PR numbers.
@@ -2358,13 +2362,14 @@ class RSIBacklogTriageTests(unittest.TestCase):
 
     def test_all_three_checked_in_transition_manifests_load_and_trigger_7_day_expiry_warning(self) -> None:
         root = Path(__file__).resolve().parents[2]
+        self.assertFalse((root / "scripts/verification/semantics_conformance_transition.json").exists())
         registered = {rel for _, rel in rsi.TRANSITION_WINDOW_FILES}
         self.assertEqual(
             registered,
             {
-                "scripts/verification/semantics_conformance_transition.json",
                 "scripts/verification/normverify_transition.json",
                 "scripts/verification/complete_text_transition.json",
+                "scripts/verification/anti_bypass_transition.json",
             },
         )
 
@@ -2372,7 +2377,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
         by_name = {w["name"]: w for w in windows}
         self.assertEqual(
             set(by_name),
-            {"semantics_conformance_transition", "normverify_transition", "complete_text_transition"},
+            {"normverify_transition", "complete_text_transition", "anti_bypass_transition"},
         )
         self.assertEqual(by_name["complete_text_transition"]["expires_on"], "2026-12-28")
         self.assertEqual(len(by_name["complete_text_transition"]["prs"]), 22)
@@ -2380,24 +2385,21 @@ class RSIBacklogTriageTests(unittest.TestCase):
             self.assertNotIn(neg_ctrl, by_name["complete_text_transition"]["prs"])
 
         open_prs = [
-            {"number": 1806, "draft": False, "author": "a", "mergeable": "MERGEABLE", "labels": []},
             {"number": 2066, "draft": False, "author": "b", "mergeable": "MERGEABLE", "labels": []},
             {"number": 2663, "draft": False, "author": "c", "mergeable": "MERGEABLE", "labels": []},
+            {"number": 2533, "draft": False, "author": "g", "mergeable": "MERGEABLE", "labels": []},
             {"number": 1856, "draft": False, "author": "d", "mergeable": "MERGEABLE", "labels": []},
             {"number": 2074, "draft": False, "author": "e", "mergeable": "MERGEABLE", "labels": []},
             {"number": 2348, "draft": False, "author": "f", "mergeable": "MERGEABLE", "labels": []},
         ]
-        # On 2026-12-20: semantics_conformance_transition has 0 days left (warns); 2026-12-28 windows have 8 days (>7d, no warn)
+        # On 2026-12-20: all three active 2026-12-28 windows have 8 days left (>7d, no warn).
         m_dec20 = rsi.compute_rsi_metrics(
             {"repo": rsi.DEFAULT_REPO, "generated_at": "2026-12-20T12:00:00Z", "open_prs": open_prs},
             now=datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc),
         )
-        self.assertEqual(
-            [(row["number"], row["window"], row["days_remaining"]) for row in m_dec20.expiring_transition_prs],
-            [(1806, "semantics_conformance_transition", 0)],
-        )
+        self.assertEqual(m_dec20.expiring_transition_prs, [])
 
-        # On 2026-12-21: semantics_conformance_transition is -1d (expired, still warns); both 2026-12-28 windows enter 7-day warning!
+        # On 2026-12-21: all three active 2026-12-28 windows enter the 7-day warning window.
         m_dec21 = rsi.compute_rsi_metrics(
             {"repo": rsi.DEFAULT_REPO, "generated_at": "2026-12-21T12:00:00Z", "open_prs": open_prs},
             now=datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc),
@@ -2405,8 +2407,8 @@ class RSIBacklogTriageTests(unittest.TestCase):
         self.assertEqual(
             [(row["number"], row["window"], row["days_remaining"]) for row in m_dec21.expiring_transition_prs],
             [
-                (1806, "semantics_conformance_transition", -1),
                 (2066, "normverify_transition", 7),
+                (2533, "anti_bypass_transition", 7),
                 (2663, "complete_text_transition", 7),
             ],
         )
@@ -2569,6 +2571,51 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
         }
         return head, node
 
+    def test_review_queue_ignores_rollups_without_the_current_commit(self) -> None:
+        head, _ = self._review_node()
+        for result in ("SUCCESS", "ACTION_REQUIRED", "MISSING"):
+            for pr_oid, commit_oid in (
+                (head, head), (head, "d" * 40), (head, None), (head, head[:7]), (head[:7], head[:7]),
+            ):
+                with self.subTest(result=result, pr_oid=pr_oid, commit_oid=commit_oid):
+                    _, node = self._review_node()
+                    node.update(headRefOid=pr_oid, isCrossRepository=True)
+                    commit = node["commits"]["nodes"][0]["commit"]
+                    if commit_oid is None:
+                        commit.pop("oid")
+                    else:
+                        commit["oid"] = commit_oid
+                    if result == "MISSING":
+                        commit["statusCheckRollup"] = None
+                    elif result == "ACTION_REQUIRED":
+                        rollup = commit["statusCheckRollup"]
+                        rollup["state"] = "FAILURE"
+                        rollup["contexts"]["nodes"][0]["conclusion"] = result
+                    meta = rsi._review_metadata(node)
+                    current = pr_oid == commit_oid == head
+                    green = current and result == "SUCCESS"
+                    self.assertEqual(meta["checks_detail"], result if current else "UNKNOWN")
+                    self.assertEqual(meta["checks"], "SUCCESS" if green else "RECHECK")
+                    self.assertEqual(rsi.review_stage(meta), "Independent review" if green else "Check CI")
+                    self.assertEqual("head_revised_at" in meta, current)
+                    buckets, _, _ = rsi.classify_backlog_triage(
+                        [{"number": 700, "draft": False, **meta}],
+                        ref_now=datetime(2026, 12, 16, tzinfo=timezone.utc),
+                    )
+                    self.assertEqual(buckets["external_fork_awaiting_ci"], [700] if current and not green else [])
+
+    def test_approval_without_a_full_head_oid_is_historical_only(self) -> None:
+        for oid in (None, "c" * 7, "c" * 40):
+            with self.subTest(oid=oid):
+                _, node = self._review_node(opinions=[{
+                    "state": "APPROVED", "author": {"__typename": "User", "login": "reviewer"},
+                    "commit": {"oid": oid},
+                }])
+                node["headRefOid"] = oid
+                meta = rsi._review_metadata(node)
+                self.assertTrue(meta["approval_seen"])
+                self.assertEqual(meta["approved_head"], oid == "c" * 40)
+
     def test_required_failure_needs_unambiguous_current_head_checks(self) -> None:
         for case in ("failure", "timeout", "queued", "running", "missing", "unknown",
                      "duplicate", "truncated", "optional", "stale", "pending", "approval"):
@@ -2604,6 +2651,8 @@ class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
                 meta = rsi._review_metadata(node)
                 self.assertEqual(meta["checks"], "RECHECK")
                 expected = "FAILURE" if case in ("failure", "timeout") else "OTHER"
+                if case == "stale":
+                    expected = "UNKNOWN"
                 self.assertEqual(meta["checks_detail"], "ACTION_REQUIRED" if case == "approval" else expected)
 
     def test_ignored_bot_reviews_are_excluded_from_human_review_statistics(self) -> None:
