@@ -22,7 +22,9 @@ class EvidenceBoundaryTests(unittest.TestCase):
                 self.assertTrue(imports, topic)
                 imports_by_topic[topic] = imports
         merged_imports = sorted({imp for values in imports_by_topic.values() for imp in values})
-        subprocess.run(["lake", "build", *merged_imports], cwd=ROOT, check=True)
+        if merged_imports:
+            with self.subTest(topic="merged-build"):
+                subprocess.run(["lake", "build", *merged_imports], cwd=ROOT, check=True)
         for topic in TOPICS:
             with self.subTest(topic=topic):
                 subprocess.run(["lake", "env", "lean", str(paths[topic])], cwd=ROOT, check=True)
