@@ -112,21 +112,34 @@ theorem art12p3_edges :
   | art12p3JointAgreement
   deriving DecidableEq, Repr
 
-@[legal_model] def art12p23Clause : LegalModel (List RecipientJointNormClause) :=
-  art12p2Compliance.withExpected [.art12p2RecipientDuty, .art12p3JointAgreement]
-    "第12条第2–3款：接收方履行安全义务并按约定处理；共同处理应约定各自权利义务。"
-    "对照第12条第2–3款原文投影；实体判断见 art12p2Compliance 与 art12p3Compliance。"
+@[legal_model] def art12p2Clause : LegalModel (List RecipientJointNormClause) :=
+  art12p2Compliance.withExpected [.art12p2RecipientDuty]
+    "第12条第2款：接收方履行网络数据安全保护义务并按约定目的方式范围处理。"
+    "对照第12条第2款原文投影；实体判断见 art12p2Compliance。"
 
-@[legal_model] def art12p23ClauseMapping : LegalModel.EnumerationMapping art12p23Clause :=
-  art12p23Clause.mapSingleExplicit "网络数据接收方应当履行网络数据安全保护义务，并按照约定的目的、方式、范围等处理个人信息和重要数据。\n\n两个以上的网络数据处理者共同决定个人信息和重要数据的处理目的和处理方式的，应当约定各自的权利和义务。" [.art12p2RecipientDuty, .art12p3JointAgreement]
+@[legal_model] def art12p3Clause : LegalModel (List RecipientJointNormClause) :=
+  art12p3Compliance.withExpected [.art12p3JointAgreement]
+    "第12条第3款：两个以上处理者共同决定处理目的方式时约定各自权利义务。"
+    "对照第12条第3款原文投影；实体判断见 art12p3Compliance。"
 
-@[norm_projection] def art12p23Projection : LegalModel.EnumerationProjection art12p23Clause :=
+@[legal_model] def art12p2ClauseMapping : LegalModel.EnumerationMapping art12p2Clause :=
+  art12p2Clause.mapSingleExplicit "网络数据接收方应当履行网络数据安全保护义务，并按照约定的目的、方式、范围等处理个人信息和重要数据。" [.art12p2RecipientDuty]
+
+@[norm_projection] def art12p2Projection : LegalModel.EnumerationProjection art12p2Clause :=
   { relation := .duty
-    paragraphRelations := [.duty, .duty]
-    actor := "网络数据处理者"
+    actor := "网络数据接收方"
     decode := fun text =>
-      if text == "应当履行网络数据安全保护义务，并按照约定的目的、方式、范围等处理个人信息和重要数据" then some [.art12p2RecipientDuty]
-      else if text == "应当约定各自的权利和义务" then some [.art12p3JointAgreement]
+      if text == "应当履行网络数据安全保护义务，并按照约定的目的、方式、范围等处理个人信息和重要数据" then
+        some [.art12p2RecipientDuty]
       else none }
+
+@[legal_model] def art12p3ClauseMapping : LegalModel.EnumerationMapping art12p3Clause :=
+  art12p3Clause.mapSingleExplicit "两个以上的网络数据处理者共同决定个人信息和重要数据的处理目的和处理方式的，应当约定各自的权利和义务。" [.art12p3JointAgreement]
+
+@[norm_projection] def art12p3Projection : LegalModel.EnumerationProjection art12p3Clause :=
+  { relation := .duty
+    actor := "两个以上的网络数据处理者"
+    decode := fun text =>
+      if text == "应当约定各自的权利和义务" then some [.art12p3JointAgreement] else none }
 
 end CnLaw.Semantics.NetworkData.RecipientJointProcessing
