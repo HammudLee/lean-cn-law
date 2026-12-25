@@ -9,7 +9,7 @@ import CnLaw.Kernel.Organization
 《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，
 已入库 `network_data_security_regulation`）第十六条第二款。只核前款所涉网络数据处理者
 未经委托方同意访问、获取、留存、使用、泄露或向他人提供网络数据，以及对网络数据进行
-关联分析的禁止；委托方同意真实性与具体行为认定由外部事实核定。
+关联分析的禁止；其中关联分析禁止（`conductsAssociationAnalysis`）按独立禁止建模，不因取得委托方同意（`commissioningPartyConsent`）而豁免（与 `art16p2_established_iff` 及 `art16p2_edges` 一致）；委托方同意真实性与具体行为认定由外部事实核定。
 -/
 
 namespace CnLaw.Semantics.NetworkData.CriticalServiceDataUse
@@ -34,7 +34,7 @@ open CnLaw CnLaw.Organization
   ⟨{ source := art16p2Source
      methods := [.literal, .systematic]
      conclusion := "前款所涉网络数据处理者未经委托方同意，不得访问、获取、留存、使用、泄露或向他人提供网络数据，并不得对网络数据进行关联分析。"
-     scopeNote := "只核未经同意实施数据活动与关联分析两类禁止；具体行为、同意真实有效性及数据范围由外部事实核定。"
+     scopeNote := "只核未经同意实施数据活动与关联分析两类禁止；本模型将关联分析禁止（conductsAssociationAnalysis）作为独立禁止建模，不因取得委托方同意（commissioningPartyConsent）而豁免（与 art16p2_established_iff 及 art16p2_edges 一致）；具体行为、同意真实有效性及数据范围由外部事实核定。"
      externalFacts := ["是否属于前款所涉处理者，是否取得委托方同意，是否实施访问获取留存使用泄露或提供行为，是否进行关联分析。"] },
    fun f => f.coveredProcessor.not.or (art16p2Violation f).not⟩
 

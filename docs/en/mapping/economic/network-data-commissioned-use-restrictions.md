@@ -8,4 +8,4 @@ This topic verifies Article 16(2) of the Network Data Security Regulation (State
 | --- | --- | --- |
 | Unauthorized data activities and association-analysis prohibitions | Not applicable absent covered subject; compliance requires neither prohibition violated; any explicit violation is non-compliance; undetermined facts remain undetermined | `art16p2_exact`, `art16p2_established_iff`, `art16p2_negated_iff` |
 
-Subject, consent, acts and association analysis are tracked with `FactStatus`. Specific acts, validity of consent and data scope are external facts.
+Subject, consent, acts and association analysis are tracked with `FactStatus`. In this model, `conductsAssociationAnalysis` is modeled as an independent prohibition not waived by `commissioningPartyConsent` (matching `art16p2_established_iff` and `art16p2_edges`). Specific acts, validity of consent and data scope are external facts.
