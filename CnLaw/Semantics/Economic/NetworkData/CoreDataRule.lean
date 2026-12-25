@@ -4,11 +4,13 @@ import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
-# 《网络数据安全管理条例》第六十三条：核心数据网络数据处理活动特别规则
+# 《网络数据安全管理条例》第六十三条第一款：核心数据网络数据处理活动特别规则
 
 《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，
-已入库 `network_data_security_regulation`）第六十三条。开展核心数据的网络数据处理活动，
-按照国家有关规定执行；核心数据认定与具体国家规定由外部依据核定。
+已入库 `network_data_security_regulation`）第六十三条第一款。只核开展核心数据的网络数据
+处理活动按照国家有关规定执行；第二款（自然人因个人或者家庭事务处理个人信息不适用本条例）
+与第三款（涉及国家秘密、工作秘密的网络数据处理活动适用保密法等规定）不在本模型范围内；
+核心数据认定与具体国家规定由外部依据核定。
 -/
 
 namespace CnLaw.Semantics.NetworkData.CoreDataRule
@@ -27,7 +29,7 @@ open CnLaw CnLaw.Organization
   ⟨{ source := art63Source
      methods := [.literal, .systematic]
      conclusion := "开展核心数据的网络数据处理活动的，按照国家有关规定执行。"
-     scopeNote := "只核是否开展核心数据处理活动及是否按国家有关规定执行；核心数据认定与具体国家规定由外部依据核定。"
+     scopeNote := "只核第六十三条第一款是否开展核心数据处理活动及是否按国家有关规定执行；第二款自然人因个人或者家庭事务处理个人信息不适用本条例，以及第三款涉及国家秘密、工作秘密的网络数据处理活动适用保密法等规定，均不在本模型范围内；核心数据认定与具体国家规定由外部依据核定。"
      externalFacts := ["是否开展核心数据的网络数据处理活动，是否按照国家有关规定执行。"] },
    fun f => f.conductsCoreDataActivity.not.or f.compliesNationalRules⟩
 
@@ -60,8 +62,8 @@ theorem art63_edges :
 
 @[legal_model] def art63Clause : LegalModel (List CoreDataNormClause) :=
   art63Compliance.withExpected [.art63CoreDataRule]
-    "第63条：开展核心数据处理活动按国家有关规定执行。"
-    "对照第63条原文投影；实体判断见 art63Compliance。"
+    "第63条第1款：开展核心数据处理活动按国家有关规定执行。"
+    "对照第63条第1款原文投影；实体判断见 art63Compliance。"
 
 @[legal_model] def art63ClauseMapping : LegalModel.EnumerationMapping art63Clause :=
   art63Clause.mapSingleExplicit "开展核心数据的网络数据处理活动，按照国家有关规定执行。" [.art63CoreDataRule]
