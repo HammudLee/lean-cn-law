@@ -577,28 +577,34 @@ def _pr_diff_receipt(root: Path, base_sha: str) -> dict[str, Any]:
                 changed_files=paths.count(b"\0"))
 
 
+_RECEIPT_KEYS = ("version", "base", "head", "merge_base", "changed_files")
+
+
 def _receipt_line(value: dict[str, Any]) -> str:
-    return _RECEIPT + json.dumps(value, sort_keys=True, separators=(",", ":"))
+    """A visible Markdown line, compatible with the draft's raw-JSON guard."""
+    return _RECEIPT + " ".join(f"{key}={value[key]}" for key in _RECEIPT_KEYS)
 
 
 def _read_receipt(line: str) -> dict[str, Any] | None:
-    """Reject ambiguous JSON, including repeated keys and booleans as counts."""
-    def unique(pairs):
-        if len(dict(pairs)) != len(pairs):
-            raise ValueError("Duplicate key")
-        return dict(pairs)
-
-    try:
-        data = json.loads(line[len(_RECEIPT):], object_pairs_hook=unique)
-    except (ValueError, RecursionError):
+    """Require one canonical field per key. Reject duplicate and extra fields."""
+    fields = line.removeprefix(_RECEIPT).split()
+    if len(fields) != len(_RECEIPT_KEYS):
         return None
-    if (isinstance(data, dict) and set(data) == {"version", "base", "head", "merge_base", "changed_files"}
-            and data["version"] == _RECEIPT_VERSION
-            and type(data["changed_files"]) is int and data["changed_files"] >= 0
-            and all(isinstance(data[k], str) and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", data[k])
-                    for k in ("base", "head", "merge_base"))):
-        return data
-    return None
+    data: dict[str, Any] = {}
+    for key, field in zip(_RECEIPT_KEYS, fields):
+        name, _, value = field.partition("=")
+        if name != key or not value:
+            return None
+        data[key] = value
+    if data["version"] != _RECEIPT_VERSION:
+        return None
+    if not all(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", data[k])
+               for k in ("base", "head", "merge_base")):
+        return None
+    if not re.fullmatch(r"0|[1-9][0-9]{0,11}", data["changed_files"]):
+        return None
+    data["changed_files"] = int(data["changed_files"])
+    return data
 
 
 def check_pr_body_file_count(root: Path, base_sha: str, pr_body_file: Path) -> CheckResult:
@@ -612,6 +618,7 @@ def check_pr_body_file_count(root: Path, base_sha: str, pr_body_file: Path) -> C
 
     items = [_receipt_line(actual)]
     for line in _visible_pr_lines(body):
+        line = line.lstrip(" ")  # Four-column code blocks were already excluded.
         if not line.startswith(_RECEIPT):
             continue
         value = _read_receipt(line)

@@ -319,7 +319,14 @@ class PreflightOrchestrationTests(unittest.TestCase):
                 (line(dict(receipt, base="d" * 40, changed_files=9)), "WARN"),
                 (line(dict(receipt, changed_files=True)), "WARN"),
                 (line(dict(receipt, changed_files=-1)), "WARN"),
-                (wrong[:-1] + ',"changed_files":12}', "WARN"),
+                (wrong + " changed_files=12", "WARN"),
+                (wrong + " extra=1", "WARN"),
+                (wrong.replace("changed_files=9", "changed_files=09"), "WARN"),
+                (wrong.replace("head=", "base="), "WARN"),
+                (wrong.replace("b" * 40, "g" * 40), "WARN"),
+                (" " + wrong, "FAIL"),
+                ("  " + wrong, "FAIL"),
+                ("   " + wrong, "FAIL"),
                 ("PR-DIFF-RECEIPT {", "WARN"),
                 ("> " + wrong, "PASS"),
                 ("    " + wrong, "PASS"),
@@ -401,6 +408,36 @@ class PreflightOrchestrationTests(unittest.TestCase):
                     drafts = [args.args[0][-1] for args in run.call_args_list
                               if "--check-draft" in args.args[0]]
                     self.assertEqual(drafts, [str(body)])
+
+    def test_receipt_and_real_draft_readability_together(self):
+        # Do not stub the reader or Git. Exercise both checks on exactly the same bytes.
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                            "commit", "-q", "--allow-empty", "-m", "base"], cwd=root, check=True)
+            receipt = preflight_pr._pr_diff_receipt(root, "HEAD")
+            line = preflight_pr._receipt_line(receipt)
+            wrong = preflight_pr._receipt_line(dict(receipt, changed_files=1))
+            draft = root / "body.md"
+            for text, readable, status in (
+                (line, True, "PASS"),
+                (wrong, True, "FAIL"),
+                ("   " + wrong, True, "FAIL"),
+                ("```text\n" + wrong + "\n```", True, "PASS"),
+                (line + '\n{"example":1}', False, "PASS"),
+            ):
+                with self.subTest(text=text):
+                    draft.write_text(text, encoding="utf-8")
+                    rc, log = preflight_pr._run_subprocess(
+                        [sys.executable, "-m", "scripts.tests.test_human_readability",
+                         "--check-draft", str(draft)], ROOT
+                    )
+                    self.assertEqual(rc, 0 if readable else 1, log)
+                    result = preflight_pr.check_pr_body_file_count(root, "HEAD", draft)
+                    self.assertEqual(result.status, status, result)
 
     def test_receipt_does_not_guess_an_ambiguous_merge_base(self):
         with tempfile.TemporaryDirectory() as tmp:
