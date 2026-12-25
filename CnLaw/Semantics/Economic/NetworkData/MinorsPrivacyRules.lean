@@ -4,11 +4,11 @@ import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
-# 《网络数据安全管理条例》第二十一条第二至三款：清单列明与未成年人专门处理规则
+# 《网络数据安全管理条例》第二十一条第二款：清单列明与未成年人专门处理规则
 
 《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，
-已入库 `network_data_security_regulation`）第二十一条第二款清单列明义务及第三款不满十四周岁
-未成年人专门个人信息处理规则义务。
+已入库 `network_data_security_regulation`）第二十一条第二款（共两句）：第一句清单列明义务及
+第二句不满十四周岁未成年人专门个人信息处理规则义务。
 -/
 
 namespace CnLaw.Semantics.NetworkData.MinorsPrivacyRules
@@ -103,8 +103,8 @@ theorem art21p3_edges :
 
 @[legal_model] def art21p23Clause : LegalModel (List MinorsPrivacyNormClause) :=
   art21p2ChecklistCompliance.withExpected [.art21p2Checklist, .art21p3MinorsRules]
-    "第21条第2–3款：收集对外提供信息以清单列明；处理不满14周岁未成年人信息应制定专门规则。"
-    "对照第21条第2–3款原文投影；实体判断见 art21p2ChecklistCompliance 与 art21p3MinorsCompliance。"
+    "第21条第2款：收集对外提供信息以清单列明；处理不满14周岁未成年人信息应制定专门规则。"
+    "对照第21条第2款两句原文投影；实体判断见 art21p2ChecklistCompliance 与 art21p3MinorsCompliance。"
 
 @[legal_model] def art21p23ClauseMapping : LegalModel.EnumerationMapping art21p23Clause :=
   art21p23Clause.mapSingleExplicit "网络数据处理者按照前款规定向个人告知收集和向其他网络数据处理者提供个人信息的目的、方式、种类以及网络数据接收方信息的，应当以清单等形式予以列明。网络数据处理者处理不满十四周岁未成年人个人信息的，还应当制定专门的个人信息处理规则。" [.art21p2Checklist, .art21p3MinorsRules]

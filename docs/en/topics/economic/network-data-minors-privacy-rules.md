@@ -1,8 +1,8 @@
-# Boundaries of Article 21(2)–(3) of the Network Data Security Regulation
+# Boundaries of Article 21(2) of the Network Data Security Regulation
 
-[Chinese](../../../topics/economic/network-data-minors-privacy-rules.md) · [Lean model](../../../CnLaw/Semantics/Economic/NetworkData/MinorsPrivacyRules.lean) · [Mapping shard](../../mapping/economic/network-data-minors-privacy-rules.md)
+[Chinese](../../../topics/economic/network-data-minors-privacy-rules.md) · [Lean model](../../../../CnLaw/Semantics/Economic/NetworkData/MinorsPrivacyRules.lean) · [Mapping shard](../../mapping/economic/network-data-minors-privacy-rules.md)
 
-Article 21(2) of the Network Data Security Regulation (State Council Order No. 790, effective 1 January 2025) requires listing collection and third-party provision information in checklist form when informing; paragraph 3 requires special personal information processing rules for minors under 14. This topic checks both duties with three-valued `FactStatus`.
+Article 21(2) of the Network Data Security Regulation (State Council Order No. 790, effective 1 January 2025) contains two sentences: the first requires listing collection and third-party provision information in checklist form when informing, and the second requires special personal information processing rules for minors under 14. This topic checks both duties with three-valued `FactStatus`.
 
 ## Model boundaries
 

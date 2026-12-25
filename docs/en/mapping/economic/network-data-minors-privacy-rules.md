@@ -1,8 +1,8 @@
-# Network Data Security Regulation Article 21(2)–(3): Checklist Listing and Special Rules for Minors
+# Network Data Security Regulation Article 21(2): Checklist Listing and Special Rules for Minors
 
 Module `CnLaw.Semantics.Economic.NetworkData.MinorsPrivacyRules`; namespace `CnLaw.Semantics.NetworkData.MinorsPrivacyRules`.
 
-This topic verifies Article 21(2)–(3) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): listing collection and third-party provision information in checklist form, and special rules for personal information of minors under 14.
+This topic verifies Article 21(2) (both sentences) of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): listing collection and third-party provision information in checklist form, and special rules for personal information of minors under 14.
 
 | Check | Compliance rule | Main theorems |
 | --- | --- | --- |

@@ -1,8 +1,8 @@
-# 《网络数据安全管理条例》第21条第2–3款边界
+# 《网络数据安全管理条例》第21条第2款清单列明与未成年人专门规则边界
 
 [English](../../en/topics/economic/network-data-minors-privacy-rules.md) · [Lean 模型](../../../CnLaw/Semantics/Economic/NetworkData/MinorsPrivacyRules.lean) · [映射分片](../../mapping/economic/network-data-minors-privacy-rules.md)
 
-《网络数据安全管理条例》（国务院令第 790 号，2025-01-01 施行）第21条第2款要求告知收集和对外提供个人信息目的方式种类及接收方信息时以清单等形式列明；第3款要求处理不满十四周岁未成年人个人信息时制定专门处理规则。本专题以三值 `FactStatus` 核验两项义务。
+《网络数据安全管理条例》（国务院令第 790 号，2025-01-01 施行）第21条第2款包含两句：第一句要求告知收集和对外提供个人信息目的方式种类及接收方信息时以清单等形式列明；第二句要求处理不满十四周岁未成年人个人信息时制定专门处理规则。本专题以三值 `FactStatus` 核验两项义务。
 
 ## 模型边界
 
