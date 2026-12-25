@@ -2727,14 +2727,18 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
 
     # Raw channel counters for funnel transparency
     channel_raw_counts: dict[str, int] = {ch: 0 for ch in CHANNEL_ORDER}
+    # Match against the original evidence of each primary record. Source links
+    # may select a target explicitly, but only the final fold may expand its
+    # theorems, articles or files. Otherwise one row can redirect the next.
     entries: list[dict[str, Any]] = []
+    pending_merges: list[tuple[dict[str, Any], dict[str, Any]]] = []
 
     def add_source(inc: dict[str, Any], matched: dict[str, Any] | None = None) -> dict[str, Any]:
         if matched is None:
             matched = _make_entry(inc)
             entries.append(matched)
         else:
-            _merge_into(matched, inc)
+            pending_merges.append((matched, inc))
         if include_source_proofs:
             # The public unions lose which source supplied a shared reference.
             matched.setdefault("_source_proofs", {})[inc["source_id"]] = {
@@ -2802,7 +2806,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
             if line.strip()
         ]
         channel_raw_counts["national_semantic_300"] = len(sem_rows)
-        for row in sem_rows:
+        for row in sorted(sem_rows, key=lambda r: str(r.get("id", "")).strip()):
             cid = str(row.get("id", "")).strip()
             pinfo = proof_by_cand.get(cid, {})
             pstatus = str(pinfo.get("proof_status", "")).strip()
@@ -2895,7 +2899,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
         z3_obj = json.loads(z3_path.read_text(encoding="utf-8"))
         z3_rows = z3_obj.get("findings", [])
         channel_raw_counts["national_z3_300"] = len(z3_rows)
-        for row in z3_rows:
+        for row in sorted(z3_rows, key=lambda r: str(r.get("id", "")).strip()):
             zid = str(row.get("id", "")).strip()
             cit = str(row.get("citation_zh", "")).strip()
             law, arts = parse_primary_law_and_articles(cit)
@@ -3009,7 +3013,9 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
         static_lean_file = STATIC_CERTIFICATE
         static_theorems = None
         static_witnesses = {}
-        for row in static_rows:
+        # Multiple obsolete references in one provision share a static
+        # record. Use the referenced statute, then its stable source ID.
+        for row in sorted(static_rows, key=lambda r: (str(r.get("target_citation", "")), str(r.get("id", "")))):
             sid = str(row.get("id", "")).strip()
             cit = str(row.get("citation", "")).strip()
             law, arts = parse_primary_law_and_articles(cit)
@@ -3088,7 +3094,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
         channel_raw_counts["admin_regs_z3"] = len(admin_z3_rows)
         verified_file_theorems: dict[str, set[str]] = {}
         seen_admin_z3_ids: set[str] = set()
-        for row in admin_z3_rows:
+        for row in sorted(admin_z3_rows, key=lambda r: str(r.get("id", "")).strip()):
             azid = str(row.get("id", "")).strip()
             if not azid or azid in seen_admin_z3_ids:
                 raise ValueError(f"Missing or duplicate admin_regs_z3 id: {azid!r}")
@@ -3201,7 +3207,7 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
                 sync_registry.scan_public_theorems_in_source(ji_lean_abs.read_text(encoding="utf-8"))
             )
         seen_ji_ids: set[str] = set()
-        for row in ji_rows:
+        for row in sorted(ji_rows, key=lambda r: str(r.get("id", "")).strip()):
             jid = str(row.get("id", "")).strip()
             if not jid or jid in seen_ji_ids:
                 raise ValueError(f"Missing or duplicate ji_static_audit id: {jid!r}")
@@ -3301,10 +3307,18 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
         (sf["law"], tuple(sorted(set(sf.get("articles") or ()))), sf["topic_class"])
         for sf in shard_findings
     )
+    # A scanner hit may repeat a specific proof supplied by a secondary
+    # source. Index each original source separately, never the union of all
+    # proofs on its owner. Do not use one scanner hit to route another.
+    secondary = [(_make_entry(source), owner) for owner, source in pending_merges]
+    secondary_owners = {source["id"]: owner for source, owner in secondary}
+    secondary_sources = [source for source, _ in secondary]
     combined_deep_records = list(deep_exposed) + list(shard_findings)
     channel_raw_counts["deep_semantics_exposed"] = len(combined_deep_records)
     deep_exposed_new_unique = 0
-    for inc in combined_deep_records:
+    # Keep scanner groups before curated findings. A curated primary can
+    # claim only one upstream slot, so arbitrate by stable source ID.
+    for inc in sorted(combined_deep_records, key=lambda r: ("shard" in r, r["source_id"])):
         is_explicit_shard_finding = "shard" in inc
         has_sibling_shard_findings = (
             is_explicit_shard_finding
@@ -3322,6 +3336,18 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
             return existing["law"] == inc["law"]
 
         matched = _pick_exact_theorem_match(entries, inc, deep_eligible)
+        if matched is None and not is_explicit_shard_finding:
+            # Retain exact provenance for an unnumbered proof (e.g. the
+            # severance example). An explicit article must be compatible.
+            def secondary_eligible(source: dict[str, Any]) -> bool:
+                owner = secondary_owners[source["id"]]
+                return (deep_eligible(owner) and source["law"] == inc["law"]
+                        and (not inc.get("_articles_explicit", True)
+                             or bool(set(inc["articles"]) & set(source["articles"]) & set(owner["articles"]))))
+
+            origin = _pick_exact_theorem_match(secondary_sources, inc, secondary_eligible)
+            if origin is not None:
+                matched = secondary_owners[origin["id"]]
         if matched is None and not has_sibling_shard_findings:
             # Explicit shard findings carry author-curated problem identity; only merge on non-theorem
             # heuristics when they match an upstream candidate without collapsing distinct defects.
@@ -3361,6 +3387,10 @@ def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> d
             deep_exposed_new_unique += 1
 
     # ------------------------------------------------------------------
+    # All targets are fixed, including any explicit semantic-to-Z3 links.
+    for target, incoming in pending_merges:
+        _merge_into(target, incoming)
+
     # Apply verified human legal-review decision events (fail-closed)
     # ------------------------------------------------------------------
     _apply_review_decisions(root, entries)

@@ -293,6 +293,7 @@ import CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestiga
 import CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract
 import CnLaw.Semantics.Administrative.Film.ScreeningReview
 import CnLaw.Semantics.Administrative.FilmIndustry.Penalties
+import CnLaw.Semantics.Administrative.FireProtection.MixedPremises
 import CnLaw.Semantics.Administrative.FireProtection.Obstructions
 import CnLaw.Semantics.Administrative.FireProtection.Regime
 import CnLaw.Semantics.Administrative.FireRescueRank.Approval
@@ -321,6 +322,7 @@ import CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport
 import CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers
 import CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl
 import CnLaw.Semantics.Administrative.FoodWaste.Enforcement
+import CnLaw.Semantics.Administrative.FoodWaste.MediaDuties
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.PortResponse
@@ -335,6 +337,7 @@ import CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence
 import CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 import CnLaw.Semantics.Administrative.InfectiousDisease.Control
 import CnLaw.Semantics.Administrative.InfectiousDisease.Response
+import CnLaw.Semantics.Administrative.IntangibleHeritage.Liability
 import CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList
 import CnLaw.Semantics.Administrative.IntangibleHeritage.Survey
 import CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission
@@ -433,6 +436,7 @@ import CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance
 import CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights
 import CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration
 import CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease
+import CnLaw.Semantics.Administrative.PrivateEducation.Liability
 import CnLaw.Semantics.Administrative.PrivateEducation.Operation
 import CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure
 import CnLaw.Semantics.Administrative.PrivateEducation.Setup
@@ -637,6 +641,7 @@ import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.LivestreamDisclosure
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlinePlatformLiability
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineReturns
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.PrepaidRefundEligibility
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.PrepaidSettlement
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies
@@ -857,6 +862,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSpecialStar
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SelfDealingAgency
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ShamContractHiddenAct
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ThirdPartyFraudVoidable
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnauthorizedAgencyTriple
@@ -927,6 +933,7 @@ import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillRecourse
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability
 import CnLaw.Semantics.CivilCommercial.Partnership.Affairs
 import CnLaw.Semantics.CivilCommercial.Partnership.DebtExposure
 import CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement
@@ -943,6 +950,7 @@ import CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffai
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.DeceasedPersonality
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.ReputationNewsDefense
+import CnLaw.Semantics.CivilCommercial.PrivateFunds.DelegationAndConflicts
 import CnLaw.Semantics.CivilCommercial.PrivateFunds.Fundraising
 import CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling
 import CnLaw.Semantics.CivilCommercial.Property.AcquisitionTime
@@ -1088,6 +1096,7 @@ import CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties
+import CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation
 import CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 import CnLaw.Semantics.CivilCommercial.Trust.Compensation
 import CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
@@ -1175,6 +1184,7 @@ import CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval
 import CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights
 import CnLaw.Semantics.Constitutional.Election.ApportionmentRegistration
 import CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions
+import CnLaw.Semantics.Constitutional.Election.OfficeExit
 import CnLaw.Semantics.Constitutional.Election.Procedure
 import CnLaw.Semantics.Constitutional.Election.SingleSeat
 import CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations
@@ -1352,6 +1362,7 @@ import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrime
 import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation
 import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets
 import CnLaw.Semantics.Criminal.Counterespionage.Measures
+import CnLaw.Semantics.Criminal.ForcedBloodInjury
 import CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
@@ -1367,7 +1378,9 @@ import CnLaw.Semantics.Criminal.Sentencing.CriminalFine
 import CnLaw.Semantics.Criminal.Sentencing.CustodyCredit
 import CnLaw.Semantics.Criminal.Sentencing.DeathPenalty
 import CnLaw.Semantics.Criminal.Sentencing.FixedTermCombination
+import CnLaw.Semantics.Criminal.Sentencing.OccupationalBan
 import CnLaw.Semantics.Criminal.Sentencing.OtherOffenceDisclosure
+import CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure
 import CnLaw.Semantics.Criminal.Sentencing.PenaltyCombination
 import CnLaw.Semantics.Criminal.Sentencing.PoliticalRights
 import CnLaw.Semantics.Criminal.Sentencing.Probation
@@ -1560,6 +1573,16 @@ import CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview
 import CnLaw.Semantics.Economic.DataExport.Conditions
 import CnLaw.Semantics.Economic.DataExport.Liability
 import CnLaw.Semantics.Economic.DataExport.Routes
+import CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity
+import CnLaw.Semantics.Economic.DataSecurity.FinalProvisions
+import CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions
+import CnLaw.Semantics.Economic.DataSecurity.GovernmentData
+import CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision
+import CnLaw.Semantics.Economic.DataSecurity.NormProjection
+import CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions
+import CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting
+import CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes
+import CnLaw.Semantics.Economic.DataSecurity.TieredLiability
 import CnLaw.Semantics.Economic.ECommerce.FormationDelivery
 import CnLaw.Semantics.Economic.ECommerce.PenaltyTiers
 import CnLaw.Semantics.Economic.ECommerce.PlatformIP
@@ -1738,6 +1761,9 @@ import CnLaw.Semantics.Economic.MarketRegulation.TourismRefund
 import CnLaw.Semantics.Economic.Metrology.ProductionControl
 import CnLaw.Semantics.Economic.Metrology.UnitsStandardsAndPenalties
 import CnLaw.Semantics.Economic.Metrology.VerificationEvidence
+import CnLaw.Semantics.Economic.NetworkData.IndividualRights
+import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
+import CnLaw.Semantics.Economic.NetworkData.SecurityDuties
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 import CnLaw.Semantics.Economic.PersonalInformation.ConsentSafeguards
 import CnLaw.Semantics.Economic.PersonalInformation.Deletion
@@ -1798,6 +1824,8 @@ import CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders
 import CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls
 import CnLaw.Semantics.Economic.SeedLaw.Quality
 import CnLaw.Semantics.Economic.SeedLaw.Varieties
+import CnLaw.Semantics.Economic.SmePayments.DisclosureAndRemedies
+import CnLaw.Semantics.Economic.SmePayments.PaymentSafeguards
 import CnLaw.Semantics.Economic.SmePayments.SmeComplaint
 import CnLaw.Semantics.Economic.SmePayments.SmeFinancing
 import CnLaw.Semantics.Economic.SmePayments.SmeInterest
