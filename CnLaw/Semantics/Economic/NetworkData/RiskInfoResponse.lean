@@ -16,7 +16,7 @@ open CnLaw CnLaw.Organization
 
 @[legal_source] def art49Source : LawSource.SourceText where
   provision := ⟨.registered "network_data_security_regulation", "2024-09-24", ArticleId.ordinary 49, "1"⟩
-  quotation := "第四十九条　国家网信部门统筹协调有关主管部门及时汇总、研判、共享、发布网络数据安全风险相关信息，加强网络数据安全信息共享、网络数据安全和威胁监测预警以及网络数据安全事件应急处置工作。"
+  quotation := "第四十九条　国家网信部门统筹协调有关主管部门及时汇总、研判、共享、发布网络数据安全风险相关信息，加强网络数据安全信息共享、网络数据安全风险和威胁监测预警以及网络数据安全事件应急处置工作。"
 
 @[legal_model] structure RiskInfoResponseFacts where
   coordinatesRiskInfoAggregationPublication : FactStatus
@@ -71,14 +71,14 @@ theorem art49_edges :
     "对照第49条原文投影；实体判断见 art49Response。"
 
 @[legal_model] def art49ClauseMapping : LegalModel.EnumerationMapping art49Clause :=
-  art49Clause.mapSingleExplicit "国家网信部门统筹协调有关主管部门及时汇总、研判、共享、发布网络数据安全风险相关信息，加强网络数据安全信息共享、网络数据安全和威胁监测预警以及网络数据安全事件应急处置工作。" [.art49RiskInfoResponse]
+  art49Clause.mapSingleExplicit "国家网信部门统筹协调有关主管部门及时汇总、研判、共享、发布网络数据安全风险相关信息，加强网络数据安全信息共享、网络数据安全风险和威胁监测预警以及网络数据安全事件应急处置工作。" [.art49RiskInfoResponse]
 
 @[norm_projection] def art49Projection : LegalModel.EnumerationProjection art49Clause :=
   { relation := .authority
     actor := "国家网信部门"
     decode := fun text =>
       if text == "统筹协调有关主管部门及时汇总、研判、共享、发布网络数据安全风险相关信息" ||
-         text == "加强网络数据安全信息共享、网络数据安全和威胁监测预警以及网络数据安全事件应急处置工作" then
+         text == "加强网络数据安全信息共享、网络数据安全风险和威胁监测预警以及网络数据安全事件应急处置工作" then
         some [.art49RiskInfoResponse]
       else none }
 
