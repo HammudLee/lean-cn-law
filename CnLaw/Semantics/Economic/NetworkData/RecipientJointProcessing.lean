@@ -8,7 +8,7 @@ import CnLaw.Kernel.Organization
 
 《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，
 已入库 `network_data_security_regulation`）第十二条第二、三款。只核接收方履行安全保护义务并
-按约定目的方式范围处理，以及两个以上处理者共同决定处理目的方式时约定各自权利义务。
+按约定目的方式范围处理，以及两个以上处理者共同决定处理目的和处理方式时约定各自权利和义务。
 -/
 
 namespace CnLaw.Semantics.NetworkData.RecipientJointProcessing
@@ -69,33 +69,33 @@ theorem art12p2_edges :
   decide
 
 @[legal_model] structure JointProcessingFacts where
-  jointlyDecidesPurposeOrMethod : FactStatus
+  jointlyDecidesPurposeAndMethod : FactStatus
   agreesRightsAndObligations : FactStatus
   deriving DecidableEq, Repr
 
 @[legal_model] def art12p3Compliance : LegalModel (JointProcessingFacts → FactStatus) :=
   ⟨{ source := art12p3Source
      methods := [.literal]
-     conclusion := "两个以上处理者共同决定个人信息和重要数据处理目的和处理方式的，应约定各自权利义务。"
-     scopeNote := "只核共同决定处理目的或方式与约定权利义务；共同处理内部责任分配与对外责任另依法律处理。"
-     externalFacts := ["是否两个以上处理者共同决定处理目的或方式，是否约定各自权利义务。"] },
+     conclusion := "两个以上处理者共同决定个人信息和重要数据的处理目的和处理方式的，应约定各自的权利和义务。"
+     scopeNote := "只核共同决定处理目的和处理方式与约定各自权利义务；共同处理内部责任分配与对外责任另依法律处理。"
+     externalFacts := ["是否两个以上处理者共同决定个人信息和重要数据的处理目的和处理方式，是否约定各自的权利和义务。"] },
    fun f =>
-     f.jointlyDecidesPurposeOrMethod.not.or f.agreesRightsAndObligations⟩
+     f.jointlyDecidesPurposeAndMethod.not.or f.agreesRightsAndObligations⟩
 
 theorem art12p3_exact (f : JointProcessingFacts) :
     art12p3Compliance.expected f =
-      f.jointlyDecidesPurposeOrMethod.not.or f.agreesRightsAndObligations := rfl
+      f.jointlyDecidesPurposeAndMethod.not.or f.agreesRightsAndObligations := rfl
 
 theorem art12p3_established_iff (f : JointProcessingFacts) :
     art12p3Compliance.expected f = .established ↔
-      f.jointlyDecidesPurposeOrMethod = .negated ∨
+      f.jointlyDecidesPurposeAndMethod = .negated ∨
       f.agreesRightsAndObligations = .established := by
   rw [art12p3_exact]
   simp only [FactStatus.or_eq_established_iff, FactStatus.not_eq_established_iff]
 
 theorem art12p3_negated_iff (f : JointProcessingFacts) :
     art12p3Compliance.expected f = .negated ↔
-      f.jointlyDecidesPurposeOrMethod = .established ∧
+      f.jointlyDecidesPurposeAndMethod = .established ∧
       f.agreesRightsAndObligations = .negated := by
   rw [art12p3_exact]
   simp only [FactStatus.or_eq_negated_iff, FactStatus.not_eq_negated_iff]
@@ -119,7 +119,7 @@ theorem art12p3_edges :
 
 @[legal_model] def art12p3Clause : LegalModel (List RecipientJointNormClause) :=
   art12p3Compliance.withExpected [.art12p3JointAgreement]
-    "第12条第3款：两个以上处理者共同决定处理目的方式时约定各自权利义务。"
+    "第12条第3款：两个以上处理者共同决定处理目的和处理方式时约定各自权利和义务。"
     "对照第12条第3款原文投影；实体判断见 art12p3Compliance。"
 
 @[legal_model] def art12p2ClauseMapping : LegalModel.EnumerationMapping art12p2Clause :=
