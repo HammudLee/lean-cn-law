@@ -6,5 +6,5 @@ Article 9 of the Network Data Security Regulation (State Council Order No. 790, 
 
 ## Model boundaries
 
-- Compliance requires all seven duties; any explicit negation is non-compliance; undetermined facts remain undetermined.
+- Compliance requires all seven duties established; any explicit negation is non-compliance; with no explicit negation, any undetermined duty leaves compliance undetermined.
 - MLPS levels, mandatory national standards, technical adequacy and incident-handling effects are external.

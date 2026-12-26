@@ -6,6 +6,6 @@ This topic verifies Article 9 of the Network Data Security Regulation (State Cou
 
 | Check | Compliance rule | Main theorems |
 | --- | --- | --- |
-| Seven listed network data security protection duties | Compliance requires all seven; any explicit negation is non-compliance; undetermined facts remain undetermined | `art9_exact`, `art9_established_iff`, `art9_negated_iff` |
+| Seven listed network data security protection duties | Compliance requires all seven duties established; any explicit negation is non-compliance; with no explicit negation, any undetermined duty leaves compliance undetermined | `art9_exact`, `art9_established_iff`, `art9_negated_iff` |
 
 The duties are tracked with `FactStatus`; MLPS levels, mandatory national standards, technical adequacy and incident-handling effects are external.
