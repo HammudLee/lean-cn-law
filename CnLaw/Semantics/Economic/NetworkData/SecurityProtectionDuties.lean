@@ -88,7 +88,7 @@ theorem art9_edges :
 
 @[legal_model] def art9Clause : LegalModel (List SecurityProtectionNormClause) :=
   art9Compliance.withExpected [.art9SecurityProtection]
-    "第9条：网络数据处理者应履行六项列明网络数据安全保护义务。"
+    "第9条：网络数据处理者应履行七项列明网络数据安全保护义务。"
     "对照第9条原文投影；实体判断见 art9Compliance。"
 
 @[legal_model] def art9ClauseMapping : LegalModel.EnumerationMapping art9Clause :=
