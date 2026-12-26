@@ -51,6 +51,36 @@ theorem art10_exact (f : ProductDefectFacts) :
           ((f.discoversDefectOrVulnerability.and f.harmsNationalSecurityOrPublicInterest).not.or
             f.reportsWithin24Hours)) := rfl
 
+theorem art10_established_iff (f : ProductDefectFacts) :
+    art10Compliance.expected f = .established ↔
+      (f.providesNetworkProductOrService = .negated ∨
+        f.meetsMandatoryNationalStandards = .established) ∧
+      (f.discoversDefectOrVulnerability = .negated ∨
+        (f.takesImmediateRemedy = .established ∧
+         f.notifiesUsersTimely = .established ∧
+         f.reportsToCompetentDepartment = .established)) ∧
+      (f.discoversDefectOrVulnerability = .negated ∨
+        f.harmsNationalSecurityOrPublicInterest = .negated ∨
+        f.reportsWithin24Hours = .established) := by
+  rw [art10_exact]
+  simp only [FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff,
+    FactStatus.not_eq_established_iff, FactStatus.and_eq_negated_iff, and_assoc, or_assoc]
+
+theorem art10_negated_iff (f : ProductDefectFacts) :
+    art10Compliance.expected f = .negated ↔
+      (f.providesNetworkProductOrService = .established ∧
+        f.meetsMandatoryNationalStandards = .negated) ∨
+      (f.discoversDefectOrVulnerability = .established ∧
+        (f.takesImmediateRemedy = .negated ∨
+         f.notifiesUsersTimely = .negated ∨
+         f.reportsToCompetentDepartment = .negated)) ∨
+      (f.discoversDefectOrVulnerability = .established ∧
+        f.harmsNationalSecurityOrPublicInterest = .established ∧
+        f.reportsWithin24Hours = .negated) := by
+  rw [art10_exact]
+  simp only [FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff,
+    FactStatus.not_eq_negated_iff, FactStatus.and_eq_established_iff, and_assoc, or_assoc]
+
 theorem art10_edges :
     art10Compliance.expected ⟨.negated, .negated, .negated, .negated, .negated, .negated, .negated, .negated⟩ = .established ∧
     art10Compliance.expected ⟨.established, .established, .established, .established, .established, .established, .negated, .negated⟩ = .established ∧
